@@ -270,6 +270,13 @@ function recallWeak(){if(!rWeakSet.size)return;rPool=[...rWeakSet];rWeakMode=tru
 </div>
 <script>
 (function(){
+ // ===== Monetag Telegram Mini App rewarded ads config =====
+ // TODO: Paste the TMA zone ID + SDK script from Monetag dashboard
+ // (Monetag > Telegram Mini Apps > your app > Rewarded Interstitial).
+ // The website zone is NOT a TMA zone. Until this is set, the Watch Ad
+ // button stays in "Ads setup pending" state and never fake-completes.
+ var MONETAG_TMA_ZONE=null;
+ var ADS_REQUIRED=3;
  var gate=document.getElementById('tgGate');
  var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
  if(tg&&tg.initData){
@@ -283,7 +290,61 @@ function recallWeak(){if(!rWeakSet.size)return;rPool=[...rWeakSet];rWeakMode=tru
      if(u&&u.first_name&&el){ el.textContent='Hi, '+u.first_name; el.style.display='inline-flex'; }
    }catch(e){}
    try{ if(tg.BackButton){ tg.BackButton.show(); tg.BackButton.onClick(function(){ window.location.href='index.html'; }); } }catch(e){}
-   if(gate) gate.remove();
+   // Daily verification: unlock remembered for today only.
+   var today=new Date(); var stamp=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
+   try{ if(localStorage.getItem('neetxstar_ads_verified')===stamp){ gate.remove(); return; } }catch(e){}
+   document.body.classList.add('tg-locked');
+   var done=0, busy=false;
+   gate.innerHTML='<div class="tg-card">'
+     +'<span class="tg-badge">VERIFICATION · NEET 2027</span>'
+     +'<h2>Watch 3 ads to unlock</h2>'
+     +'<p>Free practice unlock karne ke liye ek-ek karke <b>3 ads</b> dekho. Teeno complete hote hi website khul jayegi.</p>'
+     +'<div id="adsDots" style="display:flex;gap:10px;justify-content:center;margin:20px 0 8px"></div>'
+     +'<p id="adsProgress" style="font-weight:900;color:#2ee6a8;font-size:1.1rem">0 / 3 ads complete</p>'
+     +'<button id="adsWatchBtn" class="tg-continue ready" style="margin-top:14px">▶ Watch Ad 1 of 3</button>'
+     +'<p class="tg-note" id="adsNote">Ads one by one chalenge. Ad band karne ke baad agla ad aayega.</p>'
+     +'</div>';
+   var dots=document.getElementById('adsDots'), prog=document.getElementById('adsProgress'),
+       btn=document.getElementById('adsWatchBtn'), note=document.getElementById('adsNote');
+   function render(){
+     dots.innerHTML='';
+     for(var i=0;i<ADS_REQUIRED;i++){
+       var d=document.createElement('span');
+       d.textContent=i<done?'✓':String(i+1);
+       d.style.cssText='width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;'+(i<done?'background:linear-gradient(135deg,#00c88c,#00a86b);color:#fff':'background:rgba(255,255,255,.08);color:#8fa3c8;border:1px solid rgba(255,255,255,.22)');
+       dots.appendChild(d);
+     }
+     prog.textContent=done+' / '+ADS_REQUIRED+' ads complete';
+   }
+   render();
+   if(!MONETAG_TMA_ZONE){
+     btn.disabled=true; btn.classList.remove('ready');
+     btn.textContent='Ads setup pending';
+     note.textContent='Ads abhi setup ho rahe hain. Thodi der me wapas aao — NEETXSTAR par update milega.';
+     return;
+   }
+   btn.addEventListener('click',function(){
+     if(busy||done>=ADS_REQUIRED) return;
+     var showFn=window['show_'+MONETAG_TMA_ZONE];
+     if(typeof showFn!=='function'){ note.textContent='Ad load nahi hua. Internet check karke dobara try karo.'; return; }
+     busy=true; btn.disabled=true; btn.textContent='Ad chal raha hai…';
+     // Monetag TMA rewarded interstitial: promise resolves after ad closes.
+     Promise.resolve(showFn()).then(function(){
+       done++; busy=false; render();
+       if(done>=ADS_REQUIRED){
+         try{ localStorage.setItem('neetxstar_ads_verified',stamp); }catch(e){}
+         btn.textContent='✓ Verification complete';
+         note.textContent='Ho gaya! Website khul rahi hai…';
+         setTimeout(function(){ document.body.classList.remove('tg-locked'); gate.remove(); },600);
+       }else{
+         btn.disabled=false; btn.textContent='▶ Watch Ad '+(done+1)+' of '+ADS_REQUIRED;
+       }
+     }).catch(function(){
+       busy=false; btn.disabled=false;
+       btn.textContent='▶ Watch Ad '+(done+1)+' of '+ADS_REQUIRED;
+       note.textContent='Ad complete nahi hua. Dobara try karo.';
+     });
+   });
    return;
  }
  var KEY='neetxstar_joined_v1';
