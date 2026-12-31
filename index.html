@@ -7,9 +7,9 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20261231-1630">
+<meta name="sx-build" content="20261231-1645">
 <script>
-/* sx-build 20261231-1630 : Telegram Mini App early detect + cache-bust */
+/* sx-build 20261231-1645 : Telegram Mini App early detect + cache-bust */
 (function(){
  try{
   var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
@@ -17,12 +17,12 @@
   if(!inTG) return;
   document.documentElement.classList.add('tg-app');
   var u=new URL(location.href);
-  if(u.searchParams.get('v')!=='20261231-1630'){
-    var key='sx_build_20261231-1630';
+  if(u.searchParams.get('v')!=='20261231-1645'){
+    var key='sx_build_20261231-1645';
     var tried=false; try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
     if(!tried){
       try{sessionStorage.setItem(key,'1');}catch(e){}
-      u.searchParams.set('v','20261231-1630');
+      u.searchParams.set('v','20261231-1645');
       location.replace(u.toString());
     }
   }
@@ -338,7 +338,7 @@ html,body{height:auto!important;min-height:100%}
 body:not(.tg-locked){overflow-y:auto!important}
 @media(max-width:768px){.bottom-nav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;transform:none!important;margin:0!important}}
 
-/* ===== TG Mini App aggressive layout fix sx-build 20261231-1630 ===== */
+/* ===== TG Mini App aggressive layout fix sx-build 20261231-1645 ===== */
 html.tg-app,html.tg-app body{height:auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;transform:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
 html.tg-app body{padding-bottom:0!important}
 html.tg-app .reveal{opacity:1!important;transform:none!important;transition:none!important}
@@ -357,49 +357,109 @@ html.tg-app .hero{display:block!important;visibility:visible!important;opacity:1
 html.tg-app .hero-grid{display:block!important}
 html.tg-app .prod-sec,html.tg-app section,html.tg-app footer{display:block;visibility:visible!important;opacity:1!important;min-height:0!important;height:auto!important}
 html.tg-app .bottom-nav{height:0!important;max-height:0!important;overflow:hidden!important}
+
+/* ===== App-shell redesign sx-build 20261231-1645 (app style) ===== */
+html,body{height:100%}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;background:#0f172a}
+.glow{display:none}
+nav.appbar{position:static;flex:0 0 auto;background:#0f172a;border-bottom:1px solid rgba(148,184,255,.12);backdrop-filter:none}
+.appbar-in{width:min(1100px,100%);margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.avatar{width:44px;height:44px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:1.25rem;color:#04241b;background:linear-gradient(135deg,#34d399,#059669);box-shadow:0 6px 18px rgba(16,185,129,.35)}
+.appbar-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.appbar-kicker{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#34d399}
+.appbar-hello{font-size:1.05rem;font-weight:800;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appbar .nav-links{margin-left:auto}
+.icon-btn{margin-left:auto;width:44px;height:44px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35)}
+.appbar .nav-links~.icon-btn{margin-left:0}
+.icon-btn svg{width:21px;height:21px;stroke:#34d399;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#appMain{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;background:radial-gradient(700px 380px at 85% -5%,rgba(16,185,129,.14),transparent 60%),linear-gradient(180deg,#0f172a,#0b1120)}
+#appMain .wrap{width:min(1100px,94%)}
+.hero{padding:18px 0 8px;text-align:left}
+.cd-card{background:linear-gradient(135deg,#059669,#10b981 55%,#0d9488);border-radius:24px;padding:22px;color:#ecfdf5;box-shadow:0 18px 40px rgba(5,150,105,.35)}
+.cd-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cd-title{font-weight:900;font-size:1.05rem;letter-spacing:.02em}
+.cd-badge{font-size:.68rem;font-weight:900;letter-spacing:.18em;background:rgba(255,255,255,.18);padding:5px 11px;border-radius:999px}
+.cd-card .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 12px}
+.cd-card .cd{background:rgba(6,40,30,.35);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px 6px;min-width:0;text-align:center}
+.cd-card .cd b{font-size:clamp(1.5rem,6vw,2.2rem);display:block;color:#fff;line-height:1.1}
+.cd-card .cd span{font-size:.68rem;letter-spacing:.18em;color:#a7f3d0;font-weight:800}
+.cd-note{font-size:.86rem;color:#d1fae5;margin-bottom:16px}
+.cd-cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn-light{background:#fff;color:#065f46;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.btn-outline-light{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);color:#fff}
+.searchbar{display:flex;align-items:center;gap:10px;background:#1e293b;border:1px solid rgba(148,184,255,.16);border-radius:999px;padding:4px 18px;margin:18px 0 14px}
+.searchbar svg{width:20px;height:20px;flex:0 0 auto;stroke:#94a3b8;fill:none;stroke-width:2;stroke-linecap:round}
+.searchbar input{flex:1;min-width:0;background:none;border:none;outline:none;color:#f1f5f9;font-size:1rem;padding:12px 0}
+.searchbar input::placeholder{color:#94a3b8}
+.pills{display:flex;gap:9px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pills .fbtn{flex:0 0 auto;background:#1e293b;border:1px solid rgba(148,184,255,.16);color:#cbd5e1;border-radius:999px;padding:10px 20px;font-weight:800;cursor:pointer}
+.pills .fbtn.on{background:linear-gradient(135deg,#34d399,#059669);color:#04241b;border-color:transparent}
+.hero .stats{margin:14px 0 6px}
+.tiles-sec{padding:14px 0 4px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{display:flex;flex-direction:column;gap:5px;background:#1e293b;border:1px solid rgba(148,184,255,.14);border-radius:20px;padding:18px 16px;min-height:148px;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-3px);border-color:rgba(52,211,153,.5)}
+.tile .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--ic) 18%,transparent);border:1px solid color-mix(in srgb,var(--ic) 45%,transparent);margin-bottom:6px}
+.tile .ic svg{width:24px;height:24px;stroke:var(--ic);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:1rem;line-height:1.25;color:#f1f5f9}
+.tile-sub{font-size:.82rem;color:#94a3b8;font-weight:600}
+.tile-bar{margin-top:auto;height:6px;border-radius:999px;background:rgba(148,184,255,.14);overflow:hidden}
+.tile-bar i{display:block;height:100%;border-radius:999px}
+.bottom-nav{display:grid!important;grid-template-columns:repeat(4,1fr);position:static!important;flex:0 0 auto;width:min(1100px,100%);margin:0 auto;height:auto!important;max-height:none!important;overflow:visible!important;background:rgba(15,23,42,.98);border-top:1px solid rgba(148,184,255,.14);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:65}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#94a3b8;font-size:.72rem;font-weight:800;padding:7px 2px;border-radius:12px}
+.bottom-nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bottom-nav a:first-child{color:#34d399}
+#topBtn{bottom:96px}
+.jumpnav{top:0}
+.prod-sec{scroll-margin-top:16px}
+section{scroll-margin-top:16px}
+html.tg-app .bottom-nav{display:grid!important;height:auto!important;max-height:none!important;overflow:visible!important}
+html.tg-app .reveal{opacity:1!important;transform:none!important}
+body.tg-locked{overflow:hidden!important}
+@media(max-width:760px){.appbar .nav-links{display:none}.appbar .nav-links.open{display:flex;position:absolute;top:68px;left:4%;right:4%;flex-direction:column;background:#0b1120;border:1px solid var(--line);border-radius:16px;padding:18px;gap:16px;z-index:80}}
 </style>
 </head>
 <body>
 <div class="glow"></div>
 
-<nav>
-  <div class="wrap nav-in">
-    <a class="logo" href="#top"><span class="logo-mark">S</span><span>SXYDAISU<small>NEET 2027 BOOST</small></span></a>
+<nav class="appbar">
+  <div class="appbar-in">
+    <a class="avatar" href="#top" aria-label="SXYDAISU home">S</a>
+    <div class="appbar-txt">
+      <span class="appbar-kicker">Target NEET UG 2027</span>
+      <span class="appbar-hello" id="greetName">Hello, Aspirant</span>
+    </div>
+    <span id="tgUser" style="display:none"></span>
     <div class="nav-links" id="navLinks">
       <a href="#top">Home</a><a href="#products">Practice</a><a href="#sec-neet-test">NEET Test</a>
       <a href="#sec-recall">Revision</a><a href="#sec-plan">Plan</a><a href="#faq">FAQ</a>
     </div>
-    <button class="burger" id="burger" aria-label="Menu">☰</button><span id="tgUser" style="display:none;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(0,200,140,.14);color:#2ee6a8;font-weight:800;font-size:.9rem;margin-right:8px"></span><a class="btn btn-primary btn-nav" href="https://t.me/NEETXSTAR" target="_blank" rel="noopener">Join Telegram</a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <a class="icon-btn tg-btn" href="https://t.me/NEETXSTAR" target="_blank" rel="noopener" aria-label="Join NEETXSTAR on Telegram"><svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></a>
   </div>
 </nav>
+<main id="appMain">
 
 <header class="hero wrap" id="top">
- <div class="hero-grid">
-  <div>
-  <span class="pill"><span class="dot"></span> NEET 2027 · FOR DROPPERS &amp; REPEATERS</span>
-  <h1>You don&rsquo;t need more notes.<br>You need <span class="grad">fewer repeated mistakes.</span></h1>
-  <p class="sub">NCERT-based CBT practice, guess tests, diagram questions and line-by-line rapid revision — built in simple English for students taking one more shot at NEET. Everything runs free, right here.</p>
-  <div class="hero-cta">
-    <a class="btn btn-primary" href="#products">Start Free Practice</a>
-    <button class="btn btn-ghost" onclick="downloadSample()">Free 7-Day Sample</button>
-  </div>
-  <p class="hero-note">No sign-up · Works on mobile &amp; PC · <b>tg@NEETXSTAR</b></p>
-  <div class="countdown" id="countdown"></div>
-  <p class="hero-note">to expected NEET 2027 date (2 May 2027, tentative — confirm from NTA)</p>
-  <div class="row"><button class="sbtn" id="shareBtn">Share this website</button></div>
-  </div>
-  <div class="dash" aria-hidden="true">
-    <div class="dash-head"><b>Grand Mock · Biology</b><span>LIVE CBT</span></div>
-    <div class="dash-score"><span class="big">642</span><small>/ 720<br>last mock score</small></div>
-    <div class="dash-bar"><i></i></div>
-    <div class="dash-pal"><i class="a">1</i><i class="a">2</i><i class="a">3</i><i class="a">4</i><i class="a">5</i><i class="a">6</i><i class="a">7</i><i class="a">8</i><i class="a">9</i><i class="a">10</i><i class="a">11</i><i class="a">12</i><i class="a">13</i><i class="a">14</i><i class="c">15</i><i class="">16</i><i class="m">17</i><i class="">18</i><i class="m">19</i><i class="">20</i></div>
-    <div class="dash-row">
-      <div><b>89%</b><span>Accuracy</span></div>
-      <div><b>21 days</b><span>Streak</span></div>
-      <div><b>+4 / −1</b><span>Marking</span></div>
+  <div class="cd-card">
+    <div class="cd-head"><span class="cd-title">NEET UG 2027 Countdown</span><span class="cd-badge">SXYDAISU</span></div>
+    <div class="countdown" id="countdown"></div>
+    <p class="cd-note">Expected exam date: 2 May 2027 (tentative — confirm from NTA). Fewer repeated mistakes, daily.</p>
+    <div class="cd-cta">
+      <a class="btn btn-light" href="#products">Start Free Practice</a>
+      <button class="btn btn-outline-light" onclick="downloadSample()">Free 7-Day Sample</button>
+      <button class="btn btn-outline-light" id="shareBtn">Share</button>
     </div>
   </div>
- </div>
+  <div class="searchbar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="search" type="search" placeholder="Search tests… IOC, diagram, guess"></div>
+  <div class="pills">
+    <button class="fbtn on" data-f="all">All</button><button class="fbtn" data-f="biology">Biology</button>
+    <button class="fbtn" data-f="chemistry">Chemistry</button><button class="fbtn" data-f="guess">Guess</button>
+    <button class="fbtn" data-f="revision">Revision</button><button class="fbtn" data-f="neettest">NEET Test</button>
+  </div>
   <div class="stats">
     <div class="stat"><div class="num" data-count="9700">0</div><div class="lbl">Questions &amp; recall items</div></div>
     <div class="stat"><div class="num" data-count="10">0</div><div class="lbl">Separate practice sections</div></div>
@@ -408,16 +468,12 @@ html.tg-app .bottom-nav{height:0!important;max-height:0!important;overflow:hidde
   </div>
 </header>
 
-<section class="tiles-sec wrap" aria-label="Quick access"><div class="tiles"><a class="tile" href="#sec-biology"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M12 8c-4 0-7-2-7-5 4 0 7 2 7 5zm0 5c4 0 7-2 7-5-4 0-7 2-7 5zM12 16c-3 0-5 1.5-5 4 3 0 5-1.5 5-4z"/></svg></span><b>Biology</b><span>3,200 questions</span></a><a class="tile" href="#sec-ioc"><span class="ic"><svg viewBox="0 0 24 24"><path d="M10 3h4M11 3v6l-5 9a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-5-9V3M8 15h8"/></svg></span><b>IOC</b><span>1,120 questions</span></a><a class="tile" href="#sec-tier1"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><b>Guess Papers</b><span>Tier 1 + Tier 2</span></a><a class="tile" href="#sec-diagram"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>Diagram</b><span>640 questions</span></a><a class="tile" href="#sec-recall"><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></span><b>Recall</b><span>1,400 flashcards</span></a><a class="tile" href="#sec-neet-test"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6zM14 2v4h4M9 12h6M9 16h6"/></svg></span><b>NEET Test</b><span>Aakash · PW</span></a></div></section>
+<section class="tiles-sec wrap" aria-label="Quick access"><div class="tiles" id="tiles"><a class="tile" href="cbt.html?test=biology-3200" data-cat="biology"><span class="ic" style="--ic:#22d3a5"><svg viewBox="0 0 24 24"><path d="M12 3v18M12 8c-4 0-7-2-7-5 4 0 7 2 7 5zm0 5c4 0 7-2 7-5-4 0-7 2-7 5zM12 16c-3 0-5 1.5-5 4 3 0 5-1.5 5-4z"/></svg></span><b>Biology CBT</b><span class="tile-sub">3,200 questions · 32 chapters</span><span class="tile-bar"><i style="width:100%;background:#22d3a5"></i></span></a><a class="tile" href="cbt.html?test=deep-1080" data-cat="biology"><span class="ic" style="--ic:#a78bfa"><svg viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 3c0 .6.2 1.2.5 1.7A3 3 0 0 0 6 17a3 3 0 0 0 3 3V4zm6 0a3 3 0 0 1 3 3 3 3 0 0 1 2 3c0 .6-.2 1.2-.5 1.7A3 3 0 0 1 18 17a3 3 0 0 1-3 3V4z"/></svg></span><b>Deep Conceptual</b><span class="tile-sub">1,080 questions · 3 units</span><span class="tile-bar"><i style="width:34%;background:#a78bfa"></i></span></a><a class="tile" href="cbt.html?test=tier1-1024" data-cat="biology guess"><span class="ic" style="--ic:#fbbf24"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><b>Tier-1 Guess</b><span class="tile-sub">1,024 questions · 16 chapters</span><span class="tile-bar"><i style="width:32%;background:#fbbf24"></i></span></a><a class="tile" href="cbt.html?test=tier2-1056" data-cat="biology guess"><span class="ic" style="--ic:#f59e0b"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><b>Tier-2 Guess</b><span class="tile-sub">1,056 questions · 11 chapters</span><span class="tile-bar"><i style="width:33%;background:#f59e0b"></i></span></a><a class="tile" href="cbt.html?test=air1-180" data-cat="biology guess"><span class="ic" style="--ic:#f472b6"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4zM7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg></span><b>AIR-1 Paper 180</b><span class="tile-sub">180 questions · 720 marks</span><span class="tile-bar"><i style="width:18%;background:#f472b6"></i></span></a><a class="tile" href="cbt.html?test=ioc-1120" data-cat="chemistry"><span class="ic" style="--ic:#38bdf8"><svg viewBox="0 0 24 24"><path d="M10 3h4M11 3v6l-5 9a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-5-9V3M8 15h8"/></svg></span><b>IOC Guess</b><span class="tile-sub">1,120 questions · Med + Hard</span><span class="tile-bar"><i style="width:35%;background:#38bdf8"></i></span></a><a class="tile" href="cbt.html?test=diagram-640" data-cat="biology"><span class="ic" style="--ic:#c084fc"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>Diagram CBT</b><span class="tile-sub">640 questions · 32 chapters</span><span class="tile-bar"><i style="width:20%;background:#c084fc"></i></span></a><a class="tile" href="cbt.html?test=ioc-recall" data-cat="chemistry revision"><span class="ic" style="--ic:#2dd4bf"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></span><b>IOC Line Recall</b><span class="tile-sub">1,400 flashcards · 7 chapters</span><span class="tile-bar"><i style="width:44%;background:#2dd4bf"></i></span></a><a class="tile" href="#sec-neet-test" data-cat="biology chemistry neettest"><span class="ic" style="--ic:#fb7185"><svg viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6zM14 2v4h4M9 12h6M9 16h6"/></svg></span><b>NEET Test</b><span class="tile-sub">Aakash · PW papers</span><span class="tile-bar"><i style="width:12%;background:#fb7185"></i></span></a><a class="tile" href="#sec-plan" data-cat="plan revision"><span class="ic" style="--ic:#facc15"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><b>90-Day Boost Plan</b><span class="tile-sub">Free 7-day sample PDF</span><span class="tile-bar"><i style="width:25%;background:#facc15"></i></span></a></div><p id="noTiles" class="lead hidden">No test matches. Try another word.</p></section>
 <section id="products" class="wrap">
   <p class="kicker">The Arsenal</p>
   <h2>Every product, its own section — free, right here</h2>
   <p class="lead">Each test below has its own separate section and runs free on this website in CBT mode — no sign-up, no payment. Timer, colour palette, Mark for Review, +4 / &minus;1 scoring and explained review in every test.</p>
-  <div class="tools"><input id="search" type="search" placeholder="Search sections… e.g. IOC, diagram, guess">
-<button class="fbtn on" data-f="all">All</button><button class="fbtn" data-f="biology">Biology</button>
-<button class="fbtn" data-f="chemistry">Chemistry</button><button class="fbtn" data-f="revision">Revision</button>
-<button class="fbtn" data-f="plan">Plan</button></div>
-  <div class="jumpnav"><a href="#sec-biology">Biology</a><a href="#sec-deep">Deep</a><a href="#sec-tier1">Guess T1</a><a href="#sec-tier2">Guess T2</a><a href="#sec-air1">AIR-1 Paper</a><a href="#sec-ioc">IOC</a><a href="#sec-diagram">Diagram</a><a href="#sec-recall">Recall</a><a href="#sec-plan">Plan</a><a href="#sec-neet-test">NEET Test</a></div>
+    <div class="jumpnav"><a href="#sec-biology">Biology</a><a href="#sec-deep">Deep</a><a href="#sec-tier1">Guess T1</a><a href="#sec-tier2">Guess T2</a><a href="#sec-air1">AIR-1 Paper</a><a href="#sec-ioc">IOC</a><a href="#sec-diagram">Diagram</a><a href="#sec-recall">Recall</a><a href="#sec-plan">Plan</a><a href="#sec-neet-test">NEET Test</a></div>
   <p id="noRes" class="lead hidden">No section matches. Try another word.</p>
 </section>
 <section id="sec-biology" class="prod-sec wrap reveal acc-green" data-cat="biology">
@@ -446,7 +502,7 @@ html.tg-app .bottom-nav{height:0!important;max-height:0!important;overflow:hidde
     <div class="showcase"><div class="big-num">1,080</div><div class="big-lbl">Deep Questions</div><div class="modes"><span>Grand Test</span><span>Unit Test</span><span>Chapter Test</span><span>Marathon</span></div></div>
   </div>
 </section>
-<section id="sec-tier1" class="prod-sec wrap reveal acc-gold" data-cat="biology">
+<section id="sec-tier1" class="prod-sec wrap reveal acc-gold" data-cat="biology guess">
   <div class="inner">
     <div>
       <p class="kicker">Section 3 · Guess · Tier 1</p>
@@ -459,7 +515,7 @@ html.tg-app .bottom-nav{height:0!important;max-height:0!important;overflow:hidde
     <div class="showcase"><div class="big-num">1,024</div><div class="big-lbl">Tier-1 Guess Questions</div><div class="modes"><span>Grand Mock 90</span><span>Group Test</span><span>Chapter Test</span><span>Marathon</span></div></div>
   </div>
 </section>
-<section id="sec-tier2" class="prod-sec wrap reveal alt flip acc-gold" data-cat="biology">
+<section id="sec-tier2" class="prod-sec wrap reveal alt flip acc-gold" data-cat="biology guess">
   <div class="inner">
     <div>
       <p class="kicker">Section 4 · Guess · Tier 2</p>
@@ -472,7 +528,7 @@ html.tg-app .bottom-nav{height:0!important;max-height:0!important;overflow:hidde
     <div class="showcase"><div class="big-num">1,056</div><div class="big-lbl">Tier-2 Guess Questions</div><div class="modes"><span>Grand Mock 90</span><span>Group Test</span><span>Chapter Test</span><span>Marathon</span></div></div>
   </div>
 </section>
-<section id="sec-air1" class="prod-sec wrap reveal acc-pink" data-cat="biology">
+<section id="sec-air1" class="prod-sec wrap reveal acc-pink" data-cat="biology guess">
   <div class="inner">
     <div>
       <p class="kicker">Section 5 · Full Paper</p>
@@ -537,7 +593,7 @@ html.tg-app .bottom-nav{height:0!important;max-height:0!important;overflow:hidde
     <div class="showcase"><div class="big-num">90</div><div class="big-lbl">Day Plan</div><div class="modes"><span>Rebuild</span><span>Strengthen</span><span>Mock + Revision</span></div></div>
   </div>
 </section>
-<section id="sec-neet-test" class="prod-sec wrap reveal alt acc-pink" data-cat="biology chemistry">
+<section id="sec-neet-test" class="prod-sec wrap reveal alt acc-pink" data-cat="biology chemistry neettest">
   <p class="kicker">Section 10 · NEET Test Papers</p>
   <h2>NEET Test — Institute Papers in CBT Mode</h2>
   <p class="desc">Full NEET test papers converted into real-exam CBT mode — attempt on this website with timer, palette, +4 / −1 scoring and explained review. New papers are added here regularly.</p>
@@ -743,13 +799,14 @@ document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 
 <script src="free-sample.js"></script>
+</main>
 <nav class="bottom-nav" aria-label="Mobile">
  <a href="#top"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Home</a>
  <a href="#products"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Practice</a>
  <a href="#sec-neet-test"><svg viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6zM14 2v4h4"/></svg>NEET Test</a>
  <a href="https://t.me/NEETXSTAR" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>Telegram</a>
 </nav>
-<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button id="topBtn" onclick="document.getElementById('appMain').scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
 const DEMO=[{"s": "Biology", "q": "A person with blood group AB can receive blood from which donor with least risk in an emergency transfusion? (RBC transfusion)", "o": ["A only", "B only", "AB, A, B and O", "O only"], "a": 2, "e": "AB has no anti-A/anti-B antibodies, so it is the universal recipient for RBCs."}, {"s": "Biology", "q": "Which statement about the lac operon is correct?", "o": ["Lactose binds the repressor and inactivates it", "The repressor binds the promoter", "CAP binds when glucose is high", "z gene codes for permease"], "a": 0, "e": "Lactose (allolactose) inactivates the repressor, switching the operon on."}, {"s": "Biology", "q": "In a dihybrid cross AaBb \u00d7 AaBb, the phenotypic ratio 9:3:3:1 assumes:", "o": ["Linkage of both genes", "Independent assortment", "Incomplete dominance", "Epistasis"], "a": 1, "e": "9:3:3:1 appears only when genes assort independently."}, {"s": "Biology", "q": "Which hormone is released from the posterior pituitary?", "o": ["Prolactin", "Growth hormone", "Oxytocin", "TSH"], "a": 2, "e": "Oxytocin and vasopressin are released from posterior pituitary (made in hypothalamus)."}, {"s": "Biology", "q": "The oxygen dissociation curve shifts right when:", "o": ["pH increases", "CO2 decreases", "Temperature increases", "2,3-BPG decreases"], "a": 2, "e": "Higher temperature, CO2, H+ and 2,3-BPG shift the curve right, favouring O2 release."}, {"s": "Biology", "q": "Which is NOT a function of the liver?", "o": ["Bile production", "Urea formation", "Insulin secretion", "Glycogen storage"], "a": 2, "e": "Insulin is secreted by beta cells of pancreas, not liver."}, {"s": "Biology", "q": "In photosynthesis, the Z-scheme involves:", "o": ["Only PS I", "PS II then PS I", "Only cyclic flow", "Fermentation"], "a": 1, "e": "Non-cyclic flow: water \u2192 PS II \u2192 cytochrome b6f \u2192 PS I \u2192 NADP+."}, {"s": "Biology", "q": "A test cross is used to find:", "o": ["Genotype of dominant parent", "Phenotype of recessive", "Mutation rate", "Linkage distance only"], "a": 0, "e": "Crossing with homozygous recessive reveals the dominant individual's genotype."}, {"s": "Biology", "q": "Which cell organelle is called the powerhouse and has its own DNA?", "o": ["Golgi body", "Mitochondrion", "Lysosome", "Ribosome"], "a": 1, "e": "Mitochondria produce ATP and contain circular DNA and 70S ribosomes."}, {"s": "Biology", "q": "Hardy-Weinberg equilibrium is disturbed by:", "o": ["Random mating", "Large population", "Migration", "No mutation"], "a": 2, "e": "Migration (gene flow), mutation, selection, drift and non-random mating disturb equilibrium."}, {"s": "IOC", "q": "Which order of ionic radii is correct?", "o": ["Na+ > Mg2+ > Al3+", "Al3+ > Mg2+ > Na+", "Mg2+ > Na+ > Al3+", "All equal"], "a": 0, "e": "Isoelectronic species: higher nuclear charge pulls electrons closer, so Na+ largest."}, {"s": "IOC", "q": "Bond order of O2+ is:", "o": ["2", "2.5", "3", "1.5"], "a": 1, "e": "O2 bond order 2; removing an antibonding electron raises it to 2.5."}, {"s": "IOC", "q": "Which molecule is square planar?", "o": ["XeF4", "CH4", "NH3", "SF6"], "a": 0, "e": "XeF4: sp3d2 with 2 lone pairs gives square planar shape."}, {"s": "IOC", "q": "Strongest oxoacid among these is:", "o": ["HClO", "HClO2", "HClO3", "HClO4"], "a": 3, "e": "More oxygens stabilise conjugate base; HClO4 is strongest."}, {"s": "IOC", "q": "[Ni(CN)4]2- is:", "o": ["Tetrahedral, paramagnetic", "Square planar, diamagnetic", "Octahedral, diamagnetic", "Square planar, paramagnetic"], "a": 1, "e": "CN- is strong field; Ni2+ d8 pairs up, dsp2 square planar, diamagnetic."}, {"s": "IOC", "q": "KMnO4 in acidic medium is reduced to:", "o": ["MnO2", "Mn2+", "MnO4 2-", "Mn"], "a": 1, "e": "Acidic medium: MnO4- + 8H+ + 5e- \u2192 Mn2+ + 4H2O."}, {"s": "IOC", "q": "Which has highest first ionisation enthalpy?", "o": ["Na", "Mg", "Al", "Si"], "a": 3, "e": "Across period IE generally increases; Si highest among these (Mg > Al is the exception pair)."}, {"s": "IOC", "q": "Inert pair effect is strongest in:", "o": ["Group 13 top", "Pb (group 14 bottom)", "Carbon", "Boron"], "a": 1, "e": "Inert pair effect increases down group; Pb2+ more stable than Pb4+."}, {"s": "IOC", "q": "Brown ring test confirms:", "o": ["SO4 2-", "NO3-", "Cl-", "CO3 2-"], "a": 1, "e": "Brown ring of [Fe(H2O)5(NO)]2+ confirms nitrate."}, {"s": "IOC", "q": "Lanthanide contraction is due to:", "o": ["Good shielding by 4f", "Poor shielding by 4f", "s-block effect", "Relativistic effect only"], "a": 1, "e": "4f electrons shield poorly, so effective nuclear charge rises and size contracts."}];
 const FLASH=[{"ch": "Classification of Elements and Periodicity in Properties", "q": "Dobereiner grouped similar elements in sets of how many?", "a": "Triads (groups of three)", "w": "Each triad showed a mass pattern."}, {"ch": "Classification of Elements and Periodicity in Properties", "q": "Why is the d-block called the transition block?", "a": "Its properties lie between reactive s-block metals and p-block elements", "w": "It bridges the two sides of the table."}, {"ch": "Classification of Elements and Periodicity in Properties", "q": "First ionisation enthalpy of B (kJ mol\u207b\u00b9)?", "a": "801", "w": "Lower than Be despite being to its right."}, {"ch": "Classification of Elements and Periodicity in Properties", "q": "Metals vs non-metals: whose \u0394egH is generally more negative?", "a": "Non-metals", "w": "Smaller size, higher Zeff and near-octet configuration attract electrons."}, {"ch": "Classification of Elements and Periodicity in Properties", "q": "Why does alkali-metal reactivity increase down the group?", "a": "Ionisation enthalpy falls as size increases", "w": "The ns\u00b9 electron is lost more easily."}, {"ch": "Chemical Bonding and Molecular Structure", "q": "Why does covalent character increase with a small cation and large anion?", "a": "Polarisation of anion by cation increases", "w": "Electron cloud is pulled between nuclei, like sharing."}, {"ch": "Chemical Bonding and Molecular Structure", "q": "What is resonance hybrid?", "a": "Actual structure, average of canonical structures", "w": "It is more stable than any single canonical form."}, {"ch": "Chemical Bonding and Molecular Structure", "q": "Shape of XeF\u2082 is?", "a": "Linear", "w": "2 bond pairs + 3 lone pairs on Xe."}, {"ch": "Chemical Bonding and Molecular Structure", "q": "Compare bond order and stability of N\u2082 and N\u2082\u207a.", "a": "N\u2082: 3, more stable; N\u2082\u207a: 2.5, less stable", "w": "Electron removed from bonding orbital in N\u2082\u207a."}, {"ch": "The p-Block Elements (Class 11)", "q": "What is the trend in ionic character of MCl\u2083 down Group 13?", "a": "It increases from BCl\u2083 to TlCl\u2083", "w": "Larger, less polarising cations down the group."}, {"ch": "The p-Block Elements (Class 11)", "q": "Why does diborane act as a Lewis acid towards NH\u2083 and CO?", "a": "Electron-deficient B accepts lone pair", "w": "Bridges can cleave by donor molecules."}, {"ch": "The p-Block Elements (Class 11)", "q": "Compare CO\u2082 and PbO\u2082 chemical nature.", "a": "CO\u2082 acidic, non-oxidising; PbO\u2082 amphoteric, strong oxidising", "w": "Pb(IV) wants to become Pb(II)."}, {"ch": "The p-Block Elements (Class 11)", "q": "Predict product of CO\u2082 passed in excess into NaOH solution.", "a": "NaHCO\u2083, sodium hydrogencarbonate", "w": "Excess CO\u2082 gives bicarbonate, not carbonate."}, {"ch": "The p-Block Elements (Class 12)", "q": "Why is N\u2082 chemically inert at room temperature?", "a": "Very strong triple bond, high bond dissociation enthalpy", "w": "Breaking N\u2261N needs large energy."}, {"ch": "The p-Block Elements (Class 12)", "q": "Formula of metaphosphoric acid?", "a": "(HPO\u2083)\u2099", "w": "Cyclic / polymeric structure."}, {"ch": "The p-Block Elements (Class 12)", "q": "Why are both O\u2013O bonds in ozone equal in length?", "a": "Resonance between two structures", "w": "Bond order 1.5 each."}, {"ch": "The p-Block Elements (Class 12)", "q": "Why is boiling point of HF highest among HX?", "a": "Hydrogen bonding between HF molecules", "w": "Order: HF > HI > HBr > HCl."}, {"ch": "The p-Block Elements (Class 12)", "q": "Why does Xe form compounds but He/Ne do not?", "a": "Xe larger, lower ionisation enthalpy, vacant d-orbitals", "w": "He/Ne small, very high IE."}, {"ch": "The d- and f-Block Elements", "q": "Which 3d metal has the lowest enthalpy of atomisation, about 126 kJ mol\u207b\u00b9?", "a": "Zn", "w": "No unpaired d electrons means weak metallic bonding."}, {"ch": "The d- and f-Block Elements", "q": "Cu metal is paramagnetic, but what is the magnetic nature of Cu\u207a?", "a": "Diamagnetic", "w": "Cu\u207a is 3d\u00b9\u2070 with no unpaired electrons."}, {"ch": "The d- and f-Block Elements", "q": "What happens when KMnO\u2084 is heated to 513 K?", "a": "2KMnO\u2084 \u2192 K\u2082MnO\u2084 + MnO\u2082 + O\u2082", "w": "Oxygen is released on strong heating."}, {"ch": "The d- and f-Block Elements", "q": "Compare La\u00b3\u207a and Lu\u00b3\u207a in size.", "a": "La\u00b3\u207a is the largest and Lu\u00b3\u207a the smallest lanthanide ion", "w": "Ionic radius decreases steadily across the series."}, {"ch": "Coordination Compounds", "q": "What are the charge and denticity of oxalate, C\u2082O\u2084\u00b2\u207b?", "a": "Charge \u20132 and bidentate", "w": "Three oxalates give coordination number 6 in [Fe(C\u2082O\u2084)\u2083]\u00b3\u207b."}, {"ch": "Coordination Compounds", "q": "What is optical isomerism?", "a": "Non-superimposable mirror images rotate plane-polarised light", "w": "The two forms are enantiomers: d and l."}, {"ch": "Coordination Compounds", "q": "Predict hybridisation, geometry and unpaired electrons in [Fe(H\u2082O)\u2086]\u00b2\u207a.", "a": "sp\u00b3d\u00b2, octahedral, 4 unpaired", "w": "H\u2082O weak for Fe(II) d\u2076: high spin."}, {"ch": "Coordination Compounds", "q": "What is a metal carbonyl? Give two examples.", "a": "Complex of metal with CO ligands; e.g. [Ni(CO)\u2084], [Fe(CO)\u2085]", "w": "CO binds through carbon as carbonyl ligand."}, {"ch": "Salt Analysis", "q": "What happens on heating lead nitrate?", "a": "Crackling, brown NO\u2082 gas, yellow PbO residue", "w": "Lead nitrate decomposes with decrepitation."}, {"ch": "Salt Analysis", "q": "What fumes does a nitrate give with conc. H\u2082SO\u2084 on warming?", "a": "Brown NO\u2082 fumes", "w": "HNO\u2083 vapour decomposes to NO\u2082."}, {"ch": "Salt Analysis", "q": "Why must NH\u2084\u207a be tested first, before group separation?", "a": "Group reagents contain NH\u2084\u207a salts", "w": "Later tests would give false NH\u2084\u207a result."}, {"ch": "Salt Analysis", "q": "Why does PbO\u2082/HNO\u2083 turn Mn\u00b2\u207a purple?", "a": "Strong oxidation to MnO\u2084\u207b", "w": "Mn(II) \u2192 Mn(VII)."}];
@@ -766,13 +823,16 @@ document.getElementById('shareBtn').onclick=async()=>{let u=location.href;
 if(navigator.share){try{await navigator.share({title:'SXYDAISU — NEET 2027 Boost',url:u})}catch(e){}}
 else{await navigator.clipboard.writeText(u);alert('Link copied: '+u);}};
 // back to top
-addEventListener('scroll',()=>document.getElementById('topBtn').style.display=scrollY>600?'block':'none');
+document.getElementById('appMain').addEventListener('scroll',function(){document.getElementById('topBtn').style.display=this.scrollTop>600?'block':'none';});
 // search + filter
 let curF='all';
 function applyFilter(){let q=document.getElementById('search').value.toLowerCase();let n=0;
 document.querySelectorAll('.prod-sec').forEach(c=>{let ok=(curF=='all'||c.dataset.cat.split(' ').includes(curF))&&c.textContent.toLowerCase().includes(q);
 c.classList.toggle('hidden',!ok);if(ok)n++;});
-document.getElementById('noRes').classList.toggle('hidden',n>0);}
+let tn=0;document.querySelectorAll('#tiles .tile').forEach(c=>{let ok=(curF=='all'||(c.dataset.cat||'').split(' ').includes(curF))&&c.textContent.toLowerCase().includes(q);
+c.classList.toggle('hidden',!ok);if(ok)tn++;});
+document.getElementById('noRes').classList.toggle('hidden',n>0);
+let nt=document.getElementById('noTiles');if(nt)nt.classList.toggle('hidden',tn>0);}
 document.getElementById('search').addEventListener('input',applyFilter);
 document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');curF=b.dataset.f;applyFilter();});
 // demo CBT
@@ -838,8 +898,8 @@ renderFlash();
    if(gate.parentNode) gate.remove();
    var fix=function(){
      try{ document.body.style.display='none'; void document.body.offsetHeight; document.body.style.display=''; }catch(e){}
-     window.scrollTo(0,0);
-     try{ requestAnimationFrame(function(){ window.scrollTo(0,0); }); }catch(e){}
+     window.scrollTo(0,0); var am=document.getElementById('appMain'); if(am)am.scrollTop=0;
+     try{ requestAnimationFrame(function(){ window.scrollTo(0,0); var am=document.getElementById('appMain'); if(am)am.scrollTop=0; }); }catch(e){}
      document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
      try{ window.dispatchEvent(new Event('resize')); }catch(e){}
    };
@@ -854,7 +914,7 @@ renderFlash();
    try{
      var u=tg.initDataUnsafe&&tg.initDataUnsafe.user;
      var el=document.getElementById('tgUser');
-     if(u&&u.first_name&&el){ el.textContent='Hi, '+u.first_name; el.style.display='inline-flex'; }
+     if(u&&u.first_name){ var g=document.getElementById('greetName'); if(g)g.textContent='Hello, '+u.first_name; if(el){el.textContent='Hi, '+u.first_name;} }
    }catch(e){}
    // Daily verification: unlock remembered for today only.
    var today=new Date(); var stamp=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
