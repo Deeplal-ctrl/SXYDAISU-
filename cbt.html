@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<script src="https://telegram.org/js/telegram-web-app.js"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SXYDAISU CBT Practice</title>
 <meta name="description" content="Free NEET 2027 CBT practice on SXYDAISU — timer, palette, +4/-1 scoring, explained review.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0f1e'/><text x='50' y='68' font-size='56' font-family='Arial' font-weight='bold' fill='%232ee6a8' text-anchor='middle'>S</text></svg>">
@@ -271,11 +272,9 @@ function recallWeak(){if(!rWeakSet.size)return;rPool=[...rWeakSet];rWeakMode=tru
 <script>
 (function(){
  // ===== Monetag Telegram Mini App rewarded ads config =====
- // TODO: Paste the TMA zone ID + SDK script from Monetag dashboard
- // (Monetag > Telegram Mini Apps > your app > Rewarded Interstitial).
- // The website zone is NOT a TMA zone. Until this is set, the Watch Ad
- // button stays in "Ads setup pending" state and never fake-completes.
- var MONETAG_TMA_ZONE=null;
+ // Monetag TMA rewarded interstitial zone (SDK tag in <head>).
+ // show_12610161() promise resolves after the ad is watched/closed.
+ var MONETAG_TMA_ZONE=12610161;
  var ADS_REQUIRED=3;
  var gate=document.getElementById('tgGate');
  var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
@@ -323,6 +322,13 @@ function recallWeak(){if(!rWeakSet.size)return;rPool=[...rWeakSet];rWeakMode=tru
      note.textContent='Ads abhi setup ho rahe hain. Thodi der me wapas aao — NEETXSTAR par update milega.';
      return;
    }
+   function preloadAd(){
+     try{
+       var f=window['show_'+MONETAG_TMA_ZONE];
+       if(typeof f==='function'){ var r=f({type:'preload'}); if(r&&r.catch) r.catch(function(){}); }
+     }catch(e){}
+   }
+   preloadAd();
    btn.addEventListener('click',function(){
      if(busy||done>=ADS_REQUIRED) return;
      var showFn=window['show_'+MONETAG_TMA_ZONE];
@@ -338,6 +344,7 @@ function recallWeak(){if(!rWeakSet.size)return;rPool=[...rWeakSet];rWeakMode=tru
          setTimeout(function(){ document.body.classList.remove('tg-locked'); gate.remove(); },600);
        }else{
          btn.disabled=false; btn.textContent='▶ Watch Ad '+(done+1)+' of '+ADS_REQUIRED;
+         preloadAd();
        }
      }).catch(function(){
        busy=false; btn.disabled=false;
