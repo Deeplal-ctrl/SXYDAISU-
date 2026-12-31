@@ -6,14 +6,14 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20261231-1730">
+<meta name="sx-build" content="20261231-1740">
 <script>
 (function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
 var inTG=!!(tg&&tg.initData)||/[#&]tgWebAppData=/.test(location.hash||'');if(!inTG)return;
 document.documentElement.classList.add('tg-app');var u=new URL(location.href);
-if(u.searchParams.get('v')!=='20261231-1730'){var key='sx_build_20261231-1730';var tried=false;
+if(u.searchParams.get('v')!=='20261231-1740'){var key='sx_build_20261231-1740';var tried=false;
 try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
-if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20261231-1730');location.replace(u.toString());}}
+if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20261231-1740');location.replace(u.toString());}}
 }catch(e){}})();
 </script>
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
@@ -206,16 +206,18 @@ var ITEMS=[
 {id:'pw',view:'neet',cat:'neettest',icon:'paper',color:'#a78bfa',name:'PW Tests',sub:'180 Q · 720 marks',type:'institute'},
 {id:'newlight',view:'neet',cat:'neettest',icon:'paper',color:'#fbbf24',name:'New Light Tests',sub:'180 Q · 720 marks',type:'institute'},
 {id:'allen',view:'neet',cat:'neettest',icon:'paper',color:'#fb7185',name:'ALLEN Tests',sub:'180 Q · 720 marks',type:'institute'},
+{id:'sarvam',view:'neet',cat:'neettest',icon:'paper',color:'#2dd4bf',name:'Sarvam Test Series',sub:'180 Q · 720 marks',type:'series'},
+{id:'abhyaas',view:'neet',cat:'neettest',icon:'paper',color:'#34d399',name:'Abhyaas Test Series',sub:'180 Q · 720 marks',type:'institute',hidden:true},
 {id:'recall',view:'revision',cat:'chemistry revision',icon:'bolt',color:'#2dd4bf',name:'IOC Line Recall',sub:'1,400 flashcards',chips:['1,400 cards','7 chapters','200 per chapter'],bullets:['Every NCERT IOC line as a card','Tap reveal + weak list','Shuffle sprint + marathon'],link:'cbt.html?test=ioc-recall'},
 {id:'flash',view:'revision',cat:'chemistry revision',icon:'card',color:'#facc15',name:'IOC Flashcards',sub:'30 demo cards',chips:['30 cards','Tap to reveal'],bullets:['Quick daily recall','Yaad tha / Nahi aaya marking'],type:'flash'},
 {id:'plan',view:'revision',cat:'revision',icon:'cal',color:'#f472b6',name:'90-Day Boost Plan',sub:'Free 7-day sample',chips:['90 days','3 phases','Mock every 7th day'],bullets:['Day-by-day plan for droppers','Mistake log + mock tracker','Free 7-day sample PDF'],type:'plan'}];
 var byId={};ITEMS.forEach(function(i){byId[i.id]=i;});
 function tileHTML(i){return '<button class="tile" data-cat="'+i.cat+'" data-open="'+i.id+'">'+ic(i.icon,i.color)+'<b>'+i.name+'</b><span class="tile-sub">'+i.sub+'</span></button>';}
-function rowHTML(i){return '<button class="row" data-cat="'+i.cat+'" data-open="'+i.id+'">'+ic(i.icon,i.color)+'<span class="rt"><b>'+i.name+'</b><span>'+i.sub+'</span></span>'+(i.type==='institute'?'<span class="soon">COMING SOON</span>':'')+'<span class="chev">›</span></button>';}
-document.getElementById('tiles').innerHTML=ITEMS.map(tileHTML).join('');
-document.getElementById('practiceRows').innerHTML=ITEMS.filter(function(i){return i.view==='practice';}).map(rowHTML).join('');
-document.getElementById('neetRows').innerHTML=ITEMS.filter(function(i){return i.view==='neet';}).map(rowHTML).join('');
-document.getElementById('revisionRows').innerHTML=ITEMS.filter(function(i){return i.view==='revision';}).map(rowHTML).join('');
+function rowHTML(i){return '<button class="row" data-cat="'+i.cat+'" data-open="'+i.id+'">'+ic(i.icon,i.color)+'<span class="rt"><b>'+i.name+'</b><span>'+i.sub+'</span></span>'+((i.type==='institute'||i.type==='series')?'<span class="soon">COMING SOON</span>':'')+'<span class="chev">›</span></button>';}
+document.getElementById('tiles').innerHTML=ITEMS.filter(function(i){return !i.hidden;}).map(tileHTML).join('');
+document.getElementById('practiceRows').innerHTML=ITEMS.filter(function(i){return i.view==='practice'&&!i.hidden;}).map(rowHTML).join('');
+document.getElementById('neetRows').innerHTML=ITEMS.filter(function(i){return i.view==='neet'&&!i.hidden;}).map(rowHTML).join('');
+document.getElementById('revisionRows').innerHTML=ITEMS.filter(function(i){return i.view==='revision'&&!i.hidden;}).map(rowHTML).join('');
 var FAQ=[['Is practice free?','Yes. All CBT practice here is free.'],
 ['Guess papers real hain?','No. Predicted practice hai, official/leaked nahi.'],
 ['Timer kitna hai?','Guess/deep tests me 30 sec per question.'],
@@ -241,6 +243,7 @@ else{try{await navigator.clipboard.writeText(u);alert('Link copied');}catch(e){}
 /* detail screens */
 function detailHTML(i){
 var head='<div class="detail-card">'+ic(i.icon,i.color)+'<h2>'+i.name+'</h2>';
+if(i.type==='series'){var sub=byId['abhyaas'];return head+'<div class="chips"><span class="chip">180 <span>questions</span></span><span class="chip">720 <span>marks</span></span><span class="chip">180 <span>minutes</span></span></div><div class="rows">'+rowHTML(sub)+'</div><a class="ghost-btn" href="https://t.me/NEETXSTAR" target="_blank" rel="noopener">Update ke liye NEETXSTAR join karo</a></div>';}
 if(i.type==='institute')return head+'<div class="chips"><span class="chip">180 <span>questions</span></span><span class="chip">720 <span>marks</span></span><span class="chip">180 <span>minutes</span></span></div><div class="soon-box">Coming Soon<br><span style="font-size:.85rem">First paper uploading soon.</span></div><a class="ghost-btn" href="https://t.me/NEETXSTAR" target="_blank" rel="noopener">Update ke liye NEETXSTAR join karo</a></div>';
 var chips='<div class="chips">'+(i.chips||[]).map(function(c){return '<span class="chip">'+c+'</span>';}).join('')+'</div>';
 var bullets='<ul class="bullets">'+(i.bullets||[]).map(function(b){return '<li>'+b+'</li>';}).join('')+'</ul>';
