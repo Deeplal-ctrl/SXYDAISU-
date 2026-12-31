@@ -129,6 +129,31 @@ footer a{color:var(--accent);font-weight:700}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 13px;font-size:1.1rem;cursor:pointer}
+@media(max-width:760px){.burger{display:block}.nav-links{display:none;position:absolute;top:64px;left:4%;right:4%;flex-direction:column;background:#0b1120;border:1px solid var(--line);border-radius:16px;padding:18px;gap:16px}.nav-links.open{display:flex}}
+.countdown{display:flex;gap:12px;justify-content:center;margin:26px 0 4px;flex-wrap:wrap}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;min-width:78px;text-align:center}
+.cd b{font-size:1.7rem;display:block;color:var(--accent)} .cd span{font-size:.72rem;color:var(--muted);letter-spacing:.15em}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.tools input{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:12px 20px;color:var(--text);font-size:.95rem}
+.fbtn{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:11px 20px;font-weight:700;cursor:pointer}
+.fbtn.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04241b;border-color:transparent}
+.card .get{margin-top:16px;display:inline-block;font-weight:800;color:var(--accent)}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-top:24px}
+.palette{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
+.pal{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--muted);font-weight:700;cursor:pointer}
+.pal.ans{background:var(--accent);color:#04241b}.pal.mark{background:var(--violet);color:#fff}.pal.cur{outline:2px solid var(--accent2)}
+.opt{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:13px 16px;margin:9px 0;cursor:pointer;font-size:.98rem}
+.opt.sel{border-color:var(--accent);background:rgba(34,211,165,.14)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.sbtn{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:11px 20px;font-weight:700;cursor:pointer}
+.sbtn.pri{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04241b;border:none}
+.timer{font-weight:900;color:var(--gold);font-size:1.15rem}
+.rev{border-top:1px solid var(--line);padding:14px 0}.ok{color:var(--accent)}.bad{color:#f87171}
+.flash{min-height:190px;display:grid;place-items:center;text-align:center;background:var(--card2);border:1px dashed var(--line);border-radius:16px;padding:28px;cursor:pointer;font-size:1.12rem}
+#topBtn{position:fixed;right:18px;bottom:18px;z-index:60;width:48px;height:48px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04241b;font-size:1.2rem;font-weight:900;cursor:pointer;display:none}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
@@ -138,12 +163,12 @@ footer a{color:var(--accent);font-weight:700}
   <div class="wrap nav-in">
     <a class="logo" href="#top"><span class="logo-mark">S</span><span>SXYDAISU<small>NEET 2027 BOOST</small></span></a>
     <div class="nav-links">
-      <a href="#products">Products</a>
+      <a href="#products">Products</a><a href="#demo">Free Demo CBT</a><a href="#flash">Flashcards</a>
       <a href="#free">Free Sample</a>
       <a href="#how">How It Works</a>
       <a href="#faq">FAQ</a>
     </div>
-    <a class="btn btn-primary btn-nav" href="https://t.me/sxydaisu" target="_blank" rel="noopener">Join Telegram</a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button><a class="btn btn-primary btn-nav" href="https://t.me/sxydaisu" target="_blank" rel="noopener">Join Telegram</a>
   </div>
 </nav>
 
@@ -152,10 +177,10 @@ footer a{color:var(--accent);font-weight:700}
   <h1>You don&rsquo;t need more notes.<br>You need <span class="grad">fewer repeated mistakes.</span></h1>
   <p class="sub">NCERT-based CBT practice, guess tests, diagram questions and line-by-line rapid revision — built in simple English for students taking one more shot at NEET.</p>
   <div class="hero-cta">
-    <a class="btn btn-primary" href="https://t.me/sxydaisu" target="_blank" rel="noopener">Get the Free 7-Day Sample</a>
+    <button class="btn btn-primary" onclick="downloadSample()">Download Free 7-Day Sample</button>
     <a class="btn btn-ghost" href="#products">See All Products</a>
   </div>
-  <p class="hero-note">Free sample is pinned on Telegram · <b>tg@sxydaisu</b></p>
+  <p class="hero-note">Free sample PDF downloads directly · also pinned on Telegram · <b>tg@sxydaisu</b></p><div class="countdown" id="countdown"></div><p class="hero-note">to expected NEET 2027 date (2 May 2027, tentative — confirm from NTA)</p><div class="row" style="justify-content:center"><button class="sbtn" id="shareBtn">Share this website</button></div>
 
   <div class="stats">
     <div class="stat"><div class="num" data-count="9700">0</div><div class="lbl">Original questions &amp; recall items</div></div>
@@ -170,69 +195,72 @@ footer a{color:var(--accent);font-weight:700}
   <h2>Practice that feels like the real exam</h2>
   <p class="lead">Every test runs in CBT mode — timer, colour palette, Mark for Review, +4 / &minus;1 scoring and explained review. Questions are framed the way an NTA examiner frames them.</p>
 
-  <div class="grid">
-    <article class="card reveal">
+  <div class="tools"><input id="search" type="search" placeholder="Search products… e.g. IOC, diagram, guess">
+<button class="fbtn on" data-f="all">All</button><button class="fbtn" data-f="biology">Biology</button>
+<button class="fbtn" data-f="chemistry">Chemistry</button><button class="fbtn" data-f="revision">Revision</button>
+<button class="fbtn" data-f="plan">Plan</button></div><p id="noRes" class="lead hidden">No product matches. Try another word.</p><div class="grid" id="grid">
+    <article class="card reveal" data-cat="biology">
       <span class="tag">Biology · Full Bank</span>
       <h3>Biology 3,200-Question CBT Bank</h3>
       <p>Complete Class 11 + 12 Biology — exactly 100 NCERT-based questions in every one of the 32 chapters, high-weightage topics first.</p>
       <div class="meta"><div>3,200 <span>questions</span></div><div>32 <span>chapters</span></div></div>
-    </article>
+    <a class="get" href="https://t.me/sxydaisu" target="_blank" rel="noopener">Get on Telegram →</a></article>
 
-    <article class="card reveal">
+    <article class="card reveal" data-cat="biology">
       <span class="tag violet">Deep Conceptual</span>
       <h3>Deep Conceptual Test — 1,080</h3>
       <p>Human Physiology, Genetics and Evolution at full depth: case-based, assertion&ndash;reason, match, numerical and NCERT-trap framing.</p>
       <div class="meta"><div>1,080 <span>questions</span></div><div>30s <span>per question</span></div></div>
-    </article>
+    <a class="get" href="https://t.me/sxydaisu" target="_blank" rel="noopener">Get on Telegram →</a></article>
 
-    <article class="card reveal">
+    <article class="card reveal" data-cat="biology">
       <span class="tag gold">Guess · Tier 1</span>
       <h3>AIR-1 Guess CBT — Tier 1</h3>
       <p>The 16 highest-weightage Biology chapters, 64 predicted-practice questions each, with a &ldquo;why guessed&rdquo; reason on every question.</p>
       <div class="meta"><div>1,024 <span>questions</span></div><div>16 <span>chapters</span></div></div>
-    </article>
+    <a class="get" href="https://t.me/sxydaisu" target="_blank" rel="noopener">Get on Telegram →</a></article>
 
-    <article class="card reveal">
+    <article class="card reveal" data-cat="biology">
       <span class="tag gold">Guess · Tier 2</span>
       <h3>Tier-2 Guess CBT</h3>
       <p>High-factual chapters where examples, diagrams and NCERT exceptions decide your rank — 96 twisted questions per chapter.</p>
       <div class="meta"><div>1,056 <span>questions</span></div><div>11 <span>chapters</span></div></div>
-    </article>
+    <a class="get" href="https://t.me/sxydaisu" target="_blank" rel="noopener">Get on Telegram →</a></article>
 
-    <article class="card reveal">
+    <article class="card reveal" data-cat="biology">
       <span class="tag">Full Paper</span>
       <h3>AIR-1 Guess Paper — 180</h3>
       <p>One fixed Biology paper, real NEET feel: 180 questions, 720 marks, Easy 54 / Medium 72 / Hard 54, all 32 chapters.</p>
       <div class="meta"><div>180 <span>questions</span></div><div>720 <span>marks</span></div></div>
-    </article>
+    <a class="get" href="https://t.me/sxydaisu" target="_blank" rel="noopener">Get on Telegram →</a></article>
 
-    <article class="card reveal">
+    <article class="card reveal" data-cat="chemistry">
       <span class="tag blue">Chemistry · IOC</span>
       <h3>IOC Guess CBT — 1,120</h3>
       <p>Inorganic Chemistry at Medium + Hard level only: periodicity, bonding, p-block, d &amp; f-block, coordination compounds, salt analysis.</p>
       <div class="meta"><div>1,120 <span>questions</span></div><div>7 <span>chapters</span></div></div>
-    </article>
+    <a class="get" href="https://t.me/sxydaisu" target="_blank" rel="noopener">Get on Telegram →</a></article>
 
-    <article class="card reveal">
+    <article class="card reveal" data-cat="biology">
       <span class="tag violet">Diagrams</span>
       <h3>Biology Diagram CBT — 640</h3>
       <p>Whole-Biology diagram practice: label + function, graph trends, pedigrees and predict-the-change questions, Medium + Hard twisted.</p>
       <div class="meta"><div>640 <span>questions</span></div><div>32 <span>chapters</span></div></div>
-    </article>
+    <a class="get" href="https://t.me/sxydaisu" target="_blank" rel="noopener">Get on Telegram →</a></article>
 
-    <article class="card reveal">
+    <article class="card reveal" data-cat="chemistry revision">
       <span class="tag blue">Rapid Revision</span>
       <h3>IOC NCERT Line Recall — 1,400</h3>
       <p>Every NCERT line of Inorganic Chemistry turned into a recall card, in NCERT order. Hide, recall, reveal, mark your weak lines.</p>
       <div class="meta"><div>1,400 <span>Q&amp;A cards</span></div><div>7 <span>chapters</span></div></div>
-    </article>
+    <a class="get" href="https://t.me/sxydaisu" target="_blank" rel="noopener">Get on Telegram →</a></article>
 
-    <article class="card reveal">
+    <article class="card reveal" data-cat="plan">
       <span class="tag gold">90-Day Plan</span>
       <h3>NEET 2027 Boost Pack</h3>
       <p>A day-by-day 90-day plan for droppers: rebuild, strengthen, then mock + rapid revision — with chapter tracker and mistake log.</p>
       <div class="meta"><div>90 <span>days</span></div><div>3 <span>phases</span></div></div>
-    </article>
+    <a class="get" href="https://t.me/sxydaisu" target="_blank" rel="noopener">Get on Telegram →</a></article>
   </div>
 
   <div class="feats" style="margin-top:34px">
@@ -245,12 +273,32 @@ footer a{color:var(--accent);font-weight:700}
   </div>
 </section>
 
+
+<section id="demo" class="wrap"><p class="kicker">Free Demo CBT</p><h2>Try a real CBT demo — right here</h2>
+<p class="lead">20 NEET-style questions (Biology + IOC, Medium/Hard), 30 seconds per question, +4 / −1 scoring, palette, Mark for Review and explained review. No sign-up.</p>
+<div class="demo" id="demoBox">
+<div id="demoStart"><button class="btn btn-primary" onclick="startDemo()">Start Free Demo CBT (10 min)</button></div>
+<div id="demoRun" class="hidden"><div style="display:flex;justify-content:space-between;align-items:center"><b id="qInfo"></b><span class="timer" id="timer">10:00</span></div>
+<div class="palette" id="palette"></div><p id="qText" style="font-size:1.08rem;font-weight:600"></p><div id="opts"></div>
+<div class="row"><button class="sbtn" onclick="prevQ()">← Previous</button><button class="sbtn" onclick="clearQ()">Clear</button>
+<button class="sbtn" onclick="markQ()">Mark for Review</button><button class="sbtn pri" onclick="saveNext()">Save &amp; Next →</button>
+<button class="sbtn" onclick="submitDemo()">Submit Test</button></div></div>
+<div id="demoResult" class="hidden"></div></div></section>
+
+<section id="flash" class="wrap"><p class="kicker">IOC Flashcards</p><h2>IOC NCERT Line Recall — demo cards</h2>
+<p class="lead">30 cards from the 1,400-card IOC Line Recall. Tap card to reveal, then mark honestly.</p>
+<div class="demo"><p id="flashInfo" style="color:var(--muted);font-weight:700"></p>
+<div class="flash" id="flashCard" onclick="revealFlash()"></div>
+<div class="row"><button class="sbtn pri" onclick="markFlash(true)">Yaad tha ✓</button>
+<button class="sbtn" onclick="markFlash(false)">Nahi aaya ✗</button>
+<button class="sbtn" onclick="shuffleFlash()">Shuffle</button><button class="sbtn" onclick="resetFlash()">Restart</button></div>
+<p id="flashScore" style="margin-top:14px;font-weight:800"></p></div></section>
 <section id="free" class="wrap">
   <div class="band reveal">
     <p class="kicker">Start Free</p>
     <h2>Try the free 7-day sample first</h2>
-    <p>Seven days of the Boost Pack — daily Biology and Physics/Chemistry blocks, a mock day, mock-analysis sheet and mistake log. No payment, no sign-up. It is pinned on our Telegram channel.</p>
-    <a class="btn btn-primary" href="https://t.me/sxydaisu" target="_blank" rel="noopener">Download Free on Telegram</a>
+    <p>Seven days of the Boost Pack — daily Biology and Physics/Chemistry blocks, a mock day, mock-analysis sheet and mistake log. No payment, no sign-up. Download it directly below, or get it pinned on our Telegram channel.</p>
+    <button class="btn btn-primary" onclick="downloadSample()">Download Free Sample PDF</button> <a class="btn btn-ghost" href="https://t.me/sxydaisu" target="_blank" rel="noopener">Join Telegram</a>
   </div>
 </section>
 
@@ -333,7 +381,7 @@ footer a{color:var(--accent);font-weight:700}
     <div class="foot-in">
       <a class="logo" href="#top"><span class="logo-mark">S</span><span>SXYDAISU<small>NEET 2027 BOOST</small></span></a>
       <div>
-        <a href="#products">Products</a> &nbsp;·&nbsp;
+        <a href="#products">Products</a><a href="#demo">Free Demo CBT</a><a href="#flash">Flashcards</a> &nbsp;·&nbsp;
         <a href="#free">Free Sample</a> &nbsp;·&nbsp;
         <a href="#faq">FAQ</a> &nbsp;·&nbsp;
         <a href="https://t.me/sxydaisu" target="_blank" rel="noopener">Telegram</a>
@@ -378,6 +426,66 @@ footer a{color:var(--accent);font-weight:700}
   els.forEach(function(el){io.observe(el);});
 })();
 document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+
+<script src="free-sample.js"></script>
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+const DEMO=[{"s": "Biology", "q": "A person with blood group AB can receive blood from which donor with least risk in an emergency transfusion? (RBC transfusion)", "o": ["A only", "B only", "AB, A, B and O", "O only"], "a": 2, "e": "AB has no anti-A/anti-B antibodies, so it is the universal recipient for RBCs."}, {"s": "Biology", "q": "Which statement about the lac operon is correct?", "o": ["Lactose binds the repressor and inactivates it", "The repressor binds the promoter", "CAP binds when glucose is high", "z gene codes for permease"], "a": 0, "e": "Lactose (allolactose) inactivates the repressor, switching the operon on."}, {"s": "Biology", "q": "In a dihybrid cross AaBb \u00d7 AaBb, the phenotypic ratio 9:3:3:1 assumes:", "o": ["Linkage of both genes", "Independent assortment", "Incomplete dominance", "Epistasis"], "a": 1, "e": "9:3:3:1 appears only when genes assort independently."}, {"s": "Biology", "q": "Which hormone is released from the posterior pituitary?", "o": ["Prolactin", "Growth hormone", "Oxytocin", "TSH"], "a": 2, "e": "Oxytocin and vasopressin are released from posterior pituitary (made in hypothalamus)."}, {"s": "Biology", "q": "The oxygen dissociation curve shifts right when:", "o": ["pH increases", "CO2 decreases", "Temperature increases", "2,3-BPG decreases"], "a": 2, "e": "Higher temperature, CO2, H+ and 2,3-BPG shift the curve right, favouring O2 release."}, {"s": "Biology", "q": "Which is NOT a function of the liver?", "o": ["Bile production", "Urea formation", "Insulin secretion", "Glycogen storage"], "a": 2, "e": "Insulin is secreted by beta cells of pancreas, not liver."}, {"s": "Biology", "q": "In photosynthesis, the Z-scheme involves:", "o": ["Only PS I", "PS II then PS I", "Only cyclic flow", "Fermentation"], "a": 1, "e": "Non-cyclic flow: water \u2192 PS II \u2192 cytochrome b6f \u2192 PS I \u2192 NADP+."}, {"s": "Biology", "q": "A test cross is used to find:", "o": ["Genotype of dominant parent", "Phenotype of recessive", "Mutation rate", "Linkage distance only"], "a": 0, "e": "Crossing with homozygous recessive reveals the dominant individual's genotype."}, {"s": "Biology", "q": "Which cell organelle is called the powerhouse and has its own DNA?", "o": ["Golgi body", "Mitochondrion", "Lysosome", "Ribosome"], "a": 1, "e": "Mitochondria produce ATP and contain circular DNA and 70S ribosomes."}, {"s": "Biology", "q": "Hardy-Weinberg equilibrium is disturbed by:", "o": ["Random mating", "Large population", "Migration", "No mutation"], "a": 2, "e": "Migration (gene flow), mutation, selection, drift and non-random mating disturb equilibrium."}, {"s": "IOC", "q": "Which order of ionic radii is correct?", "o": ["Na+ > Mg2+ > Al3+", "Al3+ > Mg2+ > Na+", "Mg2+ > Na+ > Al3+", "All equal"], "a": 0, "e": "Isoelectronic species: higher nuclear charge pulls electrons closer, so Na+ largest."}, {"s": "IOC", "q": "Bond order of O2+ is:", "o": ["2", "2.5", "3", "1.5"], "a": 1, "e": "O2 bond order 2; removing an antibonding electron raises it to 2.5."}, {"s": "IOC", "q": "Which molecule is square planar?", "o": ["XeF4", "CH4", "NH3", "SF6"], "a": 0, "e": "XeF4: sp3d2 with 2 lone pairs gives square planar shape."}, {"s": "IOC", "q": "Strongest oxoacid among these is:", "o": ["HClO", "HClO2", "HClO3", "HClO4"], "a": 3, "e": "More oxygens stabilise conjugate base; HClO4 is strongest."}, {"s": "IOC", "q": "[Ni(CN)4]2- is:", "o": ["Tetrahedral, paramagnetic", "Square planar, diamagnetic", "Octahedral, diamagnetic", "Square planar, paramagnetic"], "a": 1, "e": "CN- is strong field; Ni2+ d8 pairs up, dsp2 square planar, diamagnetic."}, {"s": "IOC", "q": "KMnO4 in acidic medium is reduced to:", "o": ["MnO2", "Mn2+", "MnO4 2-", "Mn"], "a": 1, "e": "Acidic medium: MnO4- + 8H+ + 5e- \u2192 Mn2+ + 4H2O."}, {"s": "IOC", "q": "Which has highest first ionisation enthalpy?", "o": ["Na", "Mg", "Al", "Si"], "a": 3, "e": "Across period IE generally increases; Si highest among these (Mg > Al is the exception pair)."}, {"s": "IOC", "q": "Inert pair effect is strongest in:", "o": ["Group 13 top", "Pb (group 14 bottom)", "Carbon", "Boron"], "a": 1, "e": "Inert pair effect increases down group; Pb2+ more stable than Pb4+."}, {"s": "IOC", "q": "Brown ring test confirms:", "o": ["SO4 2-", "NO3-", "Cl-", "CO3 2-"], "a": 1, "e": "Brown ring of [Fe(H2O)5(NO)]2+ confirms nitrate."}, {"s": "IOC", "q": "Lanthanide contraction is due to:", "o": ["Good shielding by 4f", "Poor shielding by 4f", "s-block effect", "Relativistic effect only"], "a": 1, "e": "4f electrons shield poorly, so effective nuclear charge rises and size contracts."}];
+const FLASH=[{"ch": "Classification of Elements and Periodicity in Properties", "q": "Dobereiner grouped similar elements in sets of how many?", "a": "Triads (groups of three)", "w": "Each triad showed a mass pattern."}, {"ch": "Classification of Elements and Periodicity in Properties", "q": "Why is the d-block called the transition block?", "a": "Its properties lie between reactive s-block metals and p-block elements", "w": "It bridges the two sides of the table."}, {"ch": "Classification of Elements and Periodicity in Properties", "q": "First ionisation enthalpy of B (kJ mol\u207b\u00b9)?", "a": "801", "w": "Lower than Be despite being to its right."}, {"ch": "Classification of Elements and Periodicity in Properties", "q": "Metals vs non-metals: whose \u0394egH is generally more negative?", "a": "Non-metals", "w": "Smaller size, higher Zeff and near-octet configuration attract electrons."}, {"ch": "Classification of Elements and Periodicity in Properties", "q": "Why does alkali-metal reactivity increase down the group?", "a": "Ionisation enthalpy falls as size increases", "w": "The ns\u00b9 electron is lost more easily."}, {"ch": "Chemical Bonding and Molecular Structure", "q": "Why does covalent character increase with a small cation and large anion?", "a": "Polarisation of anion by cation increases", "w": "Electron cloud is pulled between nuclei, like sharing."}, {"ch": "Chemical Bonding and Molecular Structure", "q": "What is resonance hybrid?", "a": "Actual structure, average of canonical structures", "w": "It is more stable than any single canonical form."}, {"ch": "Chemical Bonding and Molecular Structure", "q": "Shape of XeF\u2082 is?", "a": "Linear", "w": "2 bond pairs + 3 lone pairs on Xe."}, {"ch": "Chemical Bonding and Molecular Structure", "q": "Compare bond order and stability of N\u2082 and N\u2082\u207a.", "a": "N\u2082: 3, more stable; N\u2082\u207a: 2.5, less stable", "w": "Electron removed from bonding orbital in N\u2082\u207a."}, {"ch": "The p-Block Elements (Class 11)", "q": "What is the trend in ionic character of MCl\u2083 down Group 13?", "a": "It increases from BCl\u2083 to TlCl\u2083", "w": "Larger, less polarising cations down the group."}, {"ch": "The p-Block Elements (Class 11)", "q": "Why does diborane act as a Lewis acid towards NH\u2083 and CO?", "a": "Electron-deficient B accepts lone pair", "w": "Bridges can cleave by donor molecules."}, {"ch": "The p-Block Elements (Class 11)", "q": "Compare CO\u2082 and PbO\u2082 chemical nature.", "a": "CO\u2082 acidic, non-oxidising; PbO\u2082 amphoteric, strong oxidising", "w": "Pb(IV) wants to become Pb(II)."}, {"ch": "The p-Block Elements (Class 11)", "q": "Predict product of CO\u2082 passed in excess into NaOH solution.", "a": "NaHCO\u2083, sodium hydrogencarbonate", "w": "Excess CO\u2082 gives bicarbonate, not carbonate."}, {"ch": "The p-Block Elements (Class 12)", "q": "Why is N\u2082 chemically inert at room temperature?", "a": "Very strong triple bond, high bond dissociation enthalpy", "w": "Breaking N\u2261N needs large energy."}, {"ch": "The p-Block Elements (Class 12)", "q": "Formula of metaphosphoric acid?", "a": "(HPO\u2083)\u2099", "w": "Cyclic / polymeric structure."}, {"ch": "The p-Block Elements (Class 12)", "q": "Why are both O\u2013O bonds in ozone equal in length?", "a": "Resonance between two structures", "w": "Bond order 1.5 each."}, {"ch": "The p-Block Elements (Class 12)", "q": "Why is boiling point of HF highest among HX?", "a": "Hydrogen bonding between HF molecules", "w": "Order: HF > HI > HBr > HCl."}, {"ch": "The p-Block Elements (Class 12)", "q": "Why does Xe form compounds but He/Ne do not?", "a": "Xe larger, lower ionisation enthalpy, vacant d-orbitals", "w": "He/Ne small, very high IE."}, {"ch": "The d- and f-Block Elements", "q": "Which 3d metal has the lowest enthalpy of atomisation, about 126 kJ mol\u207b\u00b9?", "a": "Zn", "w": "No unpaired d electrons means weak metallic bonding."}, {"ch": "The d- and f-Block Elements", "q": "Cu metal is paramagnetic, but what is the magnetic nature of Cu\u207a?", "a": "Diamagnetic", "w": "Cu\u207a is 3d\u00b9\u2070 with no unpaired electrons."}, {"ch": "The d- and f-Block Elements", "q": "What happens when KMnO\u2084 is heated to 513 K?", "a": "2KMnO\u2084 \u2192 K\u2082MnO\u2084 + MnO\u2082 + O\u2082", "w": "Oxygen is released on strong heating."}, {"ch": "The d- and f-Block Elements", "q": "Compare La\u00b3\u207a and Lu\u00b3\u207a in size.", "a": "La\u00b3\u207a is the largest and Lu\u00b3\u207a the smallest lanthanide ion", "w": "Ionic radius decreases steadily across the series."}, {"ch": "Coordination Compounds", "q": "What are the charge and denticity of oxalate, C\u2082O\u2084\u00b2\u207b?", "a": "Charge \u20132 and bidentate", "w": "Three oxalates give coordination number 6 in [Fe(C\u2082O\u2084)\u2083]\u00b3\u207b."}, {"ch": "Coordination Compounds", "q": "What is optical isomerism?", "a": "Non-superimposable mirror images rotate plane-polarised light", "w": "The two forms are enantiomers: d and l."}, {"ch": "Coordination Compounds", "q": "Predict hybridisation, geometry and unpaired electrons in [Fe(H\u2082O)\u2086]\u00b2\u207a.", "a": "sp\u00b3d\u00b2, octahedral, 4 unpaired", "w": "H\u2082O weak for Fe(II) d\u2076: high spin."}, {"ch": "Coordination Compounds", "q": "What is a metal carbonyl? Give two examples.", "a": "Complex of metal with CO ligands; e.g. [Ni(CO)\u2084], [Fe(CO)\u2085]", "w": "CO binds through carbon as carbonyl ligand."}, {"ch": "Salt Analysis", "q": "What happens on heating lead nitrate?", "a": "Crackling, brown NO\u2082 gas, yellow PbO residue", "w": "Lead nitrate decomposes with decrepitation."}, {"ch": "Salt Analysis", "q": "What fumes does a nitrate give with conc. H\u2082SO\u2084 on warming?", "a": "Brown NO\u2082 fumes", "w": "HNO\u2083 vapour decomposes to NO\u2082."}, {"ch": "Salt Analysis", "q": "Why must NH\u2084\u207a be tested first, before group separation?", "a": "Group reagents contain NH\u2084\u207a salts", "w": "Later tests would give false NH\u2084\u207a result."}, {"ch": "Salt Analysis", "q": "Why does PbO\u2082/HNO\u2083 turn Mn\u00b2\u207a purple?", "a": "Strong oxidation to MnO\u2084\u207b", "w": "Mn(II) \u2192 Mn(VII)."}];
+// menu
+document.getElementById('burger').onclick=()=>document.querySelector('.nav-links').classList.toggle('open');
+document.querySelectorAll('.nav-links a').forEach(a=>a.onclick=()=>document.querySelector('.nav-links').classList.remove('open'));
+// countdown
+function tick(){let t=new Date('2027-05-02T14:00:00+05:30')-new Date();if(t<0)t=0;
+let d=Math.floor(t/864e5),hh=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,s=Math.floor(t/1e3)%60;
+document.getElementById('countdown').innerHTML=[[d,'DAYS'],[hh,'HOURS'],[m,'MINS'],[s,'SECS']].map(x=>'<div class="cd"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');}
+tick();setInterval(tick,1000);
+// share
+document.getElementById('shareBtn').onclick=async()=>{let u=location.href;
+if(navigator.share){try{await navigator.share({title:'SXYDAISU — NEET 2027 Boost',url:u})}catch(e){}}
+else{await navigator.clipboard.writeText(u);alert('Link copied: '+u);}};
+// back to top
+addEventListener('scroll',()=>document.getElementById('topBtn').style.display=scrollY>600?'block':'none');
+// search + filter
+let curF='all';
+function applyFilter(){let q=document.getElementById('search').value.toLowerCase();let n=0;
+document.querySelectorAll('#grid .card').forEach(c=>{let ok=(curF=='all'||c.dataset.cat.split(' ').includes(curF))&&c.textContent.toLowerCase().includes(q);
+c.classList.toggle('hidden',!ok);if(ok)n++;});
+document.getElementById('noRes').classList.toggle('hidden',n>0);}
+document.getElementById('search').addEventListener('input',applyFilter);
+document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');curF=b.dataset.f;applyFilter();});
+// demo CBT
+let cur=0,ans=Array(20).fill(-1),marked=Array(20).fill(false),secs=600,intv=null;
+function startDemo(){document.getElementById('demoStart').classList.add('hidden');document.getElementById('demoRun').classList.remove('hidden');
+cur=0;ans=Array(20).fill(-1);marked=Array(20).fill(false);secs=600;renderQ();
+clearInterval(intv);intv=setInterval(()=>{secs--;let m=String(Math.floor(secs/60)).padStart(2,'0'),s=String(secs%60).padStart(2,'0');
+document.getElementById('timer').textContent=m+':'+s;if(secs<=0)submitDemo();},1000);}
+function renderQ(){let q=DEMO[cur];document.getElementById('qInfo').textContent='Q'+(cur+1)+' / 20 · '+q.s;
+document.getElementById('qText').textContent=q.q;
+document.getElementById('opts').innerHTML=q.o.map((o,i)=>'<button class="opt'+(ans[cur]==i?' sel':'')+'" onclick="pick('+i+')">'+'ABCD'[i]+'. '+o+'</button>').join('');
+document.getElementById('palette').innerHTML=DEMO.map((_,i)=>'<button class="pal'+(ans[i]>=0?' ans':'')+(marked[i]?' mark':'')+(i==cur?' cur':'')+'" onclick="cur='+i+';renderQ()">'+(i+1)+'</button>').join('');}
+function pick(i){ans[cur]=i;renderQ();}
+function saveNext(){if(cur<19)cur++;renderQ();}
+function prevQ(){if(cur>0)cur--;renderQ();}
+function clearQ(){ans[cur]=-1;renderQ();}
+function markQ(){marked[cur]=!marked[cur];if(cur<19)cur++;renderQ();}
+function submitDemo(){clearInterval(intv);let score=0,cor=0,wr=0,sk=0;
+let rev=DEMO.map((q,i)=>{let st;if(ans[i]<0){sk++;st='<span>Skipped</span>';}else if(ans[i]==q.a){cor++;score+=4;st='<span class="ok">Correct +4</span>';}else{wr++;score-=1;st='<span class="bad">Wrong −1</span>';}
+return '<div class="rev"><b>Q'+(i+1)+' ('+q.s+')</b> '+st+'<br>'+q.q+'<br>Your answer: '+(ans[i]<0?'—':'ABCD'[ans[i]]+'. '+q.o[ans[i]])+'<br><span class="ok">Correct: '+'ABCD'[q.a]+'. '+q.o[q.a]+'</span><br><span style="color:var(--muted)">'+q.e+'</span></div>';}).join('');
+document.getElementById('demoRun').classList.add('hidden');let r=document.getElementById('demoResult');r.classList.remove('hidden');
+r.innerHTML='<h3>Your score: '+score+' / 80</h3><p>Correct '+cor+' · Wrong '+wr+' · Skipped '+sk+'</p>'+rev+
+'<div class="row"><button class="sbtn pri" onclick="location.reload()">Retake Demo</button><a class="sbtn" href="https://t.me/sxydaisu" target="_blank" rel="noopener">Get Full CBTs on Telegram</a></div>';}
+// flashcards
+let fi=0,shown=false,known=0,weak=0,order=FLASH.map((_,i)=>i);
+function renderFlash(){let c=FLASH[order[fi]];document.getElementById('flashInfo').textContent='Card '+(fi+1)+' / 30 · '+c.ch;
+document.getElementById('flashCard').innerHTML=shown?'<div><b>'+c.a+'</b><br><span style="color:var(--muted);font-size:.95rem">'+c.w+'</span></div>':'<div>'+c.q+'<br><span style="color:var(--muted);font-size:.9rem">Tap to reveal answer</span></div>';
+document.getElementById('flashScore').textContent='Yaad tha: '+known+' · Nahi aaya (weak): '+weak;}
+function revealFlash(){shown=!shown;renderFlash();}
+function markFlash(k){if(k)known++;else weak++;shown=false;fi=(fi+1)%30;renderFlash();}
+function shuffleFlash(){order.sort(()=>Math.random()-.5);fi=0;shown=false;renderFlash();}
+function resetFlash(){fi=0;known=0;weak=0;shown=false;order=FLASH.map((_,i)=>i);renderFlash();}
+renderFlash();
 </script>
 </body>
 </html>
