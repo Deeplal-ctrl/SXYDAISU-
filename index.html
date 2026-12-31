@@ -194,6 +194,22 @@ footer a{color:var(--accent);font-weight:700}
 #tgGate .tg-continue.ready{background:linear-gradient(135deg,#00c88c,#00a86b);color:#fff;cursor:pointer;opacity:1;border-color:transparent;box-shadow:0 14px 34px rgba(0,200,140,.35)}
 #tgGate .tg-note{font-size:.85rem;margin-top:14px;color:#7f90b5}
 body.tg-locked{overflow:hidden!important}
+
+/* NEET Test section: Aakash / PW subsections */
+.subsec{margin-top:34px;border:1px solid var(--line);border-radius:24px;padding:28px 24px;background:linear-gradient(160deg,var(--card2),var(--card));position:relative;overflow:hidden}
+.subsec::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--subacc,var(--accent)),var(--accent2))}
+.subsec h3{font-size:1.45rem;margin:4px 0 6px}
+.subsec .sub-desc{color:var(--muted);margin-bottom:18px;max-width:640px}
+.sub-kicker{color:var(--subacc,var(--accent));font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:.75rem}
+.test-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.test-card{border:1px dashed var(--line);border-radius:18px;padding:22px;background:rgba(148,184,255,.04)}
+.test-card h4{font-size:1.05rem;margin-bottom:6px}
+.test-card p{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+.test-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.test-meta span{font-size:.78rem;font-weight:700;color:var(--muted);border:1px solid var(--line);padding:5px 11px;border-radius:999px}
+.soon-badge{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(251,191,36,.14);color:#fbbf24;font-weight:900;font-size:.8rem}
+.nt-note{margin-top:26px;text-align:center;color:var(--muted);font-weight:700}
+.nt-note a{color:var(--accent);font-weight:900}
 </style>
 </head>
 <body>
@@ -238,7 +254,7 @@ body.tg-locked{overflow:hidden!important}
 <button class="fbtn on" data-f="all">All</button><button class="fbtn" data-f="biology">Biology</button>
 <button class="fbtn" data-f="chemistry">Chemistry</button><button class="fbtn" data-f="revision">Revision</button>
 <button class="fbtn" data-f="plan">Plan</button></div>
-  <div class="jumpnav"><a href="#sec-biology">Biology</a><a href="#sec-deep">Deep</a><a href="#sec-tier1">Guess T1</a><a href="#sec-tier2">Guess T2</a><a href="#sec-air1">AIR-1 Paper</a><a href="#sec-ioc">IOC</a><a href="#sec-diagram">Diagram</a><a href="#sec-recall">Recall</a><a href="#sec-plan">Plan</a></div>
+  <div class="jumpnav"><a href="#sec-biology">Biology</a><a href="#sec-deep">Deep</a><a href="#sec-tier1">Guess T1</a><a href="#sec-tier2">Guess T2</a><a href="#sec-air1">AIR-1 Paper</a><a href="#sec-ioc">IOC</a><a href="#sec-diagram">Diagram</a><a href="#sec-recall">Recall</a><a href="#sec-plan">Plan</a><a href="#sec-neet-test">NEET Test</a></div>
   <p id="noRes" class="lead hidden">No section matches. Try another word.</p>
 </section>
 <section id="sec-biology" class="prod-sec wrap reveal acc-green" data-cat="biology">
@@ -357,6 +373,42 @@ body.tg-locked{overflow:hidden!important}
     </div>
     <div class="showcase"><div class="big-num">90</div><div class="big-lbl">Day Plan</div><div class="modes"><span>Rebuild</span><span>Strengthen</span><span>Mock + Revision</span></div></div>
   </div>
+</section>
+<section id="sec-neet-test" class="prod-sec wrap reveal alt acc-pink" data-cat="biology chemistry">
+  <p class="kicker">Section 10 · NEET Test Papers</p>
+  <h2>NEET Test — Institute Papers in CBT Mode</h2>
+  <p class="desc">Full NEET test papers converted into real-exam CBT mode — attempt on this website with timer, palette, +4 / −1 scoring and explained review. New papers are added here regularly.</p>
+  <div class="chips"><span class="chip">180 <span>questions</span></span><span class="chip">720 <span>marks</span></span><span class="chip">Real-exam <span>CBT mode</span></span></div>
+
+  <div class="subsec" style="--subacc:#38bdf8">
+    <p class="sub-kicker">Subsection · Aakash</p>
+    <h3>Aakash Tests</h3>
+    <p class="sub-desc">Aakash test papers (AIATS / practice tests) in full CBT mode — Physics, Chemistry, Botany and Zoology, exactly like the real exam.</p>
+    <div class="test-grid" id="aakashTests">
+      <div class="test-card">
+        <span class="soon-badge">Coming Soon</span>
+        <h4 style="margin-top:12px">First Aakash paper uploading soon</h4>
+        <p>The first Aakash NEET test paper is being converted to CBT mode. It will appear here — attempt it free on this website.</p>
+        <div class="test-meta"><span>180 Questions</span><span>720 Marks</span><span>180 Minutes</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsec" style="--subacc:#a78bfa">
+    <p class="sub-kicker">Subsection · PW</p>
+    <h3>PW Tests</h3>
+    <p class="sub-desc">Physics Wallah (PW) test papers in full CBT mode — Physics, Chemistry, Botany and Zoology, exactly like the real exam.</p>
+    <div class="test-grid" id="pwTests">
+      <div class="test-card">
+        <span class="soon-badge">Coming Soon</span>
+        <h4 style="margin-top:12px">First PW paper uploading soon</h4>
+        <p>The first PW NEET test paper is being converted to CBT mode. It will appear here — attempt it free on this website.</p>
+        <div class="test-meta"><span>180 Questions</span><span>720 Marks</span><span>180 Minutes</span></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="nt-note">New papers added regularly — join <a href="https://t.me/NEETXSTAR" target="_blank" rel="noopener">NEETXSTAR on Telegram</a> for updates.</p>
 </section>
 <section class="wrap"><div class="feats">
     <span><b>✓</b> Fully NCERT-based</span><span><b>✓</b> Simple English</span><span><b>✓</b> NTA-style framing</span>
