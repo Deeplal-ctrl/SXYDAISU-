@@ -69,6 +69,11 @@ body.tg-locked{overflow:hidden!important}
 @media(min-width:1024px){.wrap{max-width:1080px;padding:24px}.card{padding:26px}.palette{max-height:190px}.opt:hover{border-color:var(--acc)} .mode:hover{border-color:var(--acc)}}
 @media(max-width:768px){.wrap{padding:14px 14px 96px}.btn{min-height:50px}.opt{padding:16px}.controls{position:sticky;bottom:0;background:rgba(10,15,30,.96);backdrop-filter:blur(12px);padding:10px 0 calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--border);z-index:6}.controls .btn{flex:1}}
 @media(max-width:480px){.pal{width:34px;height:34px}.timer{font-size:1.15rem}}
+
+/* post-ads blank-screen fix: keep layout viewport sane in TG webview */
+html,body{height:auto!important;min-height:100%}
+body:not(.tg-locked){overflow-y:auto!important}
+@media(max-width:768px){.bottom-nav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;transform:none!important;margin:0!important}}
 </style></head><body>
 <nav><div class="logo">SXY<span>DAISU</span></div><span style="display:flex;align-items:center;gap:10px"><span id="tgUser" style="display:none;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(46,230,168,.14);color:#2ee6a8;font-weight:800;font-size:.88rem"></span><a href="index.html">← Back to website</a></span></nav>
 <div class="wrap">
@@ -281,9 +286,23 @@ function recallWeak(){if(!rWeakSet.size)return;rPool=[...rWeakSet];rWeakMode=tru
  var ADS_REQUIRED=3;
  var gate=document.getElementById('tgGate');
  var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
+ function unlockPage(){
+   try{ gate.style.display='none'; }catch(e){}
+   document.body.classList.remove('tg-locked');
+   [document.documentElement,document.body].forEach(function(el){
+     el.style.overflow=''; el.style.overflowY=''; el.style.height='';
+     el.style.minHeight=''; el.style.position=''; el.style.top=''; el.style.width='';
+   });
+   if(gate.parentNode) gate.remove();
+   var fix=function(){
+     window.scrollTo(0,0);
+     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+     try{ window.dispatchEvent(new Event('resize')); }catch(e){}
+   };
+   fix(); setTimeout(fix,60); setTimeout(fix,400);
+ }
  if(tg&&tg.initData){
-   try{ tg.ready(); tg.expand(); if(tg.requestFullscreen) tg.requestFullscreen(); }catch(e){}
-   try{ var syncGateH=function(){ var h=tg.viewportStableHeight||window.innerHeight; if(h&&gate&&gate.parentNode) gate.style.height=h+'px'; }; syncGateH(); if(tg.onEvent) tg.onEvent('viewportChanged',syncGateH); window.addEventListener('resize',syncGateH); setTimeout(syncGateH,300); }catch(e){}
+   try{ tg.ready(); tg.expand(); }catch(e){} /* no requestFullscreen: breaks fixed layout in TG webview */
    try{ tg.setHeaderColor('#0a0f1e'); }catch(e){}
    try{ tg.setBackgroundColor('#0a0f1e'); }catch(e){}
    document.body.classList.add('tg-miniapp');
@@ -295,7 +314,7 @@ function recallWeak(){if(!rWeakSet.size)return;rPool=[...rWeakSet];rWeakMode=tru
    try{ if(tg.BackButton){ tg.BackButton.show(); tg.BackButton.onClick(function(){ window.location.href='index.html'; }); } }catch(e){}
    // Daily verification: unlock remembered for today only.
    var today=new Date(); var stamp=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
-   try{ if(localStorage.getItem('neetxstar_ads_verified')===stamp){ gate.remove(); return; } }catch(e){}
+   try{ if(localStorage.getItem('neetxstar_ads_verified')===stamp){ unlockPage(); return; } }catch(e){}
    document.body.classList.add('tg-locked');
    var done=0, busy=false;
    gate.innerHTML='<div class="tg-card">'
@@ -345,7 +364,7 @@ function recallWeak(){if(!rWeakSet.size)return;rPool=[...rWeakSet];rWeakMode=tru
          try{ localStorage.setItem('neetxstar_ads_verified',stamp); }catch(e){}
          btn.textContent='✓ Verification complete';
          note.textContent='Ho gaya! Website khul rahi hai…';
-         setTimeout(function(){ document.body.classList.remove('tg-locked'); gate.remove(); },600);
+         setTimeout(unlockPage,600);
        }else{
          btn.disabled=false; btn.textContent='▶ Watch Ad '+(done+1)+' of '+ADS_REQUIRED;
          preloadAd();
@@ -359,11 +378,11 @@ function recallWeak(){if(!rWeakSet.size)return;rPool=[...rWeakSet];rWeakMode=tru
    return;
  }
  var KEY='neetxstar_joined_v1';
- try{ if(localStorage.getItem(KEY)==='1'){ gate.remove(); return; } }catch(e){}
+ try{ if(localStorage.getItem(KEY)==='1'){ unlockPage(); return; } }catch(e){}
  document.body.classList.add('tg-locked');
  var join=document.getElementById('tgJoinBtn'), cont=document.getElementById('tgContinueBtn');
  join.addEventListener('click',function(){ cont.disabled=false; cont.classList.add('ready'); cont.textContent='I Joined — Continue →'; });
- cont.addEventListener('click',function(){ if(cont.disabled) return; try{localStorage.setItem(KEY,'1')}catch(e){} document.body.classList.remove('tg-locked'); gate.remove(); });
+ cont.addEventListener('click',function(){ if(cont.disabled) return; try{localStorage.setItem(KEY,'1')}catch(e){} unlockPage(); });
 })();
 </script>
 </body></html>

@@ -306,6 +306,11 @@ footer{padding:56px 0 40px;background:rgba(5,8,16,.65)}
  .tools input{flex:1 1 100%}
  .fbtn{flex:1}
 }
+
+/* post-ads blank-screen fix: keep layout viewport sane in TG webview */
+html,body{height:auto!important;min-height:100%}
+body:not(.tg-locked){overflow-y:auto!important}
+@media(max-width:768px){.bottom-nav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;transform:none!important;margin:0!important}}
 </style>
 </head>
 <body>
@@ -777,9 +782,23 @@ renderFlash();
  var ADS_REQUIRED=3;
  var gate=document.getElementById('tgGate');
  var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
+ function unlockPage(){
+   try{ gate.style.display='none'; }catch(e){}
+   document.body.classList.remove('tg-locked');
+   [document.documentElement,document.body].forEach(function(el){
+     el.style.overflow=''; el.style.overflowY=''; el.style.height='';
+     el.style.minHeight=''; el.style.position=''; el.style.top=''; el.style.width='';
+   });
+   if(gate.parentNode) gate.remove();
+   var fix=function(){
+     window.scrollTo(0,0);
+     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+     try{ window.dispatchEvent(new Event('resize')); }catch(e){}
+   };
+   fix(); setTimeout(fix,60); setTimeout(fix,400);
+ }
  if(tg&&tg.initData){
-   try{ tg.ready(); tg.expand(); if(tg.requestFullscreen) tg.requestFullscreen(); }catch(e){}
-   try{ var syncGateH=function(){ var h=tg.viewportStableHeight||window.innerHeight; if(h&&gate&&gate.parentNode) gate.style.height=h+'px'; }; syncGateH(); if(tg.onEvent) tg.onEvent('viewportChanged',syncGateH); window.addEventListener('resize',syncGateH); setTimeout(syncGateH,300); }catch(e){}
+   try{ tg.ready(); tg.expand(); }catch(e){} /* no requestFullscreen: breaks fixed layout in TG webview */
    try{ tg.setHeaderColor('#070b14'); }catch(e){}
    try{ tg.setBackgroundColor('#070b14'); }catch(e){}
    document.body.classList.add('tg-miniapp');
@@ -790,7 +809,7 @@ renderFlash();
    }catch(e){}
    // Daily verification: unlock remembered for today only.
    var today=new Date(); var stamp=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
-   try{ if(localStorage.getItem('neetxstar_ads_verified')===stamp){ gate.remove(); return; } }catch(e){}
+   try{ if(localStorage.getItem('neetxstar_ads_verified')===stamp){ unlockPage(); return; } }catch(e){}
    document.body.classList.add('tg-locked');
    var done=0, busy=false;
    gate.innerHTML='<div class="tg-card">'
@@ -840,7 +859,7 @@ renderFlash();
          try{ localStorage.setItem('neetxstar_ads_verified',stamp); }catch(e){}
          btn.textContent='✓ Verification complete';
          note.textContent='Ho gaya! Website khul rahi hai…';
-         setTimeout(function(){ document.body.classList.remove('tg-locked'); gate.remove(); },600);
+         setTimeout(unlockPage,600);
        }else{
          btn.disabled=false; btn.textContent='▶ Watch Ad '+(done+1)+' of '+ADS_REQUIRED;
          preloadAd();
@@ -854,11 +873,11 @@ renderFlash();
    return;
  }
  var KEY='neetxstar_joined_v1';
- try{ if(localStorage.getItem(KEY)==='1'){ gate.remove(); return; } }catch(e){}
+ try{ if(localStorage.getItem(KEY)==='1'){ unlockPage(); return; } }catch(e){}
  document.body.classList.add('tg-locked');
  var join=document.getElementById('tgJoinBtn'), cont=document.getElementById('tgContinueBtn');
  join.addEventListener('click',function(){ cont.disabled=false; cont.classList.add('ready'); cont.textContent='I Joined — Continue →'; });
- cont.addEventListener('click',function(){ if(cont.disabled) return; try{localStorage.setItem(KEY,'1')}catch(e){} document.body.classList.remove('tg-locked'); gate.remove(); });
+ cont.addEventListener('click',function(){ if(cont.disabled) return; try{localStorage.setItem(KEY,'1')}catch(e){} unlockPage(); });
 })();
 </script>
 </body>
