@@ -59,6 +59,11 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:26px 16px}
 #tgGate .tg-continue.ready{background:linear-gradient(135deg,#00c88c,#00a86b);color:#fff;cursor:pointer;opacity:1;border-color:transparent;box-shadow:0 14px 34px rgba(0,200,140,.35)}
 #tgGate .tg-note{font-size:.85rem;margin-top:14px;color:#7f90b5}
 body.tg-locked{overflow:hidden!important}
+
+/* responsive polish: PC wider, mobile app-like */
+@media(min-width:1024px){.wrap{max-width:1080px;padding:24px}.card{padding:26px}.palette{max-height:190px}.opt:hover{border-color:var(--acc)} .mode:hover{border-color:var(--acc)}}
+@media(max-width:768px){.wrap{padding:14px 14px 96px}.btn{min-height:50px}.opt{padding:16px}.controls{position:sticky;bottom:0;background:rgba(10,15,30,.96);backdrop-filter:blur(12px);padding:10px 0 calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--border);z-index:6}.controls .btn{flex:1}}
+@media(max-width:480px){.pal{width:34px;height:34px}.timer{font-size:1.15rem}}
 </style></head><body>
 <nav><div class="logo">SXY<span>DAISU</span></div><a href="index.html">← Back to website</a></nav>
 <div class="wrap">
