@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="monetag" content="39663d8984e73c57df5d5c093a1dd06c">
-<script src="https://3nbf4.com/act/files/tag.min.js?z=12610017" data-cfasync="false" async></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SXYDAISU — NEET 2027 Boost for Droppers &amp; Repeaters</title>
@@ -316,7 +315,7 @@ footer{padding:56px 0 40px;background:rgba(5,8,16,.65)}
       <a href="#top">Home</a><a href="#products">Practice</a><a href="#sec-neet-test">NEET Test</a>
       <a href="#sec-recall">Revision</a><a href="#sec-plan">Plan</a><a href="#faq">FAQ</a>
     </div>
-    <button class="burger" id="burger" aria-label="Menu">☰</button><a class="btn btn-primary btn-nav" href="https://t.me/NEETXSTAR" target="_blank" rel="noopener">Join Telegram</a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button><span id="tgUser" style="display:none;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(0,200,140,.14);color:#2ee6a8;font-weight:800;font-size:.9rem;margin-right:8px"></span><a class="btn btn-primary btn-nav" href="https://t.me/NEETXSTAR" target="_blank" rel="noopener">Join Telegram</a>
   </div>
 </nav>
 
@@ -768,8 +767,22 @@ renderFlash();
 </div>
 <script>
 (function(){
- var KEY='neetxstar_joined_v1';
  var gate=document.getElementById('tgGate');
+ var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
+ if(tg&&tg.initData){
+   try{ tg.ready(); tg.expand(); }catch(e){}
+   try{ tg.setHeaderColor('#070b14'); }catch(e){}
+   try{ tg.setBackgroundColor('#070b14'); }catch(e){}
+   document.body.classList.add('tg-miniapp');
+   try{
+     var u=tg.initDataUnsafe&&tg.initDataUnsafe.user;
+     var el=document.getElementById('tgUser');
+     if(u&&u.first_name&&el){ el.textContent='Hi, '+u.first_name; el.style.display='inline-flex'; }
+   }catch(e){}
+   if(gate) gate.remove();
+   return;
+ }
+ var KEY='neetxstar_joined_v1';
  try{ if(localStorage.getItem(KEY)==='1'){ gate.remove(); return; } }catch(e){}
  document.body.classList.add('tg-locked');
  var join=document.getElementById('tgJoinBtn'), cont=document.getElementById('tgContinueBtn');
