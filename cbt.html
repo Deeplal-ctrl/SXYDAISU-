@@ -6,9 +6,9 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20261231-1730">
+<meta name="sx-build" content="20261231-1735">
 <script>
-/* sx-build 20261231-1730 : Telegram Mini App early detect + cache-bust */
+/* sx-build 20261231-1735 : Telegram Mini App early detect + cache-bust */
 (function(){
  try{
   var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
@@ -16,12 +16,12 @@
   if(!inTG) return;
   document.documentElement.classList.add('tg-app');
   var u=new URL(location.href);
-  if(u.searchParams.get('v')!=='20261231-1730'){
-    var key='sx_build_20261231-1730';
+  if(u.searchParams.get('v')!=='20261231-1735'){
+    var key='sx_build_20261231-1735';
     var tried=false; try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
     if(!tried){
       try{sessionStorage.setItem(key,'1');}catch(e){}
-      u.searchParams.set('v','20261231-1730');
+      u.searchParams.set('v','20261231-1735');
       location.replace(u.toString());
     }
   }
@@ -29,8 +29,8 @@
 })();
 </script>
 
-<script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script><title>SXYDAISU CBT Practice</title>
-<meta name="description" content="Free NEET 2027 CBT practice on SXYDAISU — timer, palette, +4/-1 scoring, explained review.">
+<script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script><title>NEETXSTAR CBT Practice</title>
+<meta name="description" content="Free NEET 2027 CBT practice on NEETXSTAR — timer, palette, +4/-1 scoring, explained review.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0f1e'/><text x='50' y='68' font-size='56' font-family='Arial' font-weight='bold' fill='%232ee6a8' text-anchor='middle'>S</text></svg>">
 <style>
 :root{--bg:#0a0f1e;--card:#121a30;--card2:#18223d;--text:#eef2ff;--muted:#9aa7c7;--acc:#2ee6a8;--acc2:#38bdf8;--gold:#fbbf24;--red:#fb7185;--border:#24304f}
@@ -101,7 +101,7 @@ html,body{height:auto!important;min-height:100%}
 body:not(.tg-locked){overflow-y:auto!important}
 @media(max-width:768px){.bottom-nav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;transform:none!important;margin:0!important}}
 
-/* ===== TG Mini App aggressive layout fix sx-build 20261231-1730 ===== */
+/* ===== TG Mini App aggressive layout fix sx-build 20261231-1735 ===== */
 html.tg-app,html.tg-app body{height:auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;transform:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
 html.tg-app .reveal{opacity:1!important;transform:none!important;transition:none!important}
 html.tg-app .bottom-nav{display:none!important}
@@ -163,7 +163,7 @@ html.tg-app .bottom-nav{height:0!important;max-height:0!important;overflow:hidde
 </div>
 <div id="modal" class="modal hidden"><div class="box"><h2>Submit test?</h2><p id="modalText" class="muted"></p>
 <button class="btn" onclick="submitTest()">Yes, Submit</button><button class="btn ghost" onclick="hideModal()">Keep Solving</button></div></div>
-<footer>SXYDAISU · tg@NEETXSTAR · Made for NEET droppers &amp; repeaters</footer>
+<footer>NEETXSTAR · tg@NEETXSTAR · Made for NEET droppers &amp; repeaters</footer>
 <script>
 const PRODUCTS={
  "biology-3200":{title:"Biology 3,200-Question CBT Bank",sub:"Complete Class 11 + 12 Biology · 32 chapters · 100 questions each",grand:90,chapter:30},
@@ -177,7 +177,7 @@ const PRODUCTS={
 };
 const slug=new URLSearchParams(location.search).get("test")||"biology-3200";
 const cfg=PRODUCTS[slug]||PRODUCTS["biology-3200"];
-document.title=cfg.title+" · SXYDAISU";
+document.title=cfg.title+" · NEETXSTAR";
 let DATA=[],qs=[],cur=0,answers=[],marked=[],timerInt=null,secondsLeft=0,totalSeconds=0,startedAt=0,reviewFilter="all",reviewPage=0;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

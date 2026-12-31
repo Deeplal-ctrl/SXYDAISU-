@@ -6,18 +6,18 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20261231-1730">
+<meta name="sx-build" content="20261231-1735">
 <script>
 (function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
 var inTG=!!(tg&&tg.initData)||/[#&]tgWebAppData=/.test(location.hash||'');if(!inTG)return;
 document.documentElement.classList.add('tg-app');var u=new URL(location.href);
-if(u.searchParams.get('v')!=='20261231-1730'){var key='sx_build_20261231-1730';var tried=false;
+if(u.searchParams.get('v')!=='20261231-1735'){var key='sx_build_20261231-1735';var tried=false;
 try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
-if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20261231-1730');location.replace(u.toString());}}
+if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20261231-1735');location.replace(u.toString());}}
 }catch(e){}})();
 </script>
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
-<title>SXYDAISU — NEET 2027 Practice App</title>
+<title>NEETXSTAR — NEET 2027 Practice</title>
 <meta name="description" content="Free NEET 2027 CBT practice, guess tests, diagram questions and NCERT rapid revision.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f1a'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='34' font-weight='800' fill='%2322d3a5' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <style>
@@ -136,7 +136,7 @@ body.tg-locked{overflow:hidden}
 </head>
 <body>
 <nav class="appbar"><div class="appbar-in">
-<a class="avatar" href="#home" aria-label="Home">S</a>
+<a class="avatar" href="#home" aria-label="Home">N</a>
 <div class="appbar-txt"><span class="appbar-kicker">Target NEET UG 2027</span><span class="appbar-hello" id="greetName">Hello, Aspirant</span></div>
 <span id="tgUser" class="hidden"></span>
 <div class="topnav"><a href="#home" data-nav="home">Home</a><a href="#practice" data-nav="practice">Practice</a><a href="#neet" data-nav="neet">NEET Test</a><a href="#revision" data-nav="revision">Revision</a><a href="#more" data-nav="more">More</a></div>
@@ -144,7 +144,7 @@ body.tg-locked{overflow:hidden}
 </div></nav>
 <main id="appMain">
 <div class="app-view active" id="view-home" data-view="home">
-<div class="cd-card"><div class="cd-head"><span>NEET UG 2027 Countdown</span><span class="cd-badge">SXYDAISU</span></div>
+<div class="cd-card"><div class="cd-head"><span>NEET UG 2027 Countdown</span><span class="cd-badge">NEETXSTAR</span></div>
 <div class="countdown" id="countdown"></div>
 <p class="cd-note">Expected: 2 May 2027 (tentative — confirm from NTA)</p></div>
 <div class="searchbar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="search" type="search" placeholder="Search tests…"></div>
@@ -162,7 +162,7 @@ body.tg-locked{overflow:hidden}
 <button class="row" id="shareBtn"><span class="ic" style="--ic:#22d3a5"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.5 10.5 7-4M8.5 13.5l7 4"/></svg></span><span class="rt"><b>Share App</b><span>Send to a friend</span></span><span class="chev">›</span></button>
 </div>
 <div id="faqList"></div>
-<p class="about">SXYDAISU · tg@NEETXSTAR<br>Predicted practice only — not an official/leaked paper. Confirm syllabus &amp; dates from NTA.</p>
+<p class="about">NEETXSTAR · tg@NEETXSTAR<br>Predicted practice only — not an official/leaked paper. Confirm syllabus &amp; dates from NTA.</p>
 </div>
 <div class="app-view" id="view-detail" data-view="detail">
 <button class="back-btn" id="backBtn">‹ Back</button>
@@ -236,7 +236,7 @@ document.getElementById('search').addEventListener('input',applyFilter);
 document.querySelectorAll('.fbtn').forEach(function(b){b.onclick=function(){document.querySelectorAll('.fbtn').forEach(function(x){x.classList.remove('on');});b.classList.add('on');curF=b.dataset.f;applyFilter();};});
 /* share */
 document.getElementById('shareBtn').onclick=async function(){var u=location.origin+location.pathname;
-if(navigator.share){try{await navigator.share({title:'SXYDAISU — NEET 2027',url:u});}catch(e){}}
+if(navigator.share){try{await navigator.share({title:'NEETXSTAR — NEET 2027',url:u});}catch(e){}}
 else{try{await navigator.clipboard.writeText(u);alert('Link copied');}catch(e){}}};
 /* detail screens */
 function detailHTML(i){
