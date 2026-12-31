@@ -6,14 +6,14 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20261231-1705">
+<meta name="sx-build" content="20261231-1730">
 <script>
 (function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
 var inTG=!!(tg&&tg.initData)||/[#&]tgWebAppData=/.test(location.hash||'');if(!inTG)return;
 document.documentElement.classList.add('tg-app');var u=new URL(location.href);
-if(u.searchParams.get('v')!=='20261231-1705'){var key='sx_build_20261231-1705';var tried=false;
+if(u.searchParams.get('v')!=='20261231-1730'){var key='sx_build_20261231-1730';var tried=false;
 try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
-if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20261231-1705');location.replace(u.toString());}}
+if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20261231-1730');location.replace(u.toString());}}
 }catch(e){}})();
 </script>
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
@@ -235,7 +235,7 @@ document.getElementById('noTiles').classList.toggle('hidden',n>0);}
 document.getElementById('search').addEventListener('input',applyFilter);
 document.querySelectorAll('.fbtn').forEach(function(b){b.onclick=function(){document.querySelectorAll('.fbtn').forEach(function(x){x.classList.remove('on');});b.classList.add('on');curF=b.dataset.f;applyFilter();};});
 /* share */
-document.getElementById('shareBtn').onclick=async function(){var u=location.origin+location.pathname;
+document.getElementById('shareBtn').onclick=async function(){var u='https://t.me/Neet_store_bot/neetxstar';
 if(navigator.share){try{await navigator.share({title:'NEETXSTAR — NEET 2027',url:u});}catch(e){}}
 else{try{await navigator.clipboard.writeText(u);alert('Link copied');}catch(e){}}};
 /* detail screens */
