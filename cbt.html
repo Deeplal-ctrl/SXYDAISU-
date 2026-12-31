@@ -6,9 +6,9 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20261231-1750">
+<meta name="sx-build" content="20261231-1900">
 <script>
-/* sx-build 20261231-1750 : Telegram Mini App early detect + cache-bust */
+/* sx-build 20261231-1900 : Telegram Mini App early detect + cache-bust */
 (function(){
  try{
   var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
@@ -16,12 +16,12 @@
   if(!inTG) return;
   document.documentElement.classList.add('tg-app');
   var u=new URL(location.href);
-  if(u.searchParams.get('v')!=='20261231-1750'){
-    var key='sx_build_20261231-1750';
+  if(u.searchParams.get('v')!=='20261231-1900'){
+    var key='sx_build_20261231-1900';
     var tried=false; try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
     if(!tried){
       try{sessionStorage.setItem(key,'1');}catch(e){}
-      u.searchParams.set('v','20261231-1750');
+      u.searchParams.set('v','20261231-1900');
       location.replace(u.toString());
     }
   }
@@ -101,7 +101,7 @@ html,body{height:auto!important;min-height:100%}
 body:not(.tg-locked){overflow-y:auto!important}
 @media(max-width:768px){.bottom-nav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;transform:none!important;margin:0!important}}
 
-/* ===== TG Mini App aggressive layout fix sx-build 20261231-1750 ===== */
+/* ===== TG Mini App aggressive layout fix sx-build 20261231-1900 ===== */
 html.tg-app,html.tg-app body{height:auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;transform:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
 html.tg-app .reveal{opacity:1!important;transform:none!important;transition:none!important}
 html.tg-app .bottom-nav{display:none!important}
@@ -124,7 +124,7 @@ html.tg-app .bottom-nav{height:0!important;max-height:0!important;overflow:hidde
   <div id="modes"></div>
   <div id="chapterBox" class="card hidden"><h2>Choose chapter</h2><select id="chapterSel"></select>
   <button class="btn" onclick="startChapter()">Start Chapter Test</button></div>
-  <p class="muted" style="font-size:.88rem">Predicted practice, not an official or leaked paper. No rank guarantee. Confirm final syllabus and dates from NTA/NMC.</p>
+  <p class="muted" id="disclaimer" style="font-size:.88rem">Predicted practice, not an official or leaked paper. No rank guarantee. Confirm final syllabus and dates from NTA/NMC.</p>
 </div>
 <div id="exam" class="hidden">
   <div class="topbar"><b id="qInfo"></b><span class="pace" id="pace"></span><span class="timer" id="timer"></span></div>
@@ -173,7 +173,8 @@ const PRODUCTS={
  "air1-180":{title:"AIR-1 Guess Paper — 180",sub:"One fixed Biology paper · 180 questions · 720 marks · Easy 54 / Medium 72 / Hard 54",fixed:true},
  "ioc-1120":{title:"IOC Guess CBT — 1,120",sub:"Inorganic Chemistry · Medium + Hard only · 7 chapters",grand:45,chapter:40},
  "diagram-640":{title:"Biology Diagram CBT — 640",sub:"Whole-Biology diagram questions · Medium + Hard twisted · 32 chapters",grand:90,chapter:20},
- "ioc-recall":{title:"IOC NCERT Line Recall — 1,400",sub:"Flashcard recall",recall:true}
+ "ioc-recall":{title:"IOC NCERT Line Recall — 1,400",sub:"Flashcard recall",recall:true},
+ "abhyaas-minor-1":{title:"Abhyaas Minor Test-1",sub:"20-12-2026 · Physics 45 · Chemistry 45 · Biology 90 · 180 questions · 720 marks · Source: Abhyaas Test Series",fixed:true,paper:true}
 };
 const slug=new URLSearchParams(location.search).get("test")||"biology-3200";
 const cfg=PRODUCTS[slug]||PRODUCTS["biology-3200"];
@@ -193,13 +194,15 @@ script.onerror=()=>{$("loading").innerHTML='<p style="text-align:center">Could n
 document.body.appendChild(script);
 
 function initHome(){
- $("home").classList.remove("hidden");$("title").textContent=cfg.title;$("subtitle").textContent=cfg.sub;
+ $("home").classList.remove("hidden");$("title").textContent=cfg.title;$("subtitle").textContent=cfg.sub;if(cfg.paper)$("disclaimer").textContent="Source: Abhyaas Minor Test-1 (20-12-2026), converted to CBT for practice. +4 / −1 marking.";
  const chapters=[...new Set(DATA.map(q=>q.c))];
  $("chapterSel").innerHTML=chapters.map(c=>`<option value="${esc(c)}">${esc(c)} (${DATA.filter(q=>q.c===c).length})</option>`).join("");
  let h="";
  if(cfg.fixed){
   h+=`<button class="mode" onclick="startTest(DATA,180*60)"><b>🏁 Exam Mode — Full Paper</b><span>180 questions · 180 minutes · 720 marks · real NEET feel</span></button>
       <button class="mode" onclick="startTest(DATA,90*60)"><b>⚡ Speed Mode — Full Paper</b><span>180 questions · 90 minutes · 30 seconds per question</span></button>`;
+  if(cfg.paper){chapters.forEach(function(c){var pool=DATA.filter(function(q){return q.c===c;});
+   h+='<button class="mode" onclick="startSubject(\''+c+'\')"><b>📚 '+c+' Test</b><span>'+pool.length+' questions · '+pool.length+' minutes · '+(pool.length*4)+' marks</span></button>';});}
  }else{
   h+=`<button class="mode" onclick="startTest(balanced(DATA,${cfg.grand}),${cfg.grand*30})"><b>🏁 Grand Mock</b><span>${cfg.grand} balanced questions · ${cfg.grand/2} minutes · ${cfg.grand*4} marks</span></button>
       <button class="mode" onclick="document.getElementById('chapterBox').classList.toggle('hidden')"><b>📚 Chapter Test</b><span>Pick any of ${chapters.length} chapters · ${cfg.chapter} questions · ${cfg.chapter/2} minutes</span></button>`;
@@ -212,6 +215,7 @@ function initHome(){
  }
  $("modes").innerHTML=h;
 }
+function startSubject(c){var pool=DATA.filter(function(q){return q.c===c;});startTest(pool,pool.length*60)}
 function startChapter(){const c=$("chapterSel").value;const pool=DATA.filter(q=>q.c===c);
  startTest(shuffle(pool).slice(0,Math.min(cfg.chapter,pool.length)),Math.min(cfg.chapter,pool.length)*30)}
 function startTest(list,secs){
@@ -231,7 +235,7 @@ function paintPalette(){qs.forEach((_,i)=>{const b=$("pal"+i);if(!b)return;
 function showQ(){const q=qs[cur];
  $("qInfo").textContent=`Question ${cur+1} of ${qs.length}`;
  $("qMeta").textContent=q.c+(q.t?" · "+q.t:"");
- $("qDiagram").innerHTML=q.svg?`<div class="diagram">${q.svg}</div>`:"";
+ $("qDiagram").innerHTML=q.img?`<div class="diagram"><img src="${q.img}" alt="Figure" style="max-width:100%;height:auto;max-height:380px"></div>`:q.svg?`<div class="diagram">${q.svg}</div>`:"";
  $("qText").textContent=q.q;
  $("opts").innerHTML=q.o.map((o,i)=>`<button class="opt${answers[cur]===i?" sel":""}" onclick="pick(${i})"><b>(${"abcd"[i]})</b> ${esc(o)}</button>`).join("");
  paintPalette();tick()}
@@ -272,7 +276,7 @@ function renderReview(){const idx=filteredIdx(),show=idx.slice(0,(reviewPage+1)*
  $("reviewList").innerHTML=show.map(i=>{const q=qs[i];
   const st=answers[i]<0?'<span class="bad">Skipped</span>':answers[i]===q.a?'<span class="ok">Correct +4</span>':'<span class="bad">Wrong −1</span>';
   return `<div class="rev"><b>Q${i+1}.</b> ${st} <span class="muted">${esc(q.c)}${q.d?" · "+esc(q.d):""}</span>
-  ${q.svg?`<div class="diagram">${q.svg}</div>`:""}
+  ${q.img?`<div class="diagram"><img src="${q.img}" alt="Figure" style="max-width:100%;height:auto;max-height:380px"></div>`:q.svg?`<div class="diagram">${q.svg}</div>`:""}
   <p class="qtext" style="font-size:1rem">${esc(q.q)}</p>
   <p>Your answer: <b>${answers[i]>=0?"("+"abcd"[answers[i]]+") "+esc(q.o[answers[i]]):"—"}</b><br>
   Correct: <b class="ok">(${"abcd"[q.a]}) ${esc(q.o[q.a])}</b></p>

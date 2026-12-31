@@ -6,14 +6,14 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20261231-1750">
+<meta name="sx-build" content="20261231-1900">
 <script>
 (function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
 var inTG=!!(tg&&tg.initData)||/[#&]tgWebAppData=/.test(location.hash||'');if(!inTG)return;
 document.documentElement.classList.add('tg-app');var u=new URL(location.href);
-if(u.searchParams.get('v')!=='20261231-1750'){var key='sx_build_20261231-1750';var tried=false;
+if(u.searchParams.get('v')!=='20261231-1900'){var key='sx_build_20261231-1900';var tried=false;
 try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
-if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20261231-1750');location.replace(u.toString());}}
+if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20261231-1900');location.replace(u.toString());}}
 }catch(e){}})();
 </script>
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
@@ -208,13 +208,14 @@ var ITEMS=[
 {id:'allen',view:'neet',cat:'neettest',icon:'paper',color:'#fb7185',name:'ALLEN Tests',sub:'180 Q · 720 marks',type:'series',child:'allen-major'},
 {id:'allen-major',view:'neet',cat:'neettest',icon:'paper',color:'#f43f5e',name:'ALLEN Major 2027',sub:'180 Q · 720 marks',type:'institute',hidden:true},
 {id:'sarvam',view:'neet',cat:'neettest',icon:'paper',color:'#2dd4bf',name:'Sarvam Test Series',sub:'180 Q · 720 marks',type:'series',child:'abhyaas'},
-{id:'abhyaas',view:'neet',cat:'neettest',icon:'paper',color:'#34d399',name:'Abhyaas Test Series',sub:'180 Q · 720 marks',type:'institute',hidden:true},
+{id:'abhyaas',view:'neet',cat:'neettest',icon:'paper',color:'#34d399',name:'Abhyaas Test Series',sub:'1 test · 180 Q · 720 marks',type:'series',child:'abhyaas-minor-1',hidden:true},
+{id:'abhyaas-minor-1',view:'neet',cat:'neettest',icon:'paper',color:'#34d399',name:'Minor Test-1',sub:'20-12-2026 · 180 Q · 720 marks',chips:['180 questions','720 marks','180 minutes'],bullets:['Physics 45 · Chemistry 45 · Biology 90','Exam mode 180 min / Speed 90 min','Subject-wise result + explained review'],link:'cbt.html?test=abhyaas-minor-1',hidden:true},
 {id:'recall',view:'revision',cat:'chemistry revision',icon:'bolt',color:'#2dd4bf',name:'IOC Line Recall',sub:'1,400 flashcards',chips:['1,400 cards','7 chapters','200 per chapter'],bullets:['Every NCERT IOC line as a card','Tap reveal + weak list','Shuffle sprint + marathon'],link:'cbt.html?test=ioc-recall'},
 {id:'flash',view:'revision',cat:'chemistry revision',icon:'card',color:'#facc15',name:'IOC Flashcards',sub:'30 demo cards',chips:['30 cards','Tap to reveal'],bullets:['Quick daily recall','Yaad tha / Nahi aaya marking'],type:'flash'},
 {id:'plan',view:'revision',cat:'revision',icon:'cal',color:'#f472b6',name:'90-Day Boost Plan',sub:'Free 7-day sample',chips:['90 days','3 phases','Mock every 7th day'],bullets:['Day-by-day plan for droppers','Mistake log + mock tracker','Free 7-day sample PDF'],type:'plan'}];
 var byId={};ITEMS.forEach(function(i){byId[i.id]=i;});
 function tileHTML(i){return '<button class="tile" data-cat="'+i.cat+'" data-open="'+i.id+'">'+ic(i.icon,i.color)+'<b>'+i.name+'</b><span class="tile-sub">'+i.sub+'</span></button>';}
-function rowHTML(i){return '<button class="row" data-cat="'+i.cat+'" data-open="'+i.id+'">'+ic(i.icon,i.color)+'<span class="rt"><b>'+i.name+'</b><span>'+i.sub+'</span></span>'+((i.type==='institute'||i.type==='series')?'<span class="soon">COMING SOON</span>':'')+'<span class="chev">›</span></button>';}
+function rowHTML(i){return '<button class="row" data-cat="'+i.cat+'" data-open="'+i.id+'">'+ic(i.icon,i.color)+'<span class="rt"><b>'+i.name+'</b><span>'+i.sub+'</span></span>'+(i.type==='institute'?'<span class="soon">COMING SOON</span>':'')+'<span class="chev">›</span></button>';}
 document.getElementById('tiles').innerHTML=ITEMS.filter(function(i){return !i.hidden;}).map(tileHTML).join('');
 document.getElementById('practiceRows').innerHTML=ITEMS.filter(function(i){return i.view==='practice'&&!i.hidden;}).map(rowHTML).join('');
 document.getElementById('neetRows').innerHTML=ITEMS.filter(function(i){return i.view==='neet'&&!i.hidden;}).map(rowHTML).join('');
