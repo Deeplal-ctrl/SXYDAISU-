@@ -3,6 +3,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="sx-build" content="20261231-1623">
+<script>
+/* sx-build 20261231-1623 : Telegram Mini App early detect + cache-bust */
+(function(){
+ try{
+  var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
+  var inTG=!!(tg&&tg.initData)||/[#&]tgWebAppData=/.test(location.hash||'');
+  if(!inTG) return;
+  document.documentElement.classList.add('tg-app');
+  var u=new URL(location.href);
+  if(u.searchParams.get('v')!=='20261231-1623'){
+    var key='sx_build_20261231-1623';
+    var tried=false; try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
+    if(!tried){
+      try{sessionStorage.setItem(key,'1');}catch(e){}
+      u.searchParams.set('v','20261231-1623');
+      location.replace(u.toString());
+    }
+  }
+ }catch(e){}
+})();
+</script>
+
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script><title>SXYDAISU CBT Practice</title>
 <meta name="description" content="Free NEET 2027 CBT practice on SXYDAISU — timer, palette, +4/-1 scoring, explained review.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0f1e'/><text x='50' y='68' font-size='56' font-family='Arial' font-weight='bold' fill='%232ee6a8' text-anchor='middle'>S</text></svg>">
@@ -74,6 +100,17 @@ body.tg-locked{overflow:hidden!important}
 html,body{height:auto!important;min-height:100%}
 body:not(.tg-locked){overflow-y:auto!important}
 @media(max-width:768px){.bottom-nav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;transform:none!important;margin:0!important}}
+
+/* ===== TG Mini App aggressive layout fix sx-build 20261231-1623 ===== */
+html.tg-app,html.tg-app body{height:auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;transform:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
+html.tg-app .reveal{opacity:1!important;transform:none!important;transition:none!important}
+html.tg-app .bottom-nav{display:none!important}
+html.tg-app nav{position:static!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important}
+html.tg-app .controls{position:static!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.tg-app main,html.tg-app header,html.tg-app section,html.tg-app footer,html.tg-app .wrap{transform:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
+html.tg-app #tgGate{height:100%!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.tg-app #tgGate .tg-card{max-height:92%!important}
+html.tg-app .modal{height:100%!important}
 </style></head><body>
 <nav><div class="logo">SXY<span>DAISU</span></div><span style="display:flex;align-items:center;gap:10px"><span id="tgUser" style="display:none;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(46,230,168,.14);color:#2ee6a8;font-weight:800;font-size:.88rem"></span><a href="index.html">← Back to website</a></span></nav>
 <div class="wrap">
@@ -295,7 +332,9 @@ function recallWeak(){if(!rWeakSet.size)return;rPool=[...rWeakSet];rWeakMode=tru
    });
    if(gate.parentNode) gate.remove();
    var fix=function(){
+     try{ document.body.style.display='none'; void document.body.offsetHeight; document.body.style.display=''; }catch(e){}
      window.scrollTo(0,0);
+     try{ requestAnimationFrame(function(){ window.scrollTo(0,0); }); }catch(e){}
      document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
      try{ window.dispatchEvent(new Event('resize')); }catch(e){}
    };
@@ -306,6 +345,7 @@ function recallWeak(){if(!rWeakSet.size)return;rPool=[...rWeakSet];rWeakMode=tru
    try{ tg.setHeaderColor('#0a0f1e'); }catch(e){}
    try{ tg.setBackgroundColor('#0a0f1e'); }catch(e){}
    document.body.classList.add('tg-miniapp');
+   document.documentElement.classList.add('tg-app');
    try{
      var u=tg.initDataUnsafe&&tg.initDataUnsafe.user;
      var el=document.getElementById('tgUser');

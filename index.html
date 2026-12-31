@@ -4,6 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="sx-build" content="20261231-1623">
+<script>
+/* sx-build 20261231-1623 : Telegram Mini App early detect + cache-bust */
+(function(){
+ try{
+  var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
+  var inTG=!!(tg&&tg.initData)||/[#&]tgWebAppData=/.test(location.hash||'');
+  if(!inTG) return;
+  document.documentElement.classList.add('tg-app');
+  var u=new URL(location.href);
+  if(u.searchParams.get('v')!=='20261231-1623'){
+    var key='sx_build_20261231-1623';
+    var tried=false; try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
+    if(!tried){
+      try{sessionStorage.setItem(key,'1');}catch(e){}
+      u.searchParams.set('v','20261231-1623');
+      location.replace(u.toString());
+    }
+  }
+ }catch(e){}
+})();
+</script>
+
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
 <title>SXYDAISU — NEET 2027 Boost for Droppers &amp; Repeaters</title>
 <meta name="description" content="SXYDAISU: NCERT-based NEET 2027 CBT practice, guess tests, diagram questions and line-by-line rapid revision for droppers and repeaters. All CBT practice free on this website.">
@@ -311,6 +337,21 @@ footer{padding:56px 0 40px;background:rgba(5,8,16,.65)}
 html,body{height:auto!important;min-height:100%}
 body:not(.tg-locked){overflow-y:auto!important}
 @media(max-width:768px){.bottom-nav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;transform:none!important;margin:0!important}}
+
+/* ===== TG Mini App aggressive layout fix sx-build 20261231-1623 ===== */
+html.tg-app,html.tg-app body{height:auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;transform:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
+html.tg-app body{padding-bottom:0!important}
+html.tg-app .reveal{opacity:1!important;transform:none!important;transition:none!important}
+html.tg-app .bottom-nav{display:none!important}
+html.tg-app #topBtn{display:none!important}
+html.tg-app .glow{display:none!important}
+html.tg-app nav{position:static!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important}
+html.tg-app .jumpnav{position:static!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important}
+html.tg-app .nav-links{display:none!important}
+html.tg-app .burger{display:none!important}
+html.tg-app main,html.tg-app header,html.tg-app section,html.tg-app footer,html.tg-app .wrap{transform:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
+html.tg-app #tgGate{height:100%!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.tg-app #tgGate .tg-card{max-height:92%!important}
 </style>
 </head>
 <body>
@@ -791,7 +832,9 @@ renderFlash();
    });
    if(gate.parentNode) gate.remove();
    var fix=function(){
+     try{ document.body.style.display='none'; void document.body.offsetHeight; document.body.style.display=''; }catch(e){}
      window.scrollTo(0,0);
+     try{ requestAnimationFrame(function(){ window.scrollTo(0,0); }); }catch(e){}
      document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
      try{ window.dispatchEvent(new Event('resize')); }catch(e){}
    };
@@ -802,6 +845,7 @@ renderFlash();
    try{ tg.setHeaderColor('#070b14'); }catch(e){}
    try{ tg.setBackgroundColor('#070b14'); }catch(e){}
    document.body.classList.add('tg-miniapp');
+   document.documentElement.classList.add('tg-app');
    try{
      var u=tg.initDataUnsafe&&tg.initDataUnsafe.user;
      var el=document.getElementById('tgUser');
