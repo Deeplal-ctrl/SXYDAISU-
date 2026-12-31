@@ -48,12 +48,23 @@ table{width:100%;border-collapse:collapse;margin:10px 0}td,th{border-bottom:1px 
 .spinner{width:44px;height:44px;border:5px solid var(--border);border-top-color:var(--acc);border-radius:50%;margin:50px auto;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 footer{color:var(--muted);font-size:.85rem;text-align:center;padding:26px 16px}
+
+#tgGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(900px 500px at 20% 0%,rgba(0,200,140,.28),transparent 60%),radial-gradient(800px 500px at 90% 100%,rgba(124,92,255,.32),transparent 60%),rgba(5,10,24,.96);backdrop-filter:blur(8px)}
+#tgGate .tg-card{max-width:480px;width:100%;text-align:center;background:rgba(13,22,44,.92);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:34px 26px;box-shadow:0 30px 80px rgba(0,0,0,.55);color:#eef4ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#tgGate .tg-badge{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(0,200,140,.16);color:#2ee6a8;font-weight:800;font-size:.82rem;letter-spacing:.04em}
+#tgGate h2{font-size:1.75rem;line-height:1.2;margin:16px 0 10px}
+#tgGate p{color:#b9c6e2;line-height:1.55;margin:0 0 8px}
+#tgGate .tg-join{display:block;margin:22px 0 12px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,#229ed9,#1b7fbf);color:#fff;font-weight:900;font-size:1.08rem;text-decoration:none;box-shadow:0 14px 34px rgba(34,158,217,.4)}
+#tgGate .tg-continue{width:100%;padding:15px 20px;border-radius:16px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#8fa3c8;font-weight:900;font-size:1rem;cursor:not-allowed;opacity:.55;transition:.25s}
+#tgGate .tg-continue.ready{background:linear-gradient(135deg,#00c88c,#00a86b);color:#fff;cursor:pointer;opacity:1;border-color:transparent;box-shadow:0 14px 34px rgba(0,200,140,.35)}
+#tgGate .tg-note{font-size:.85rem;margin-top:14px;color:#7f90b5}
+body.tg-locked{overflow:hidden!important}
 </style></head><body>
 <nav><div class="logo">SXY<span>DAISU</span></div><a href="index.html">← Back to website</a></nav>
 <div class="wrap">
 <div id="loading"><div class="spinner"></div><p style="text-align:center" class="muted">Loading questions…</p></div>
 <div id="home" class="hidden">
-  <p class="wm">tg@sxydaisu · Free practice for everyone</p>
+  <p class="wm">tg@NEETXSTAR · Free practice for everyone</p>
   <h1 id="title"></h1><p class="muted" id="subtitle"></p>
   <div id="modes"></div>
   <div id="chapterBox" class="card hidden"><h2>Choose chapter</h2><select id="chapterSel"></select>
@@ -75,11 +86,11 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:26px 16px}
     <button class="btn ghost" onclick="clearResp()">Clear Response</button>
     <button class="btn ghost" style="margin-left:auto" onclick="askSubmit()">Submit Test</button>
   </div>
-  <p class="wm">tg@sxydaisu</p>
+  <p class="wm">tg@NEETXSTAR</p>
 </div>
 <div id="result" class="hidden"></div>
 <div id="recall" class="hidden">
-  <p class="wm">tg@sxydaisu · Free practice for everyone</p>
+  <p class="wm">tg@NEETXSTAR · Free practice for everyone</p>
   <h1>IOC NCERT Line Recall — 1,400</h1>
   <p class="muted">Every NCERT line of Inorganic Chemistry as a recall card, in NCERT order. Hide, recall, reveal, mark your weak lines.</p>
   <select id="rChapter" onchange="recallReset()"></select>
@@ -97,7 +108,7 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:26px 16px}
 </div>
 <div id="modal" class="modal hidden"><div class="box"><h2>Submit test?</h2><p id="modalText" class="muted"></p>
 <button class="btn" onclick="submitTest()">Yes, Submit</button><button class="btn ghost" onclick="hideModal()">Keep Solving</button></div></div>
-<footer>SXYDAISU · tg@sxydaisu · Made for NEET droppers &amp; repeaters</footer>
+<footer>SXYDAISU · tg@NEETXSTAR · Made for NEET droppers &amp; repeaters</footer>
 <script>
 const PRODUCTS={
  "biology-3200":{title:"Biology 3,200-Question CBT Bank",sub:"Complete Class 11 + 12 Biology · 32 chapters · 100 questions each",grand:90,chapter:30},
@@ -188,7 +199,7 @@ function submitTest(){hideModal();clearInterval(timerInt);$("exam").classList.ad
  const score=cor*4-wr,acc=cor+wr?Math.round(cor/(cor+wr)*100):0;
  const tbl=(obj,title)=>Object.keys(obj).length?`<h2>${title}</h2><table><tr><th></th><th>Correct</th><th>Wrong</th><th>Skipped</th></tr>`+
   Object.entries(obj).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.cor}</td><td>${v.wr}</td><td>${v.sk}</td></tr>`).join("")+"</table>":"";
- $("result").innerHTML=`<p class="wm">tg@sxydaisu</p><h1>Result</h1>
+ $("result").innerHTML=`<p class="wm">tg@NEETXSTAR</p><h1>Result</h1>
  <div class="card"><div class="score">${score} / ${qs.length*4}</div>
  <p>Correct <b>${cor}</b> · Wrong <b>${wr}</b> · Skipped <b>${sk}</b> · Accuracy <b>${acc}%</b></p>
  <button class="btn" onclick="location.reload()">Attempt Again</button><a class="btn ghost" href="index.html">Back to website</a></div>
@@ -239,4 +250,27 @@ function recallMark(known){const q=rPool[rIdx];if(!q)return;
  rIdx=(rIdx+1)%rPool.length;rRevealed=false;showCard()}
 function recallShuffle(){rPool=shuffle(rPool);rIdx=0;rRevealed=false;showCard()}
 function recallWeak(){if(!rWeakSet.size)return;rPool=[...rWeakSet];rWeakMode=true;rIdx=0;rRevealed=false;showCard()}
-</script></body></html>
+</script>
+<div id="tgGate" role="dialog" aria-modal="true" aria-labelledby="tgGateTitle">
+ <div class="tg-card">
+  <span class="tg-badge">FREE PRACTICE · NEET 2027</span>
+  <h2 id="tgGateTitle">Join NEETXSTAR on Telegram to unlock free practice</h2>
+  <p>All CBT tests, guess papers and NCERT rapid revision on this website are free for our Telegram students.</p>
+  <p><b>Step 1:</b> Join the channel &nbsp;·&nbsp; <b>Step 2:</b> Come back and continue</p>
+  <a class="tg-join" id="tgJoinBtn" href="https://t.me/NEETXSTAR" target="_blank" rel="noopener">✈ Join @NEETXSTAR on Telegram</a>
+  <button class="tg-continue" id="tgContinueBtn" disabled>I Joined — Continue →</button>
+  <p class="tg-note">Daily NEET practice, free sample PDF and updates are posted on Telegram first.</p>
+ </div>
+</div>
+<script>
+(function(){
+ var KEY='neetxstar_joined_v1';
+ var gate=document.getElementById('tgGate');
+ try{ if(localStorage.getItem(KEY)==='1'){ gate.remove(); return; } }catch(e){}
+ document.body.classList.add('tg-locked');
+ var join=document.getElementById('tgJoinBtn'), cont=document.getElementById('tgContinueBtn');
+ join.addEventListener('click',function(){ cont.disabled=false; cont.classList.add('ready'); cont.textContent='I Joined — Continue →'; });
+ cont.addEventListener('click',function(){ if(cont.disabled) return; try{localStorage.setItem(KEY,'1')}catch(e){} document.body.classList.remove('tg-locked'); gate.remove(); });
+})();
+</script>
+</body></html>
