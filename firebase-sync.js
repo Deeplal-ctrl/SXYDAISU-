@@ -10,9 +10,35 @@ var auth=firebase.auth(),db=firebase.firestore();
 NX.auth=auth;NX.db=db;
 function fire(){try{document.dispatchEvent(new CustomEvent('nxfb-auth',{detail:{user:NX.user}}));}catch(e){}}
 function inTG(){try{var tg=window.Telegram&&window.Telegram.WebApp;return !!(tg&&tg.initData);}catch(e){return false;}}
+NX.inTG=inTG;
+NX.displayName=function(){try{return (NX.user&&NX.user.displayName)||localStorage.getItem('neetxstar_name')||'Aspirant';}catch(e){return 'Aspirant';}};
+NX.loginName=function(name){
+ name=(name||'').trim().slice(0,40);
+ if(!name){alert('Pehle apna naam likho.');return;}
+ try{localStorage.setItem('neetxstar_name',name);}catch(e){}
+ auth.signInAnonymously().then(function(cred){
+  var u=cred.user;
+  db.collection('users').doc(u.uid).set({name:name,anonymous:true,lastLogin:new Date().toISOString()},{merge:true}).catch(function(){});
+  db.collection('leaderboard').doc(u.uid).set({name:name},{merge:true}).catch(function(){});
+  fire();
+ }).catch(function(err){
+  var code=(err&&err.code)||'';
+  if(code==='auth/operation-not-allowed'||code==='auth/admin-restricted-operation')
+   alert('Login abhi chalu nahi hai.\n\nAdmin ko Firebase console me Authentication > Sign-in method > Anonymous provider Enable karna hoga.');
+  else alert('Login nahi ho paya.'+((err&&err.message)?'\n'+err.message:''));
+ });
+};
 NX.login=function(){
+ if(inTG()){
+  var n='';try{n=localStorage.getItem('neetxstar_name')||'';}catch(e){}
+  n=prompt('Apna naam likho — leaderboard me yahi naam dikhega:',n);
+  if(n)NX.loginName(n);
+  return;
+ }
  var provider=new firebase.auth.GoogleAuthProvider();
  auth.signInWithPopup(provider).catch(function(err){
+  var c0=(err&&err.code)||'';
+  if(c0==='auth/popup-blocked'||c0==='auth/operation-not-supported-in-this-environment'){auth.signInWithRedirect(provider);return;}
   var code=(err&&err.code)||'';
   if(code==='auth/popup-closed-by-user'||code==='auth/cancelled-popup-request')return;
   var msg='Login nahi ho paya.';
@@ -42,7 +68,7 @@ NX.saveResultCloud=function(r){
   var old=snap.exists?snap.data():{};
   var best=Math.max(old.bestPct||0,pct);
   var isBest=pct>=(old.bestPct||0);
-  return ref.set({name:NX.user.displayName||'Aspirant',photo:NX.user.photoURL||'',bestPct:best,bestScore:isBest?(r.score||0):(old.bestScore||0),bestMax:isBest?(r.max||0):(old.bestMax||0),bestTest:isBest?(r.test||''):(old.bestTest||''),testsCount:(old.testsCount||0)+1,lastTest:r.test||'',updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+  return ref.set({name:NX.displayName(),photo:NX.user.photoURL||'',bestPct:best,bestScore:isBest?(r.score||0):(old.bestScore||0),bestMax:isBest?(r.max||0):(old.bestMax||0),bestTest:isBest?(r.test||''):(old.bestTest||''),testsCount:(old.testsCount||0)+1,lastTest:r.test||'',updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
  }).catch(function(e){console.warn('leaderboard update fail',e);});
 };
 NX.loadLeaderboard=function(cb){
@@ -62,11 +88,12 @@ function mergeCloudResults(uid){
    fire();}
  }).catch(function(e){console.warn('cloud results load fail',e);});
 }
+auth.getRedirectResult().catch(function(){});
 auth.onAuthStateChanged(function(user){
  NX.user=user;NX.ready=true;
  if(user){
   var ref=db.collection('users').doc(user.uid);
-  ref.set({name:user.displayName||'',email:user.email||'',photo:user.photoURL||'',lastLogin:new Date().toISOString()},{merge:true}).catch(function(){});
+  ref.set({name:NX.displayName(),email:user.email||'',photo:user.photoURL||'',anonymous:!!user.isAnonymous,lastLogin:new Date().toISOString()},{merge:true}).catch(function(){});
   ref.get().then(function(snap){
    if(snap.exists&&snap.data().hiitUnlocked){
     NX.hiitCloud=true;
