@@ -6,14 +6,14 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20270101-1330">
+<meta name="sx-build" content="20270101-1400">
 <script>
 (function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
 var inTG=!!(tg&&tg.initData)||/[#&]tgWebAppData=/.test(location.hash||'');if(!inTG)return;
 document.documentElement.classList.add('tg-app');var u=new URL(location.href);
-if(u.searchParams.get('v')!=='20270101-1330'){var key='sx_build_20270101-1330';var tried=false;
+if(u.searchParams.get('v')!=='20270101-1400'){var key='sx_build_20270101-1400';var tried=false;
 try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
-if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270101-1330');location.replace(u.toString());}}
+if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270101-1400');location.replace(u.toString());}}
 }catch(e){}})();
 </script>
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
@@ -222,6 +222,7 @@ var ITEMS=[
 {id:'tier1',view:'practice',cat:'biology guess',icon:'target',color:'#fbbf24',name:'Tier-1 Guess',sub:'1,024 questions',chips:['1,024 questions','16 chapters','30 sec/question'],bullets:['Highest-weightage Biology chapters','Predicted practice, NTA-style','Why-guessed in review'],link:'cbt.html?test=tier1-1024'},
 {id:'tier2',view:'practice',cat:'biology guess',icon:'target',color:'#f59e0b',name:'Tier-2 Guess',sub:'1,056 questions',chips:['1,056 questions','11 chapters','30 sec/question'],bullets:['Examples, diagrams & exceptions','Predicted practice, NTA-style','Why-guessed in review'],link:'cbt.html?test=tier2-1056'},
 {id:'air1',view:'mock',cat:'biology guess',icon:'trophy',color:'#f472b6',name:'AIR-1 Paper 180',sub:'180 questions · 720 marks',chips:['180 questions','720 marks','Easy 54 · Med 72 · Hard 54'],bullets:['Full Biology paper, all 32 chapters','Exam mode 180 min / Speed 90 min','Chapter + difficulty breakdown'],link:'cbt.html?test=air1-180'},
+{id:'chem180',view:'practice',cat:'chemistry',icon:'flask',color:'#fb923c',name:'Chemistry 180/180',sub:'3,600 questions · 20 chapters · Advance level',chips:['3,600 questions','20 chapters × 180','Easy · Medium · Hard · Advance'],bullets:['Har point to ponder se questions, NTA examiner style','Grand Mock 45 Q / 180 marks + chapter + difficulty practice','Hard work beats talent — detailed solution review'],link:'cbt.html?test=chemistry-180'},
 {id:'ioc',view:'practice',cat:'chemistry',icon:'flask',color:'#38bdf8',name:'IOC Guess',sub:'1,120 questions',chips:['1,120 questions','7 chapters','Medium + Hard'],bullets:['Inorganic Chemistry only','Orders, exceptions & reactions','Explained review'],link:'cbt.html?test=ioc-1120'},
 {id:'diagram',view:'practice',cat:'biology',icon:'eye',color:'#c084fc',name:'Diagram CBT',sub:'640 questions',chips:['640 questions','32 chapters','Medium + Hard'],bullets:['Exact NCERT textbook figures par questions','Tap diagram to enlarge','Explained review'],link:'cbt.html?test=diagram-640'},
 {id:'diagram-all',view:'practice',cat:'biology diagram',icon:'eye',color:'#e879f9',name:'Biology Diagram — All Diagrams',sub:'1,037 questions · detailed explanation',chips:['1,037 questions','32 chapters','PYQ + Original + New'],bullets:['Exact NCERT textbook figures par saare diagram questions','Detailed explanation: diagram pehchan + concept + trap','Grand Mock, Chapter, PYQ-only, Marathon'],link:'cbt.html?test=biology-diagram-all'},
@@ -256,8 +257,8 @@ function rowHTML(i){return '<button class="row" data-cat="'+i.cat+'" data-open="
 document.getElementById('tiles').innerHTML=ITEMS.filter(function(i){return !i.hidden;}).map(tileHTML).join('');
 function rowsFor(ids){return ids.map(function(id){return byId[id];}).filter(Boolean).map(rowHTML).join('');}
 document.getElementById('studyRows').innerHTML=rowsFor(['pyq','diagram-explained','recall','plan']);
-document.getElementById('practiceRows').innerHTML=rowsFor(['biology','deep','tier1','tier2','ioc','diagram','diagram-all','demo']);
-document.getElementById('mockRows').innerHTML=rowsFor(['air1','pyq','aakash','pw','newlight','allen','sarvam']);
+document.getElementById('practiceRows').innerHTML=rowsFor(['chem180','biology','deep','tier1','tier2','ioc','diagram','diagram-all','demo']);
+document.getElementById('mockRows').innerHTML=rowsFor(['chem180','air1','pyq','aakash','pw','newlight','allen','sarvam']);
 document.getElementById('revisionRows').innerHTML=rowsFor(['flash','recall','diagram-explained','planner','plan']);
 var MENU=[['home','','Home','Personalized dashboard','#22d3a5'],['study','01','Study Material','Notes, PDFs and PYQs','#38bdf8'],['practice','02','Practice','MCQs and chapter practice','#a78bfa'],['mock','03','Mock Tests','NEET CBT examination','#f472b6'],['analytics','04','Analytics','Score and mistake analysis','#fbbf24'],['revision','05','Revision','Flashcards and revision planner','#2dd4bf'],['community','06','Community','Leaderboard and discussions','#34d399'],['profile','07','Profile','Account and settings','#94a3b8']];
 function menuHTML(list){return list.map(function(m){return '<a class="row" href="#'+m[0]+'"><span class="num" style="margin:0;color:'+m[4]+'">'+(m[1]||'⌂')+'</span><span class="rt"><b>'+m[2]+'</b><span>'+m[3]+'</span></span><span class="chev">›</span></a>';}).join('');}
