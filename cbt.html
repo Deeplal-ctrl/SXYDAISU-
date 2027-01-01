@@ -6,9 +6,9 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20261231-1900">
+<meta name="sx-build" content="20270101-1000">
 <script>
-/* sx-build 20261231-1900 : Telegram Mini App early detect + cache-bust */
+/* sx-build 20270101-1000 : Telegram Mini App early detect + cache-bust */
 (function(){
  try{
   var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
@@ -16,12 +16,12 @@
   if(!inTG) return;
   document.documentElement.classList.add('tg-app');
   var u=new URL(location.href);
-  if(u.searchParams.get('v')!=='20261231-1900'){
-    var key='sx_build_20261231-1900';
+  if(u.searchParams.get('v')!=='20270101-1000'){
+    var key='sx_build_20270101-1000';
     var tried=false; try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
     if(!tried){
       try{sessionStorage.setItem(key,'1');}catch(e){}
-      u.searchParams.set('v','20261231-1900');
+      u.searchParams.set('v','20270101-1000');
       location.replace(u.toString());
     }
   }
@@ -101,7 +101,7 @@ html,body{height:auto!important;min-height:100%}
 body:not(.tg-locked){overflow-y:auto!important}
 @media(max-width:768px){.bottom-nav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;transform:none!important;margin:0!important}}
 
-/* ===== TG Mini App aggressive layout fix sx-build 20261231-1900 ===== */
+/* ===== TG Mini App aggressive layout fix sx-build 20270101-1000 ===== */
 html.tg-app,html.tg-app body{height:auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;transform:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
 html.tg-app .reveal{opacity:1!important;transform:none!important;transition:none!important}
 html.tg-app .bottom-nav{display:none!important}
@@ -174,7 +174,17 @@ const PRODUCTS={
  "ioc-1120":{title:"IOC Guess CBT — 1,120",sub:"Inorganic Chemistry · Medium + Hard only · 7 chapters",grand:45,chapter:40},
  "diagram-640":{title:"Biology Diagram CBT — 640",sub:"Whole-Biology diagram questions · Medium + Hard twisted · 32 chapters",grand:90,chapter:20},
  "ioc-recall":{title:"IOC NCERT Line Recall — 1,400",sub:"Flashcard recall",recall:true},
- "abhyaas-minor-1":{title:"Abhyaas Minor Test-1",sub:"20-12-2026 · Physics 45 · Chemistry 45 · Biology 90 · 180 questions · 720 marks · Source: Abhyaas Test Series",fixed:true,paper:true}
+ "abhyaas-minor-1":{title:"Abhyaas Minor Test-1",sub:"20-12-2026 · Physics 45 · Chemistry 45 · Biology 90 · 180 questions · 720 marks · Source: Abhyaas Test Series",fixed:true,paper:true},
+ "pyq-2026":{title:"NEET 2026 PYQ — Full Paper",sub:"21 June 2026 re-exam · Code 50 · 180 questions · 720 marks · NTA final key · solutions in review",fixed:true,paper:true,examMin:180,note:"NEET UG 2026 PYQ · Code 50 · 21 June 2026 re-exam · Source: NTA official paper + final answer key. +4 / −1 marking."},
+ "pyq-2025":{title:"NEET 2025 PYQ — Full Paper",sub:"4 May 2025 · Code 45 · 180 questions · 720 marks · NTA final key · solutions in review",fixed:true,paper:true,examMin:180,note:"NEET UG 2025 PYQ · Code 45 · 4 May 2025 · Source: NTA official paper + final answer key. +4 / −1 marking."},
+ "pyq-2024":{title:"NEET 2024 PYQ — Full Paper",sub:"5 May 2024 · Code R1 · 200 questions · 720 marks · NTA final key · solutions in review",fixed:true,paper:true,examMin:200,note:"NEET UG 2024 PYQ · Code R1 · 5 May 2024 · Source: NTA official paper + final answer key. +4 / −1 marking. Section B: attempt any 10 of 15 per subject (180 to attempt, 720 marks)."},
+ "pyq-2023":{title:"NEET 2023 PYQ — Full Paper",sub:"7 May 2023 · Code E1 · 200 questions · 720 marks · NTA final key · solutions in review",fixed:true,paper:true,examMin:200,note:"NEET UG 2023 PYQ · Code E1 · 7 May 2023 · Source: NTA official paper + final answer key. +4 / −1 marking. Section B: attempt any 10 of 15 per subject (180 to attempt, 720 marks)."},
+ "pyq-2022":{title:"NEET 2022 PYQ — Full Paper",sub:"17 July 2022 · Code R1 · 200 questions · 720 marks · NTA final key · solutions in review",fixed:true,paper:true,examMin:200,note:"NEET UG 2022 PYQ · Code R1 · 17 July 2022 · Source: NTA official paper + final answer key. +4 / −1 marking. Section B: attempt any 10 of 15 per subject (180 to attempt, 720 marks)."},
+ "pyq-2021":{title:"NEET 2021 PYQ — Full Paper",sub:"12 Sep 2021 · Code M4 · 200 questions · 720 marks · NTA final key · solutions in review",fixed:true,paper:true,examMin:200,note:"NEET UG 2021 PYQ · Code M4 · 12 Sep 2021 · Source: NTA official paper + final answer key. +4 / −1 marking. Section B: attempt any 10 of 15 per subject (180 to attempt, 720 marks)."},
+ "pyq-2020":{title:"NEET 2020 PYQ — Full Paper",sub:"13 Sep 2020 · Code E1 · 180 questions · 720 marks · NTA final key · solutions in review",fixed:true,paper:true,examMin:180,note:"NEET UG 2020 PYQ · Code E1 · 13 Sep 2020 · Source: NTA official paper + final answer key. +4 / −1 marking."},
+ "pyq-2019":{title:"NEET 2019 PYQ — Full Paper",sub:"5 May 2019 · Code P1 · 180 questions · 720 marks · NTA final key · solutions in review",fixed:true,paper:true,examMin:180,note:"NEET UG 2019 PYQ · Code P1 · 5 May 2019 · Source: NTA official paper + final answer key. +4 / −1 marking."},
+ "pyq-2018":{title:"NEET 2018 PYQ — Full Paper",sub:"6 May 2018 · Code AA · 180 questions · 720 marks · CBSE final key · solutions in review",fixed:true,paper:true,examMin:180,note:"NEET UG 2018 PYQ · Code AA · 6 May 2018 · Source: CBSE official paper + final answer key. +4 / −1 marking."},
+ "pyq-2017":{title:"NEET 2017 PYQ — Full Paper",sub:"7 May 2017 · Code A · 180 questions · 720 marks · CBSE final key · solutions in review",fixed:true,paper:true,examMin:180,note:"NEET UG 2017 PYQ · Code A · 7 May 2017 · Source: CBSE official paper + final answer key. +4 / −1 marking."}
 };
 const slug=new URLSearchParams(location.search).get("test")||"biology-3200";
 const cfg=PRODUCTS[slug]||PRODUCTS["biology-3200"];
@@ -194,13 +204,14 @@ script.onerror=()=>{$("loading").innerHTML='<p style="text-align:center">Could n
 document.body.appendChild(script);
 
 function initHome(){
- $("home").classList.remove("hidden");$("title").textContent=cfg.title;$("subtitle").textContent=cfg.sub;if(cfg.paper)$("disclaimer").textContent="Source: Abhyaas Minor Test-1 (20-12-2026), converted to CBT for practice. +4 / −1 marking.";
+ $("home").classList.remove("hidden");$("title").textContent=cfg.title;$("subtitle").textContent=cfg.sub;if(cfg.paper)$("disclaimer").textContent=cfg.note||"Converted to CBT for practice. +4 / −1 marking.";
  const chapters=[...new Set(DATA.map(q=>q.c))];
  $("chapterSel").innerHTML=chapters.map(c=>`<option value="${esc(c)}">${esc(c)} (${DATA.filter(q=>q.c===c).length})</option>`).join("");
  let h="";
  if(cfg.fixed){
-  h+=`<button class="mode" onclick="startTest(DATA,180*60)"><b>🏁 Exam Mode — Full Paper</b><span>180 questions · 180 minutes · 720 marks · real NEET feel</span></button>
-      <button class="mode" onclick="startTest(DATA,90*60)"><b>⚡ Speed Mode — Full Paper</b><span>180 questions · 90 minutes · 30 seconds per question</span></button>`;
+  const examMin=cfg.examMin||180,speedMin=Math.round(DATA.length/2);
+  h+=`<button class="mode" onclick="startTest(DATA,${examMin*60})"><b>🏁 Exam Mode — Full Paper</b><span>${DATA.length} questions · ${examMin} minutes · 720 marks · real NEET feel</span></button>
+      <button class="mode" onclick="startTest(DATA,${speedMin*60})"><b>⚡ Speed Mode — Full Paper</b><span>${DATA.length} questions · ${speedMin} minutes · 30 seconds per question</span></button>`;
   if(cfg.paper){chapters.forEach(function(c){var pool=DATA.filter(function(q){return q.c===c;});
    h+='<button class="mode" onclick="startSubject(\''+c+'\')"><b>📚 '+c+' Test</b><span>'+pool.length+' questions · '+pool.length+' minutes · '+(pool.length*4)+' marks</span></button>';});}
  }else{
@@ -215,6 +226,7 @@ function initHome(){
  }
  $("modes").innerHTML=h;
 }
+const isCor=(q,ans)=>ans>=0&&(q.drop||ans===q.a||(q.alt||[]).includes(ans));
 function startSubject(c){var pool=DATA.filter(function(q){return q.c===c;});startTest(pool,pool.length*60)}
 function startChapter(){const c=$("chapterSel").value;const pool=DATA.filter(q=>q.c===c);
  startTest(shuffle(pool).slice(0,Math.min(cfg.chapter,pool.length)),Math.min(cfg.chapter,pool.length)*30)}
@@ -234,7 +246,7 @@ function paintPalette(){qs.forEach((_,i)=>{const b=$("pal"+i);if(!b)return;
  b.className="pal"+(answers[i]>=0&&marked[i]?" ansmark":answers[i]>=0?" ans":marked[i]?" mark":"")+(i===cur?" cur":"")})}
 function showQ(){const q=qs[cur];
  $("qInfo").textContent=`Question ${cur+1} of ${qs.length}`;
- $("qMeta").textContent=q.c+(q.t?" · "+q.t:"");
+ $("qMeta").textContent=q.c+(q.sec?" · Section "+q.sec:"")+(q.t?" · "+q.t:"");
  $("qDiagram").innerHTML=q.img?`<div class="diagram"><img src="${q.img}" alt="Figure" style="max-width:100%;height:auto;max-height:380px"></div>`:q.svg?`<div class="diagram">${q.svg}</div>`:"";
  $("qText").textContent=q.q;
  $("opts").innerHTML=q.o.map((o,i)=>`<button class="opt${answers[cur]===i?" sel":""}" onclick="pick(${i})"><b>(${"abcd"[i]})</b> ${esc(o)}</button>`).join("");
@@ -251,7 +263,7 @@ function askSubmit(){const att=answers.filter(a=>a>=0).length,mk=marked.filter(B
 function hideModal(){$("modal").classList.add("hidden")}
 function submitTest(){hideModal();clearInterval(timerInt);$("exam").classList.add("hidden");
  let cor=0,wr=0,sk=0;const byCh={},byDiff={};
- qs.forEach((q,i)=>{const st=answers[i]<0?"sk":answers[i]===q.a?"cor":"wr";
+ qs.forEach((q,i)=>{const st=answers[i]<0?"sk":isCor(q,answers[i])?"cor":"wr";
   if(st==="cor")cor++;else if(st==="wr")wr++;else sk++;
   byCh[q.c]=byCh[q.c]||{cor:0,wr:0,sk:0};byCh[q.c][st]++;
   if(q.d){byDiff[q.d]=byDiff[q.d]||{cor:0,wr:0,sk:0};byDiff[q.d][st]++}});
@@ -270,17 +282,17 @@ function submitTest(){hideModal();clearInterval(timerInt);$("exam").classList.ad
 function setFilter(f){reviewFilter=f;reviewPage=0;
  document.querySelectorAll(".fbtn").forEach(b=>b.classList.toggle("on",b.textContent.toLowerCase()===f));renderReview()}
 function filteredIdx(){return qs.map((q,i)=>i).filter(i=>{
- const st=answers[i]<0?"skipped":answers[i]===qs[i].a?"correct":"wrong";
+ const st=answers[i]<0?"skipped":isCor(qs[i],answers[i])?"correct":"wrong";
  return reviewFilter==="all"||st===reviewFilter})}
 function renderReview(){const idx=filteredIdx(),show=idx.slice(0,(reviewPage+1)*25);
  $("reviewList").innerHTML=show.map(i=>{const q=qs[i];
-  const st=answers[i]<0?'<span class="bad">Skipped</span>':answers[i]===q.a?'<span class="ok">Correct +4</span>':'<span class="bad">Wrong −1</span>';
-  return `<div class="rev"><b>Q${i+1}.</b> ${st} <span class="muted">${esc(q.c)}${q.d?" · "+esc(q.d):""}</span>
+  const st=answers[i]<0?'<span class="bad">Skipped</span>':isCor(q,answers[i])?'<span class="ok">Correct +4</span>':'<span class="bad">Wrong −1</span>';
+  return `<div class="rev"><b>Q${i+1}.</b> ${st} <span class="muted">${esc(q.c)}${q.ch?" · "+esc(q.ch):""}${q.sec?" · Sec "+esc(q.sec):""}${q.d?" · "+esc(q.d):""}</span>
   ${q.img?`<div class="diagram"><img src="${q.img}" alt="Figure" style="max-width:100%;height:auto;max-height:380px"></div>`:q.svg?`<div class="diagram">${q.svg}</div>`:""}
   <p class="qtext" style="font-size:1rem">${esc(q.q)}</p>
   <p>Your answer: <b>${answers[i]>=0?"("+"abcd"[answers[i]]+") "+esc(q.o[answers[i]]):"—"}</b><br>
   Correct: <b class="ok">(${"abcd"[q.a]}) ${esc(q.o[q.a])}</b></p>
-  <p class="muted">${esc(q.e)}</p>${q.g?`<p class="muted"><b>Why guessed:</b> ${esc(q.g)}</p>`:""}</div>`}).join("")||'<p class="muted">Nothing here.</p>';
+  <p class="muted"><b>Solution:</b> ${esc(q.e)}${q.drop?" <b>(Question dropped in official key — bonus/correct if attempted.)</b>":""}${q.alt&&q.alt.length?" <b>(Official key accepts more than one option.)</b>":""}</p>${q.g?`<p class="muted"><b>Why guessed:</b> ${esc(q.g)}</p>`:""}</div>`}).join("")||'<p class="muted">Nothing here.</p>';
  $("moreBtn").classList.toggle("hidden",show.length>=idx.length)}
 function moreReview(){reviewPage++;renderReview()}
 
