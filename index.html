@@ -6,14 +6,14 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20270101-1200">
+<meta name="sx-build" content="20270101-1230">
 <script>
 (function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
 var inTG=!!(tg&&tg.initData)||/[#&]tgWebAppData=/.test(location.hash||'');if(!inTG)return;
 document.documentElement.classList.add('tg-app');var u=new URL(location.href);
-if(u.searchParams.get('v')!=='20270101-1200'){var key='sx_build_20270101-1200';var tried=false;
+if(u.searchParams.get('v')!=='20270101-1230'){var key='sx_build_20270101-1230';var tried=false;
 try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
-if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270101-1200');location.replace(u.toString());}}
+if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270101-1230');location.replace(u.toString());}}
 }catch(e){}})();
 </script>
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
@@ -45,6 +45,12 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;width:min(1100px,100%);marg
 .app-view{display:none}.app-view.active{display:block;animation:fade .18s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 h1.page{font-size:1.25rem;font-weight:900;margin:2px 0 12px}
+/* new year wish */
+.ny-banner{position:relative;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#7c3aed,#db2777 55%,#f59e0b);border-radius:18px;padding:13px 42px 13px 15px;margin-bottom:12px;color:#fff;box-shadow:0 10px 26px rgba(219,39,119,.28)}
+.ny-banner .ny-emoji{font-size:1.5rem;line-height:1;flex:0 0 auto}
+.ny-banner b{display:block;font-size:1rem;line-height:1.25}
+.ny-banner span{display:block;font-size:.82rem;font-weight:600;color:rgba(255,255,255,.92);line-height:1.35;margin-top:1px}
+.ny-close{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);color:#fff;font-weight:900;font-size:.85rem;line-height:1}
 /* countdown */
 .cd-card{background:linear-gradient(135deg,#059669,#10b981 55%,#0d9488);border-radius:20px;padding:16px;color:#ecfdf5}
 .cd-head{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:.95rem}
@@ -144,6 +150,7 @@ body.tg-locked{overflow:hidden}
 </div></nav>
 <main id="appMain">
 <div class="app-view active" id="view-home" data-view="home">
+<div class="ny-banner hidden" id="nyBanner"><span class="ny-emoji">🎉</span><div><b>Happy New Year 2027!</b><span>Is saal NEET crack pakka — NEETXSTAR family 💪</span></div><button class="ny-close" id="nyClose" aria-label="Close New Year wish">✕</button></div>
 <div class="cd-card"><div class="cd-head"><span>NEET UG 2027 Countdown</span><span class="cd-badge">NEETXSTAR</span></div>
 <div class="countdown" id="countdown"></div>
 <p class="cd-note">Expected: 2 May 2027 (tentative — confirm from NTA)</p></div>
@@ -449,6 +456,12 @@ function shuffleFlash(){order.sort(function(){return Math.random()-.5;});fi=0;sh
  join.addEventListener('click',function(){ cont.disabled=false; cont.classList.add('ready'); cont.textContent='I Joined — Continue →'; });
  cont.addEventListener('click',function(){ if(cont.disabled) return; try{localStorage.setItem(KEY,'1')}catch(e){} unlockPage(); });
 })();
+</script>
+<script>
+(function(){try{var b=document.getElementById('nyBanner');if(!b)return;
+if(localStorage.getItem('neetxstar_ny2027_dismissed')!=='1')b.classList.remove('hidden');
+document.getElementById('nyClose').onclick=function(){b.classList.add('hidden');try{localStorage.setItem('neetxstar_ny2027_dismissed','1');}catch(e){}};
+}catch(e){}})();
 </script>
 </body>
 </html>
