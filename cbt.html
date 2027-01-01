@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="sx-build" content="20270101-1130">
+<script>
+/* sx-build 20270101-1130 : Telegram Mini App early detect + cache-bust */
+(function(){
+ try{
+  var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
+  var inTG=!!(tg&&tg.initData)||/[#&]tgWebAppData=/.test(location.hash||'');
+  if(!inTG) return;
+  document.documentElement.classList.add('tg-app');
+  var u=new URL(location.href);
+  if(u.searchParams.get('v')!=='20270101-1130'){
+    var key='sx_build_20270101-1130';
+    var tried=false; try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
+    if(!tried){
+      try{sessionStorage.setItem(key,'1');}catch(e){}
+      u.searchParams.set('v','20270101-1130');
+      location.replace(u.toString());
+    }
+  }
+ }catch(e){}
+})();
+</script>
+
+<script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script><title>NEETXSTAR CBT Practice</title>
+<meta name="description" content="Free NEET 2027 CBT practice on NEETXSTAR — timer, palette, +4/-1 scoring, explained review.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0f1e'/><text x='50' y='68' font-size='56' font-family='Arial' font-weight='bold' fill='%232ee6a8' text-anchor='middle'>N</text></svg>">
+<style>
+:root{--bg:#0a0f1e;--card:#121a30;--card2:#18223d;--text:#eef2ff;--muted:#9aa7c7;--acc:#2ee6a8;--acc2:#38bdf8;--gold:#fbbf24;--red:#fb7185;--border:#24304f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(10,15,30,.94);z-index:5}
+.logo{font-weight:900;letter-spacing:.06em}.logo span{color:var(--acc)}
+a{color:var(--acc2);text-decoration:none;font-weight:700}
+h1{font-size:clamp(1.5rem,5vw,2.2rem);margin:.4em 0 .2em}h2{margin:.6em 0 .3em}
+.muted{color:var(--muted)}.wm{color:var(--muted);font-size:.82rem;font-weight:700}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin:14px 0}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04121f;border:0;border-radius:12px;padding:13px 20px;font-weight:800;font-size:1rem;cursor:pointer;margin:5px 5px 5px 0}
+.btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+.btn.warn{background:var(--gold);color:#1a1200}.btn:disabled{opacity:.45}
+.mode{display:block;width:100%;text-align:left;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:16px;margin:10px 0;cursor:pointer;font-size:1rem}
+.mode b{font-size:1.08rem}.mode span{color:var(--muted);display:block;margin-top:3px;font-size:.9rem}
+select,input[type=search]{width:100%;padding:13px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:1rem;margin:8px 0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.timer{font-size:1.35rem;font-weight:900;color:var(--acc)}.timer.low{color:var(--red)}
+.pace{font-size:.85rem;color:var(--muted);font-weight:700}
+.palette{display:flex;flex-wrap:wrap;gap:6px;max-height:132px;overflow:auto;padding:10px;background:var(--card);border:1px solid var(--border);border-radius:14px;margin:12px 0}
+.pal{width:38px;height:38px;border-radius:9px;border:1px solid var(--border);background:#1b2745;color:var(--text);font-weight:700;cursor:pointer}
+.pal.ans{background:#14532d;border-color:var(--acc)}.pal.mark{background:#713f12;border-color:var(--gold)}
+.pal.ansmark{background:#365314;border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--acc)}
+.pal.cur{outline:3px solid var(--acc2)}
+.legend{font-size:.8rem;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.qtext{font-size:1.12rem;font-weight:650;line-height:1.55;white-space:pre-wrap}
+.diagram{background:#fff;border-radius:14px;padding:10px;margin:12px 0;text-align:center}
+.diagram svg{max-width:100%;height:auto;max-height:340px}.diagram{cursor:zoom-in}.diagram.zoom svg,.diagram.zoom img{max-height:none;width:100%}
+.opt{display:block;width:100%;text-align:left;background:var(--card2);color:var(--text);border:1.5px solid var(--border);border-radius:13px;padding:14px 16px;margin:9px 0;cursor:pointer;font-size:1rem;line-height:1.45}
+.opt.sel{border-color:var(--acc);background:#0f2e25}
+.controls{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}
+.hidden{display:none!important}
+.rev{border:1px solid var(--border);border-radius:14px;padding:15px;margin:11px 0;background:var(--card)}
+.rev .ok{color:var(--acc);font-weight:800}.rev .bad{color:var(--red);font-weight:800}
+table{width:100%;border-collapse:collapse;margin:10px 0}td,th{border-bottom:1px solid var(--border);padding:8px;text-align:left;font-size:.94rem}
+.fbtn{background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:8px 15px;font-weight:700;cursor:pointer;margin:3px}
+.fbtn.on{background:var(--acc);color:#04121f}
+.flash{background:var(--card2);border:1.5px dashed var(--border);border-radius:16px;padding:24px;min-height:170px;cursor:pointer}
+.flash .ans{margin-top:16px;border-top:1px solid var(--border);padding-top:14px}
+.score{font-size:2.4rem;font-weight:900;color:var(--acc)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal .box{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;max-width:440px;width:100%}
+.spinner{width:44px;height:44px;border:5px solid var(--border);border-top-color:var(--acc);border-radius:50%;margin:50px auto;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:26px 16px}
+
+html,body{width:100%;max-width:100%;overflow-x:hidden!important}
+#tgGate{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:100dvh!important;max-width:100vw!important;margin:0!important;transform:none!important;z-index:9999;display:flex!important;align-items:center!important;justify-content:center!important;padding:16px!important;box-sizing:border-box!important;overflow:hidden!important;background:radial-gradient(900px 500px at 20% 0%,rgba(0,200,140,.28),transparent 60%),radial-gradient(800px 500px at 90% 100%,rgba(124,92,255,.32),transparent 60%),rgba(5,10,24,.97);backdrop-filter:blur(8px)}
+#tgGate,#tgGate *{box-sizing:border-box!important}
+#tgGate .tg-card{width:min(420px,100%)!important;max-width:420px!important;flex:0 1 auto!important;margin:auto!important;transform:none!important;max-height:calc(100dvh - 32px)!important;overflow-y:auto!important;text-align:center;background:rgba(13,22,44,.94);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:28px 22px;box-shadow:0 30px 80px rgba(0,0,0,.55);color:#eef4ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#tgGate .tg-badge{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(0,200,140,.16);color:#2ee6a8;font-weight:800;font-size:.82rem;letter-spacing:.04em}
+#tgGate h2{font-size:1.75rem;line-height:1.2;margin:16px 0 10px}
+#tgGate p{color:#b9c6e2;line-height:1.55;margin:0 0 8px}
+#tgGate .tg-join{display:block;margin:22px 0 12px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,#229ed9,#1b7fbf);color:#fff;font-weight:900;font-size:1.08rem;text-decoration:none;box-shadow:0 14px 34px rgba(34,158,217,.4)}
+#tgGate .tg-continue{width:100%;padding:15px 20px;border-radius:16px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#8fa3c8;font-weight:900;font-size:1rem;cursor:not-allowed;opacity:.55;transition:.25s}
+#tgGate .tg-continue.ready{background:linear-gradient(135deg,#00c88c,#00a86b);color:#fff;cursor:pointer;opacity:1;border-color:transparent;box-shadow:0 14px 34px rgba(0,200,140,.35)}
+#tgGate .tg-note{font-size:.85rem;margin-top:14px;color:#7f90b5}
+body.tg-locked{overflow:hidden!important}
+
+/* responsive polish: PC wider, mobile app-like */
+@media(min-width:1024px){.wrap{max-width:1080px;padding:24px}.card{padding:26px}.palette{max-height:190px}.opt:hover{border-color:var(--acc)} .mode:hover{border-color:var(--acc)}}
+@media(max-width:768px){.wrap{padding:14px 14px 96px}.btn{min-height:50px}.opt{padding:16px}.controls{position:sticky;bottom:0;background:rgba(10,15,30,.96);backdrop-filter:blur(12px);padding:10px 0 calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--border);z-index:6}.controls .btn{flex:1}}
+@media(max-width:480px){.pal{width:34px;height:34px}.timer{font-size:1.15rem}}
+
+/* post-ads blank-screen fix: keep layout viewport sane in TG webview */
+html,body{height:auto!important;min-height:100%}
+body:not(.tg-locked){overflow-y:auto!important}
+@media(max-width:768px){.bottom-nav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;transform:none!important;margin:0!important}}
+
+/* ===== TG Mini App aggressive layout fix sx-build 20270101-1130 ===== */
+html.tg-app,html.tg-app body{height:auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;transform:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
+html.tg-app .reveal{opacity:1!important;transform:none!important;transition:none!important}
+html.tg-app .bottom-nav{display:none!important}
+html.tg-app nav{position:static!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important}
+html.tg-app .controls{position:static!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.tg-app main,html.tg-app header,html.tg-app section,html.tg-app footer,html.tg-app .wrap{transform:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
+html.tg-app #tgGate{height:100%!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.tg-app #tgGate .tg-card{max-height:92%!important}
+html.tg-app .modal{height:100%!important}
+
+html.tg-app .wrap{display:block!important;visibility:visible!important;opacity:1!important;min-height:0!important;height:auto!important;padding-bottom:24px!important}
+html.tg-app .bottom-nav{height:0!important;max-height:0!important;overflow:hidden!important}
+</style></head><body>
+<nav><div class="logo">NEET<span>XSTAR</span></div><span style="display:flex;align-items:center;gap:10px"><span id="tgUser" style="display:none;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(46,230,168,.14);color:#2ee6a8;font-weight:800;font-size:.88rem"></span><a href="index.html">← Back</a></span></nav>
+<div class="wrap">
+<div id="loading"><div class="spinner"></div><p style="text-align:center" class="muted">Loading questions…</p></div>
+<div id="home" class="hidden">
+  <p class="wm">tg@NEETXSTAR · Free practice for everyone</p>
+  <h1 id="title"></h1><p class="muted" id="subtitle"></p>
+  <div id="modes"></div>
+  <div id="chapterBox" class="card hidden"><h2>Choose chapter</h2><select id="chapterSel"></select>
+  <button class="btn" onclick="startChapter()">Start Chapter Test</button></div>
+  <p class="muted" id="disclaimer" style="font-size:.88rem">Predicted practice, not an official or leaked paper. No rank guarantee. Confirm final syllabus and dates from NTA/NMC.</p>
+</div>
+<div id="exam" class="hidden">
+  <div class="topbar"><b id="qInfo"></b><span class="pace" id="pace"></span><span class="timer" id="timer"></span></div>
+  <div class="palette" id="palette"></div>
+  <div class="legend"><span>🟩 Answered</span><span>🟨 Marked</span><span>🟦 Current</span><span>⬛ Not answered</span></div>
+  <p class="muted" id="qMeta" style="margin-top:14px;font-weight:700"></p>
+  <div id="qDiagram"></div>
+  <p class="qtext" id="qText"></p>
+  <div id="opts"></div>
+  <div class="controls">
+    <button class="btn ghost" onclick="move(-1)">← Previous</button>
+    <button class="btn" onclick="saveNext()">Save &amp; Next →</button>
+    <button class="btn warn" onclick="markNext()">Mark for Review</button>
+    <button class="btn ghost" onclick="clearResp()">Clear Response</button>
+    <button class="btn ghost" style="margin-left:auto" onclick="askSubmit()">Submit Test</button>
+  </div>
+  <p class="wm">tg@NEETXSTAR</p>
+</div>
+<div id="result" class="hidden"></div>
+<div id="recall" class="hidden">
+  <p class="wm">tg@NEETXSTAR · Free practice for everyone</p>
+  <h1>IOC NCERT Line Recall — 1,400</h1>
+  <p class="muted">Every NCERT line of Inorganic Chemistry as a recall card, in NCERT order. Hide, recall, reveal, mark your weak lines.</p>
+  <select id="rChapter" onchange="recallReset()"></select>
+  <input type="search" id="rSearch" placeholder="Search cards… e.g. KMnO₄, hybridisation, colour" oninput="recallReset()">
+  <p class="muted" id="rInfo" style="font-weight:700"></p>
+  <div class="flash" id="rCard" onclick="recallReveal()"></div>
+  <div class="controls">
+    <button class="btn" onclick="recallMark(true)">✓ Yaad tha</button>
+    <button class="btn warn" onclick="recallMark(false)">✗ Nahi aaya</button>
+    <button class="btn ghost" onclick="recallShuffle()">🔀 Shuffle</button>
+    <button class="btn ghost" id="weakBtn" onclick="recallWeak()">Weak list (0)</button>
+  </div>
+  <p class="muted" id="rScore" style="font-weight:800"></p>
+</div>
+</div>
+<div id="modal" class="modal hidden"><div class="box"><h2>Submit test?</h2><p id="modalText" class="muted"></p>
+<button class="btn" onclick="submitTest()">Yes, Submit</button><button class="btn ghost" onclick="hideModal()">Keep Solving</button></div></div>
+<footer>NEETXSTAR · tg@NEETXSTAR · Made for NEET droppers &amp; repeaters</footer>
+<script>
+const PRODUCTS={
+ "biology-3200":{title:"Biology 3,200-Question CBT Bank",sub:"Complete Class 11 + 12 Biology · 32 chapters · 100 questions each",grand:90,chapter:30},
+ "deep-1080":{title:"Deep Conceptual Test — 1,080",sub:"Human Physiology + Genetics + Evolution · deep-conceptual framing",grand:90,chapter:30},
+ "tier1-1024":{title:"AIR-1 Guess CBT — Tier 1 (1,024)",sub:"16 highest-weightage Biology chapters · predicted practice with why-guessed reasons",grand:90,chapter:32},
+ "tier2-1056":{title:"Tier-2 Guess CBT — 1,056",sub:"High-factual Biology chapters · examples, diagrams and NCERT exceptions",grand:90,chapter:32},
+ "air1-180":{title:"AIR-1 Guess Paper — 180",sub:"One fixed Biology paper · 180 questions · 720 marks · Easy 54 / Medium 72 / Hard 54",fixed:true},
+ "ioc-1120":{title:"IOC Guess CBT — 1,120",sub:"Inorganic Chemistry · Medium + Hard only · 7 chapters",grand:45,chapter:40},
+ "diagram-640":{title:"Biology Diagram CBT — 640",sub:"Whole-Biology diagram questions · Medium + Hard twisted · 32 chapters",grand:90,chapter:20},
+ "biology-diagram-all":{title:"Biology Diagram — All Diagrams (1,037)",sub:"Whole Biology diagram questions · 640 original + 384 new + 13 NEET PYQ · detailed explanations · 32 chapters",grand:90,chapter:32,pyqPool:true},
+ "ioc-recall":{title:"IOC NCERT Line Recall — 1,400",sub:"Flashcard recall",recall:true},
+ "abhyaas-minor-1":{title:"Abhyaas Minor Test-1",sub:"20-12-2026 · Physics 45 · Chemistry 45 · Biology 90 · 180 questions · 720 marks · Source: Abhyaas Test Series",fixed:true,paper:true},
+ "pyq-2026":{title:"NEET 2026 PYQ — Full Paper",sub:"21 June 2026 re-exam · Code 50 · 180 questions · 720 marks · NTA final key · solutions in review",fixed:true,paper:true,examMin:180,note:"NEET UG 2026 PYQ · Code 50 · 21 June 2026 re-exam · Source: NTA official paper + final answer key. +4 / −1 marking."},
+ "pyq-2025":{title:"NEET 2025 PYQ — Full Paper",sub:"4 May 2025 · Code 45 · 180 questions · 720 marks · NTA final key · solutions in review",fixed:true,paper:true,examMin:180,note:"NEET UG 2025 PYQ · Code 45 · 4 May 2025 · Source: NTA official paper + final answer key. +4 / −1 marking."},
+ "pyq-2024":{title:"NEET 2024 PYQ — Full Paper",sub:"5 May 2024 · Code R1 · 200 questions · 720 marks · NTA final key · solutions in review",fixed:true,paper:true,examMin:200,note:"NEET UG 2024 PYQ · Code R1 · 5 May 2024 · Source: NTA official paper + final answer key. +4 / −1 marking. Section B: attempt any 10 of 15 per subject (180 to attempt, 720 marks)."},
+ "pyq-2023":{title:"NEET 2023 PYQ — Full Paper",sub:"7 May 2023 · Code E1 · 200 questions · 720 marks · NTA final key · solutions in review",fixed:true,paper:true,examMin:200,note:"NEET UG 2023 PYQ · Code E1 · 7 May 2023 · Source: NTA official paper + final answer key. +4 / −1 marking. Section B: attempt any 10 of 15 per subject (180 to attempt, 720 marks)."},
+ "pyq-2022":{title:"NEET 2022 PYQ — Full Paper",sub:"17 July 2022 · Code R1 · 200 questions · 720 marks · NTA final key · solutions in review",fixed:true,paper:true,examMin:200,note:"NEET UG 2022 PYQ · Code R1 · 17 July 2022 · Source: NTA official paper + final answer key. +4 / −1 marking. Section B: attempt any 10 of 15 per subject (180 to attempt, 720 marks)."},
+ "pyq-2021":{title:"NEET 2021 PYQ — Full Paper",sub:"12 Sep 2021 · Code M4 · 200 questions · 720 marks · NTA final key · solutions in review",fixed:true,paper:true,examMin:200,note:"NEET UG 2021 PYQ · Code M4 · 12 Sep 2021 · Source: NTA official paper + final answer key. +4 / −1 marking. Section B: attempt any 10 of 15 per subject (180 to attempt, 720 marks)."},
+ "pyq-2020":{title:"NEET 2020 PYQ — Full Paper",sub:"13 Sep 2020 · Code E1 · 180 questions · 720 marks · NTA final key · solutions in review",fixed:true,paper:true,examMin:180,note:"NEET UG 2020 PYQ · Code E1 · 13 Sep 2020 · Source: NTA official paper + final answer key. +4 / −1 marking."},
+ "pyq-2019":{title:"NEET 2019 PYQ — Full Paper",sub:"5 May 2019 · Code P1 · 180 questions · 720 marks · NTA final key · solutions in review",fixed:true,paper:true,examMin:180,note:"NEET UG 2019 PYQ · Code P1 · 5 May 2019 · Source: NTA official paper + final answer key. +4 / −1 marking."},
+ "pyq-2018":{title:"NEET 2018 PYQ — Full Paper",sub:"6 May 2018 · Code AA · 180 questions · 720 marks · CBSE final key · solutions in review",fixed:true,paper:true,examMin:180,note:"NEET UG 2018 PYQ · Code AA · 6 May 2018 · Source: CBSE official paper + final answer key. +4 / −1 marking."},
+ "pyq-2017":{title:"NEET 2017 PYQ — Full Paper",sub:"7 May 2017 · Code A · 180 questions · 720 marks · CBSE final key · solutions in review",fixed:true,paper:true,examMin:180,note:"NEET UG 2017 PYQ · Code A · 7 May 2017 · Source: CBSE official paper + final answer key. +4 / −1 marking."}
+};
+const slug=new URLSearchParams(location.search).get("test")||"biology-3200";
+const cfg=PRODUCTS[slug]||PRODUCTS["biology-3200"];
+document.title=cfg.title+" · NEETXSTAR";
+let DATA=[],qs=[],cur=0,answers=[],marked=[],timerInt=null,secondsLeft=0,totalSeconds=0,startedAt=0,reviewFilter="all",reviewPage=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const balanced=(pool,n)=>{const by={};pool.forEach(q=>{(by[q.c]=by[q.c]||[]).push(q)});Object.values(by).forEach(v=>v.sort(()=>Math.random()-.5));
+ const keys=shuffle(Object.keys(by)),out=[];let i=0;while(out.length<n&&keys.some(k=>by[k].length)){const k=keys[i++%keys.length];if(by[k].length)out.push(by[k].pop())}return shuffle(out)};
+function fmt(s){s=Math.max(0,s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+":":"")+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")}
+
+const script=document.createElement("script");
+script.src="data/"+slug+".js";
+script.onload=()=>{DATA=window.CBT_DATA||[];$("loading").classList.add("hidden");cfg.recall?initRecall():initHome()};
+script.onerror=()=>{$("loading").innerHTML='<p style="text-align:center">Could not load questions. <a href="index.html">Back</a></p>'};
+document.body.appendChild(script);
+
+function initHome(){
+ $("home").classList.remove("hidden");$("title").textContent=cfg.title;$("subtitle").textContent=cfg.sub;if(cfg.paper)$("disclaimer").textContent=cfg.note||"Converted to CBT for practice. +4 / −1 marking.";
+ const chapters=[...new Set(DATA.map(q=>q.c))];
+ $("chapterSel").innerHTML=chapters.map(c=>`<option value="${esc(c)}">${esc(c)} (${DATA.filter(q=>q.c===c).length})</option>`).join("");
+ let h="";
+ if(cfg.fixed){
+  const examMin=cfg.examMin||180,speedMin=Math.round(DATA.length/2);
+  h+=`<button class="mode" onclick="startTest(DATA,${examMin*60})"><b>🏁 Exam Mode — Full Paper</b><span>${DATA.length} questions · ${examMin} minutes · 720 marks · real NEET feel</span></button>
+      <button class="mode" onclick="startTest(DATA,${speedMin*60})"><b>⚡ Speed Mode — Full Paper</b><span>${DATA.length} questions · ${speedMin} minutes · 30 seconds per question</span></button>`;
+  if(cfg.paper){chapters.forEach(function(c){var pool=DATA.filter(function(q){return q.c===c;});
+   h+='<button class="mode" onclick="startSubject(\''+c+'\')"><b>📚 '+c+' Test</b><span>'+pool.length+' questions · '+pool.length+' minutes · '+(pool.length*4)+' marks</span></button>';});}
+ }else{
+  h+=`<button class="mode" onclick="startTest(balanced(DATA,${cfg.grand}),${cfg.grand*30})"><b>🏁 Grand Mock</b><span>${cfg.grand} balanced questions · ${cfg.grand/2} minutes · ${cfg.grand*4} marks</span></button>
+      <button class="mode" onclick="document.getElementById('chapterBox').classList.toggle('hidden')"><b>📚 Chapter Test</b><span>Pick any of ${chapters.length} chapters · ${cfg.chapter} questions · ${cfg.chapter/2} minutes</span></button>`;
+  const med=DATA.filter(q=>q.d==="Medium"),hard=DATA.filter(q=>q.d==="Hard");
+  if(med.length&&hard.length){
+   h+=`<button class="mode" onclick="startTest(balanced(DATA.filter(q=>q.d==='Medium'),45),45*30)"><b>🟢 Medium Practice</b><span>45 questions · 22:30 · ${med.length} in bank</span></button>
+       <button class="mode" onclick="startTest(balanced(DATA.filter(q=>q.d==='Hard'),45),45*30)"><b>🔴 Hard Practice</b><span>45 questions · 22:30 · ${hard.length} in bank</span></button>`;
+  }
+  if(cfg.pyqPool){const pyq=DATA.filter(q=>q.src==='PYQ');h+=`<button class="mode" onclick="startTest(shuffle(DATA.filter(q=>q.src==='PYQ')),${13*30})"><b>🏆 PYQ Diagram Only</b><span>${pyq.length} real NEET figure questions · 30 seconds per question · detailed solution</span></button>`}
+  h+=`<button class="mode" onclick="startTest(shuffle(DATA),DATA.length*30)"><b>🏔️ Marathon — All ${DATA.length.toLocaleString()}</b><span>Every question · 30 seconds per question · ${DATA.length*4} marks</span></button>`;
+ }
+ $("modes").innerHTML=h;
+}
+const isCor=(q,ans)=>ans>=0&&(q.drop||ans===q.a||(q.alt||[]).includes(ans));
+function startSubject(c){var pool=DATA.filter(function(q){return q.c===c;});startTest(pool,pool.length*60)}
+function startChapter(){const c=$("chapterSel").value;const pool=DATA.filter(q=>q.c===c);
+ startTest(shuffle(pool).slice(0,Math.min(cfg.chapter,pool.length)),Math.min(cfg.chapter,pool.length)*30)}
+function startTest(list,secs){
+ qs=list;cur=0;answers=Array(qs.length).fill(-1);marked=Array(qs.length).fill(false);
+ totalSeconds=secondsLeft=secs;startedAt=Date.now();
+ $("home").classList.add("hidden");$("result").classList.add("hidden");$("exam").classList.remove("hidden");
+ buildPalette();showQ();window.scrollTo(0,0);
+ clearInterval(timerInt);
+ timerInt=setInterval(()=>{secondsLeft--;tick();if(secondsLeft<=0){clearInterval(timerInt);submitTest()}},1000);tick();
+}
+function tick(){$("timer").textContent="⏱ "+fmt(secondsLeft);$("timer").className="timer"+(secondsLeft<=300?" low":"");
+ const done=answers.filter(a=>a>=0).length,elapsed=totalSeconds-secondsLeft;
+ $("pace").textContent=done?`Pace: ${Math.round(elapsed/done)}s/question · ${done}/${qs.length} answered`:"30s per question pace"}
+function buildPalette(){$("palette").innerHTML=qs.map((_,i)=>`<button class="pal" id="pal${i}" onclick="jump(${i})">${i+1}</button>`).join("");paintPalette()}
+function paintPalette(){qs.forEach((_,i)=>{const b=$("pal"+i);if(!b)return;
+ b.className="pal"+(answers[i]>=0&&marked[i]?" ansmark":answers[i]>=0?" ans":marked[i]?" mark":"")+(i===cur?" cur":"")})}
+function showQ(){const q=qs[cur];
+ $("qInfo").textContent=`Question ${cur+1} of ${qs.length}`;
+ $("qMeta").textContent=q.c+(q.sec?" · Section "+q.sec:"")+(q.t?" · "+q.t:"");
+ $("qDiagram").innerHTML=q.img?`<div class="diagram" onclick="this.classList.toggle('zoom')"><img src="${q.img}" alt="Figure" style="max-width:100%;height:auto;max-height:380px"></div>`:q.svg?`<div class="diagram" onclick="this.classList.toggle('zoom')">${q.svg}</div>`:"";
+ $("qText").textContent=q.q;
+ $("opts").innerHTML=q.o.map((o,i)=>`<button class="opt${answers[cur]===i?" sel":""}" onclick="pick(${i})"><b>(${"abcd"[i]})</b> ${esc(o)}</button>`).join("");
+ paintPalette();tick()}
+function pick(i){answers[cur]=i;showQ()}
+function jump(i){cur=i;showQ()}
+function move(d){cur=Math.min(qs.length-1,Math.max(0,cur+d));showQ()}
+function saveNext(){move(1)}
+function markNext(){marked[cur]=!marked[cur];move(1)}
+function clearResp(){answers[cur]=-1;showQ()}
+function askSubmit(){const att=answers.filter(a=>a>=0).length,mk=marked.filter(Boolean).length;
+ $("modalText").textContent=`Attempted ${att} · Marked ${mk} · Unattempted ${qs.length-att} · Time left ${fmt(secondsLeft)}`;
+ $("modal").classList.remove("hidden")}
+function hideModal(){$("modal").classList.add("hidden")}
+function submitTest(){hideModal();clearInterval(timerInt);$("exam").classList.add("hidden");
+ let cor=0,wr=0,sk=0;const byCh={},byDiff={};
+ qs.forEach((q,i)=>{const st=answers[i]<0?"sk":isCor(q,answers[i])?"cor":"wr";
+  if(st==="cor")cor++;else if(st==="wr")wr++;else sk++;
+  byCh[q.c]=byCh[q.c]||{cor:0,wr:0,sk:0};byCh[q.c][st]++;
+  if(q.d){byDiff[q.d]=byDiff[q.d]||{cor:0,wr:0,sk:0};byDiff[q.d][st]++}});
+ const score=cor*4-wr,acc=cor+wr?Math.round(cor/(cor+wr)*100):0;
+ const tbl=(obj,title)=>Object.keys(obj).length?`<h2>${title}</h2><table><tr><th></th><th>Correct</th><th>Wrong</th><th>Skipped</th></tr>`+
+  Object.entries(obj).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.cor}</td><td>${v.wr}</td><td>${v.sk}</td></tr>`).join("")+"</table>":"";
+ $("result").innerHTML=`<p class="wm">tg@NEETXSTAR</p><h1>Result</h1>
+ <div class="card"><div class="score">${score} / ${qs.length*4}</div>
+ <p>Correct <b>${cor}</b> · Wrong <b>${wr}</b> · Skipped <b>${sk}</b> · Accuracy <b>${acc}%</b></p>
+ <button class="btn" onclick="location.reload()">Attempt Again</button><a class="btn ghost" href="index.html">Back</a></div>
+ ${tbl(byCh,"Chapter-wise")}${tbl(byDiff,"Difficulty-wise")}
+ <h2>Review with explanations</h2>
+ <div>${["all","wrong","skipped","correct"].map(f=>`<button class="fbtn${f===reviewFilter?" on":""}" onclick="setFilter('${f}')">${f[0].toUpperCase()+f.slice(1)}</button>`).join("")}</div>
+ <div id="reviewList"></div><button class="btn ghost" id="moreBtn" onclick="moreReview()">Show more</button>`;
+ $("result").classList.remove("hidden");reviewPage=0;renderReview();window.scrollTo(0,0)}
+function setFilter(f){reviewFilter=f;reviewPage=0;
+ document.querySelectorAll(".fbtn").forEach(b=>b.classList.toggle("on",b.textContent.toLowerCase()===f));renderReview()}
+function filteredIdx(){return qs.map((q,i)=>i).filter(i=>{
+ const st=answers[i]<0?"skipped":isCor(qs[i],answers[i])?"correct":"wrong";
+ return reviewFilter==="all"||st===reviewFilter})}
+function renderReview(){const idx=filteredIdx(),show=idx.slice(0,(reviewPage+1)*25);
+ $("reviewList").innerHTML=show.map(i=>{const q=qs[i];
+  const st=answers[i]<0?'<span class="bad">Skipped</span>':isCor(q,answers[i])?'<span class="ok">Correct +4</span>':'<span class="bad">Wrong −1</span>';
+  return `<div class="rev"><b>Q${i+1}.</b> ${st} <span class="muted">${esc(q.c)}${q.ch?" · "+esc(q.ch):""}${q.sec?" · Sec "+esc(q.sec):""}${q.d?" · "+esc(q.d):""}</span>
+  ${q.img?`<div class="diagram" onclick="this.classList.toggle('zoom')"><img src="${q.img}" alt="Figure" style="max-width:100%;height:auto;max-height:380px"></div>`:q.svg?`<div class="diagram" onclick="this.classList.toggle('zoom')">${q.svg}</div>`:""}
+  <p class="qtext" style="font-size:1rem">${esc(q.q)}</p>
+  <p>Your answer: <b>${answers[i]>=0?"("+"abcd"[answers[i]]+") "+esc(q.o[answers[i]]):"—"}</b><br>
+  Correct: <b class="ok">(${"abcd"[q.a]}) ${esc(q.o[q.a])}</b></p>
+  <p class="muted"><b>Solution:</b> ${esc(q.e)}${q.drop?" <b>(Question dropped in official key — bonus/correct if attempted.)</b>":""}${q.alt&&q.alt.length?" <b>(Official key accepts more than one option.)</b>":""}</p>${q.g?`<p class="muted"><b>Why guessed:</b> ${esc(q.g)}</p>`:""}</div>`}).join("")||'<p class="muted">Nothing here.</p>';
+ $("moreBtn").classList.toggle("hidden",show.length>=idx.length)}
+function moreReview(){reviewPage++;renderReview()}
+
+/* IOC recall flashcards */
+let rPool=[],rIdx=0,rRevealed=false,rKnown=0,rWeakSet=new Set(),rWeakMode=false;
+function initRecall(){$("recall").classList.remove("hidden");
+ const chapters=[...new Set(DATA.map(q=>q.c))];
+ $("rChapter").innerHTML=`<option value="">All chapters (${DATA.length})</option>`+
+  chapters.map(c=>`<option value="${esc(c)}">${esc(c)} (${DATA.filter(q=>q.c===c).length})</option>`).join("");
+ recallReset()}
+function recallReset(){const ch=$("rChapter").value,term=$("rSearch").value.trim().toLowerCase();
+ rWeakMode=false;
+ rPool=DATA.filter(q=>(!ch||q.c===ch)&&(!term||(q.q+" "+q.a+" "+q.s).toLowerCase().includes(term)));
+ rIdx=0;rRevealed=false;showCard()}
+function showCard(){const q=rPool[rIdx];
+ $("weakBtn").textContent=`Weak list (${rWeakSet.size})`;
+ $("rScore").textContent=`Yaad tha: ${rKnown} · Weak: ${rWeakSet.size}`;
+ if(!q){$("rInfo").textContent="No cards match.";$("rCard").innerHTML="<p>Try another search.</p>";return}
+ $("rInfo").textContent=`Card ${rIdx+1} of ${rPool.length} · ${q.c} · ${q.s}`;
+ $("rCard").innerHTML=`<p class="qtext">${esc(q.q)}</p>`+(rRevealed?
+  `<div class="ans"><p><b class="ok" style="color:var(--acc)">${esc(q.a)}</b></p><p class="muted">${esc(q.w)}</p></div>`:
+  `<p class="muted">Recall the answer, then tap to reveal 👆</p>`)}
+function recallReveal(){if(!rRevealed){rRevealed=true;showCard()}}
+function recallMark(known){const q=rPool[rIdx];if(!q)return;
+ if(known){rKnown++;rWeakSet.delete(q)}else rWeakSet.add(q);
+ rIdx=(rIdx+1)%rPool.length;rRevealed=false;showCard()}
+function recallShuffle(){rPool=shuffle(rPool);rIdx=0;rRevealed=false;showCard()}
+function recallWeak(){if(!rWeakSet.size)return;rPool=[...rWeakSet];rWeakMode=true;rIdx=0;rRevealed=false;showCard()}
+</script>
+<div id="tgGate" role="dialog" aria-modal="true" aria-labelledby="tgGateTitle">
+ <div class="tg-card">
+  <span class="tg-badge">FREE PRACTICE · NEET 2027</span>
+  <h2 id="tgGateTitle">Join NEETXSTAR on Telegram to unlock free practice</h2>
+  <p>All CBT tests, guess papers and NCERT rapid revision on this website are free for our Telegram students.</p>
+  <p><b>Step 1:</b> Join the channel &nbsp;·&nbsp; <b>Step 2:</b> Come back and continue</p>
+  <a class="tg-join" id="tgJoinBtn" href="https://t.me/NEETXSTAR" target="_blank" rel="noopener">✈ Join @NEETXSTAR on Telegram</a>
+  <button class="tg-continue" id="tgContinueBtn" disabled>I Joined — Continue →</button>
+  <p class="tg-note">Daily NEET practice, free sample PDF and updates are posted on Telegram first.</p>
+ </div>
+</div>
+<script>
+(function(){
+ // ===== Monetag Telegram Mini App rewarded ads config =====
+ // Monetag TMA rewarded interstitial zone (SDK tag in <head>).
+ // show_12610161() promise resolves after the ad is watched/closed.
+ var MONETAG_TMA_ZONE=12610161;
+ var ADS_REQUIRED=3;
+ var gate=document.getElementById('tgGate');
+ var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
+ function unlockPage(){
+   try{ gate.style.display='none'; }catch(e){}
+   document.body.classList.remove('tg-locked');
+   [document.documentElement,document.body].forEach(function(el){
+     el.style.overflow=''; el.style.overflowY=''; el.style.height='';
+     el.style.minHeight=''; el.style.position=''; el.style.top=''; el.style.width='';
+   });
+   if(gate.parentNode) gate.remove();
+   var fix=function(){
+     try{ document.body.style.display='none'; void document.body.offsetHeight; document.body.style.display=''; }catch(e){}
+     window.scrollTo(0,0);
+     try{ requestAnimationFrame(function(){ window.scrollTo(0,0); }); }catch(e){}
+     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+     try{ window.dispatchEvent(new Event('resize')); }catch(e){}
+   };
+   fix(); setTimeout(fix,60); setTimeout(fix,400);
+ }
+ if(tg&&tg.initData){
+   try{ tg.ready(); tg.expand(); }catch(e){} /* no requestFullscreen: breaks fixed layout in TG webview */
+   try{ tg.setHeaderColor('#0a0f1e'); }catch(e){}
+   try{ tg.setBackgroundColor('#0a0f1e'); }catch(e){}
+   document.body.classList.add('tg-miniapp');
+   document.documentElement.classList.add('tg-app');
+   /* No personal name shown anywhere */
+   try{ var el=document.getElementById('tgUser'); if(el)el.style.display='none'; }catch(e){}
+   try{ if(tg.BackButton){ tg.BackButton.show(); tg.BackButton.onClick(function(){ window.location.href='index.html'; }); } }catch(e){}
+   // Daily verification: unlock remembered for today only.
+   var today=new Date(); var stamp=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
+   try{ if(localStorage.getItem('neetxstar_ads_verified')===stamp){ unlockPage(); return; } }catch(e){}
+   document.body.classList.add('tg-locked');
+   var done=0, busy=false;
+   gate.innerHTML='<div class="tg-card">'
+     +'<span class="tg-badge">VERIFICATION · NEET 2027</span>'
+     +'<h2>Watch 3 ads to unlock</h2>'
+     +'<p>Free practice unlock karne ke liye ek-ek karke <b>3 ads</b> dekho. Teeno complete hote hi website khul jayegi.</p>'
+     +'<div id="adsDots" style="display:flex;gap:10px;justify-content:center;margin:20px 0 8px"></div>'
+     +'<p id="adsProgress" style="font-weight:900;color:#2ee6a8;font-size:1.1rem">0 / 3 ads complete</p>'
+     +'<button id="adsWatchBtn" class="tg-continue ready" style="margin-top:14px">▶ Watch Ad 1 of 3</button>'
+     +'<p class="tg-note" id="adsNote">Ads one by one chalenge. Ad band karne ke baad agla ad aayega.</p>'
+     +'</div>';
+   var dots=document.getElementById('adsDots'), prog=document.getElementById('adsProgress'),
+       btn=document.getElementById('adsWatchBtn'), note=document.getElementById('adsNote');
+   function render(){
+     dots.innerHTML='';
+     for(var i=0;i<ADS_REQUIRED;i++){
+       var d=document.createElement('span');
+       d.textContent=i<done?'✓':String(i+1);
+       d.style.cssText='width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;'+(i<done?'background:linear-gradient(135deg,#00c88c,#00a86b);color:#fff':'background:rgba(255,255,255,.08);color:#8fa3c8;border:1px solid rgba(255,255,255,.22)');
+       dots.appendChild(d);
+     }
+     prog.textContent=done+' / '+ADS_REQUIRED+' ads complete';
+   }
+   render();
+   if(!MONETAG_TMA_ZONE){
+     btn.disabled=true; btn.classList.remove('ready');
+     btn.textContent='Ads setup pending';
+     note.textContent='Ads abhi setup ho rahe hain. Thodi der me wapas aao — NEETXSTAR par update milega.';
+     return;
+   }
+   function preloadAd(){
+     try{
+       var f=window['show_'+MONETAG_TMA_ZONE];
+       if(typeof f==='function'){ var r=f({type:'preload'}); if(r&&r.catch) r.catch(function(){}); }
+     }catch(e){}
+   }
+   preloadAd();
+   btn.addEventListener('click',function(){
+     if(busy||done>=ADS_REQUIRED) return;
+     var showFn=window['show_'+MONETAG_TMA_ZONE];
+     if(typeof showFn!=='function'){ note.textContent='Ad load nahi hua. Internet check karke dobara try karo.'; return; }
+     busy=true; btn.disabled=true; btn.textContent='Ad chal raha hai…';
+     // Monetag TMA rewarded interstitial: promise resolves after ad closes.
+     Promise.resolve(showFn()).then(function(){
+       done++; busy=false; render();
+       if(done>=ADS_REQUIRED){
+         try{ localStorage.setItem('neetxstar_ads_verified',stamp); }catch(e){}
+         btn.textContent='✓ Verification complete';
+         note.textContent='Ho gaya! Website khul rahi hai…';
+         setTimeout(unlockPage,600);
+       }else{
+         btn.disabled=false; btn.textContent='▶ Watch Ad '+(done+1)+' of '+ADS_REQUIRED;
+         preloadAd();
+       }
+     }).catch(function(){
+       busy=false; btn.disabled=false;
+       btn.textContent='▶ Watch Ad '+(done+1)+' of '+ADS_REQUIRED;
+       note.textContent='Ad complete nahi hua. Dobara try karo.';
+     });
+   });
+   return;
+ }
+ var KEY='neetxstar_joined_v1';
+ try{ if(localStorage.getItem(KEY)==='1'){ unlockPage(); return; } }catch(e){}
+ document.body.classList.add('tg-locked');
+ var join=document.getElementById('tgJoinBtn'), cont=document.getElementById('tgContinueBtn');
+ join.addEventListener('click',function(){ cont.disabled=false; cont.classList.add('ready'); cont.textContent='I Joined — Continue →'; });
+ cont.addEventListener('click',function(){ if(cont.disabled) return; try{localStorage.setItem(KEY,'1')}catch(e){} unlockPage(); });
+})();
+</script>
+</body></html>
