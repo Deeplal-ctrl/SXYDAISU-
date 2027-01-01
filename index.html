@@ -6,20 +6,20 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20270101-2345">
+<meta name="sx-build" content="20270102-0001">
 <script>
 (function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
 var inTG=!!(tg&&(tg.initData||(tg.initDataUnsafe&&tg.initDataUnsafe.user)||(tg.platform&&tg.platform!=='unknown')))||/tgWebAppData|tgWebAppPlatform|tgWebAppVersion/.test((location.hash||'')+(location.search||''));if(!inTG)return;
 document.documentElement.classList.add('tg-app');var u=new URL(location.href);
-if(u.searchParams.get('v')!=='20270101-2345'){var key='sx_build_20270101-2345';var tried=false;
+if(u.searchParams.get('v')!=='20270102-0001'){var key='sx_build_20270102-0001';var tried=false;
 try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
-if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270101-2345');location.replace(u.toString());}}
+if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270102-0001');location.replace(u.toString());}}
 }catch(e){}})();
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="firebase-sync.js?v=20270101-2345"></script>
+<script src="firebase-sync.js?v=20270102-0001"></script>
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
 <title>NEETXSTAR — NEET 2027 Practice</title>
 <meta name="description" content="Free NEET 2027 CBT practice, guess tests, diagram questions and NCERT rapid revision.">
@@ -188,6 +188,8 @@ html.tg-app #hiitGate{height:100%}
 .pf-chip.on{border-color:var(--acc,#22d3a5);background:rgba(34,211,165,.15)}
 .pf-err{color:#fb7185;font-weight:700;font-size:.9rem;margin:8px 0;min-height:1.2em}
 .pf-card{border:1px solid var(--line,#334155);border-radius:18px;padding:16px;margin:10px 0}
+.group-label{margin:20px 2px 8px;font-size:.78rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#94a3b8)}
+.group-label:first-child{margin-top:4px}
 .lb-av{width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;font-size:1.1rem;font-weight:900;color:#04241b;vertical-align:middle;margin-right:8px;flex:0 0 auto}
 </style>
 </head>
@@ -207,7 +209,7 @@ html.tg-app #hiitGate{height:100%}
 <p class="cd-note">Expected: 2 May 2027 (tentative — confirm from NTA)</p></div>
 <div id="lastScore"></div><h1 class="page" style="margin-top:16px">Menu</h1><div class="rows" id="menuRows"></div><h1 class="page" style="margin-top:18px">Quick Access</h1><div class="searchbar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="search" type="search" placeholder="Search tests…"></div>
 <div class="pills">
-<button class="fbtn on" data-f="all">All</button><button class="fbtn" data-f="biology">Biology</button><button class="fbtn" data-f="chemistry">Chemistry</button><button class="fbtn" data-f="guess">Guess</button><button class="fbtn" data-f="revision">Revision</button><button class="fbtn" data-f="neettest">NEET Test</button>
+<button class="fbtn on" data-f="all">All</button><button class="fbtn" data-f="biology">Biology</button><button class="fbtn" data-f="chemistry">Chemistry</button><button class="fbtn" data-f="guess">Guess</button><button class="fbtn" data-f="neettest">NEET Test</button>
 </div>
 <div class="tiles" id="tiles"></div><p id="noTiles" class="no-res hidden">No test found.</p>
 </div>
@@ -250,7 +252,7 @@ play:'<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>',
 card:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>'};
 function ic(name,color){return '<span class="ic" style="--ic:'+color+'"><svg viewBox="0 0 24 24">'+ICONS[name]+'</svg></span>';}
 var ITEMS=[
-{id:'bio-hiit',view:'practice',cat:'biology hiit',icon:'bolt',color:'#f43f5e',name:'Biology HIIT',sub:'Daily 180 Q · Bio HIIT-1 to HIIT-7 live · level badh raha hai',type:'series',children:['bio-hiit-1','bio-hiit-2','bio-hiit-3','bio-hiit-4','bio-hiit-5','bio-hiit-6','bio-hiit-7','bio-hiit-8'],chips:['180 Q / day','720 marks','Solutions ke saath'],bullets:['Roz ek full Biology paper — 180 questions, 720 marks, NEET style','Bio HIIT-1 to HIIT-7 live · har series ke questions bilkul alag, level badh raha hai','High-weightage chapters zyada · diagram questions exact NCERT figures par','Format: Single 108 · Statement I & II 16 · Multi 28 · Assertion 10 · Match 18','Exam 180 min / Speed 90 min · detailed solution + chapter/difficulty result']},
+{id:'bio-hiit',view:'mock',cat:'biology hiit',icon:'bolt',color:'#f43f5e',name:'Biology HIIT',sub:'Daily 180 Q · Bio HIIT-1 to HIIT-7 live · level badh raha hai',type:'series',children:['bio-hiit-1','bio-hiit-2','bio-hiit-3','bio-hiit-4','bio-hiit-5','bio-hiit-6','bio-hiit-7','bio-hiit-8'],chips:['180 Q / day','720 marks','Solutions ke saath'],bullets:['Roz ek full Biology paper — 180 questions, 720 marks, NEET style','Bio HIIT-1 to HIIT-7 live · har series ke questions bilkul alag, level badh raha hai','High-weightage chapters zyada · diagram questions exact NCERT figures par','Format: Single 108 · Statement I & II 16 · Multi 28 · Assertion 10 · Match 18','Exam 180 min / Speed 90 min · detailed solution + chapter/difficulty result']},
 {id:'bio-hiit-1',view:'mock',cat:'biology hiit',icon:'bolt',color:'#f43f5e',name:'Bio HIIT-1',sub:'180 Q · 720 marks · 24 diagram questions',chips:['180 questions','720 marks','180 minutes'],bullets:['Single 108 · Statement I & II 16 · Multi 28 · Assertion 10 · Match 18','Medium 78 · Hard 78 · Advance 24','Detailed solution + chapter/difficulty result'],link:'cbt.html?test=bio-hiit-1',hidden:true},
 {id:'bio-hiit-2',view:'mock',cat:'biology hiit',icon:'bolt',color:'#fb7185',name:'Bio HIIT-2',sub:'180 Q · 720 marks · 25 diagram questions · HIIT-1 se bilkul alag',chips:['180 questions','720 marks','180 minutes'],bullets:['Single 108 · Statement I & II 16 · Multi 28 · Assertion 10 · Match 18','Medium 78 · Hard 78 · Advance 24','HIIT-1 se ek bhi question repeat nahi · detailed solutions'],link:'cbt.html?test=bio-hiit-2',hidden:true},
 {id:'bio-hiit-3',view:'mock',cat:'biology hiit',icon:'bolt',color:'#fda4af',name:'Bio HIIT-3',sub:'180 Q · 720 marks · 32 diagram questions · HIIT-1/2 se bilkul alag',chips:['180 questions','720 marks','180 minutes'],bullets:['Single 108 · Statement I & II 16 · Multi 28 · Assertion 10 · Match 18','Medium 78 · Hard 78 · Advance 24','HIIT-1/2 se ek bhi question repeat nahi · detailed solutions'],link:'cbt.html?test=bio-hiit-3',hidden:true},
@@ -270,7 +272,7 @@ var ITEMS=[
 {id:'diagram',view:'practice',cat:'biology',icon:'eye',color:'#c084fc',name:'Diagram CBT',sub:'640 questions',chips:['640 questions','32 chapters','Medium + Hard'],bullets:['Exact NCERT textbook figures par questions','Tap diagram to enlarge','Explained review'],link:'cbt.html?test=diagram-640'},
 {id:'diagram-all',view:'practice',cat:'biology diagram',icon:'eye',color:'#e879f9',name:'Biology Diagram — All Diagrams',sub:'1,037 questions · detailed explanation',chips:['1,037 questions','32 chapters','PYQ + Original + New'],bullets:['Exact NCERT textbook figures par saare diagram questions','Detailed explanation: diagram pehchan + concept + trap','Grand Mock, Chapter, PYQ-only, Marathon'],link:'cbt.html?test=biology-diagram-all'},
 {id:'demo',view:'practice',cat:'biology chemistry',icon:'play',color:'#34d399',name:'Free Demo CBT',sub:'20 questions · 10 min',chips:['20 questions','10 minutes','+4 / −1'],bullets:['Biology + IOC mix','Palette + mark for review','Explained review'],type:'demo'},
-{id:'pyq',view:'study',cat:'neettest pyq',icon:'trophy',color:'#facc15',name:'NEET PYQ — 10 Years',sub:'2017–2026 · 1,880 questions · solutions',type:'series',children:['pyq-2026','pyq-2025','pyq-2024','pyq-2023','pyq-2022','pyq-2021','pyq-2020','pyq-2019','pyq-2018','pyq-2017'],chips:['10 papers','1,880 questions','720 marks each'],bullets:['Real NEET papers 2017–2026, official final key','Exam mode + subject tests','Har question ka solution review me']},
+{id:'pyq',view:'mock',cat:'neettest pyq',icon:'trophy',color:'#facc15',name:'NEET PYQ — 10 Years',sub:'2017–2026 · 1,880 questions · solutions',type:'series',children:['pyq-2026','pyq-2025','pyq-2024','pyq-2023','pyq-2022','pyq-2021','pyq-2020','pyq-2019','pyq-2018','pyq-2017'],chips:['10 papers','1,880 questions','720 marks each'],bullets:['Real NEET papers 2017–2026, official final key','Exam mode + subject tests','Har question ka solution review me']},
 {id:'pyq-2026',view:'mock',cat:'neettest pyq',icon:'paper',color:'#facc15',name:'NEET 2026 PYQ',sub:'21 June 2026 re-exam · Code 50 · 180 Q · 720 marks',chips:['180 questions','720 marks','180 minutes'],bullets:['Physics · Chemistry · Botany · Zoology','Exam mode 180 min / Speed 90 min','Official final key + solution review'],link:'cbt.html?test=pyq-2026',hidden:true},
 {id:'pyq-2025',view:'mock',cat:'neettest pyq',icon:'paper',color:'#facc15',name:'NEET 2025 PYQ',sub:'4 May 2025 · Code 45 · 180 Q · 720 marks',chips:['180 questions','720 marks','180 minutes'],bullets:['Physics · Chemistry · Botany · Zoology','Exam mode 180 min / Speed 90 min','Official final key + solution review'],link:'cbt.html?test=pyq-2025',hidden:true},
 {id:'pyq-2024',view:'mock',cat:'neettest pyq',icon:'paper',color:'#facc15',name:'NEET 2024 PYQ',sub:'5 May 2024 · Code R1 · 200 Q · 720 marks',chips:['200 questions','720 marks','200 minutes'],bullets:['Section A 35 + B 15 per subject, B me any 10','Exam mode 200 min / Speed 100 min','Official final key + solution review'],link:'cbt.html?test=pyq-2024',hidden:true},
@@ -293,7 +295,7 @@ var ITEMS=[
 {id:'recall',view:'revision',cat:'chemistry revision',icon:'bolt',color:'#2dd4bf',name:'IOC Line Recall',sub:'1,400 flashcards',chips:['1,400 cards','7 chapters','200 per chapter'],bullets:['Every NCERT IOC line as a card','Tap reveal + weak list','Shuffle sprint + marathon'],link:'cbt.html?test=ioc-recall'},
 {id:'flash',view:'revision',cat:'chemistry revision',icon:'card',color:'#facc15',name:'IOC Flashcards',sub:'30 demo cards',chips:['30 cards','Tap to reveal'],bullets:['Quick daily recall','Yaad tha / Nahi aaya marking'],type:'flash'},
 {id:'planner',view:'revision',cat:'revision',icon:'cal',color:'#22d3a5',name:'Revision Planner',sub:'Spaced revision checklist · ticks save honge',chips:['R1 · R3 · R7 · R21','Ticks is phone par save'],bullets:['Har chapter ko 1, 3, 7 aur 21 din baad revise karo','Tick karne par progress save rahegi'],type:'planner'},
-{id:'plan',view:'revision',cat:'revision',icon:'cal',color:'#f472b6',name:'90-Day Boost Plan',sub:'Free 7-day sample',chips:['90 days','3 phases','Mock every 7th day'],bullets:['Day-by-day plan for droppers','Mistake log + mock tracker','Free 7-day sample PDF'],type:'plan'}];
+{id:'plan',view:'study',cat:'revision',icon:'cal',color:'#f472b6',name:'90-Day Boost Plan',sub:'Free 7-day sample',chips:['90 days','3 phases','Mock every 7th day'],bullets:['Day-by-day plan for droppers','Mistake log + mock tracker','Free 7-day sample PDF'],type:'plan'}];
 var byId={};ITEMS.forEach(function(i){byId[i.id]=i;});
 
 /* ===== Biology HIIT password lock (client-side) ===== */
@@ -327,12 +329,13 @@ function lockBadge(i){return (HIIT_LOCKED[i.id]&&!hiitUnlocked())?'<span class="
 function tileHTML(i){return '<button class="tile" data-cat="'+i.cat+'" data-open="'+i.id+'">'+lockBadge(i)+ic(i.icon,i.color)+'<b>'+i.name+'</b><span class="tile-sub">'+i.sub+'</span></button>';}
 function rowHTML(i){return '<button class="row" data-cat="'+i.cat+'" data-open="'+i.id+'">'+ic(i.icon,i.color)+'<span class="rt"><b>'+i.name+'</b><span>'+i.sub+'</span></span>'+lockBadge(i)+(i.type==='institute'?'<span class="soon">COMING SOON</span>':'')+'<span class="chev">›</span></button>';}
 function rowsFor(ids){return ids.map(function(id){return byId[id];}).filter(Boolean).map(rowHTML).join('');}
+function groupHTML(label,ids){return '<div class="group-label">'+label+'</div>'+rowsFor(ids);}
 function renderLists(){
-document.getElementById('tiles').innerHTML=ITEMS.filter(function(i){return !i.hidden;}).map(tileHTML).join('');
-document.getElementById('studyRows').innerHTML=rowsFor(['pyq','diagram-explained','recall','plan']);
-document.getElementById('practiceRows').innerHTML=rowsFor(['bio-hiit','bio-neighbour','chem180','biology','deep','tier1','tier2','ioc','diagram','diagram-all','demo']);
-document.getElementById('mockRows').innerHTML=rowsFor(['bio-hiit','bio-neighbour','chem180','air1','pyq','aakash','pw','newlight','allen','sarvam']);
-document.getElementById('revisionRows').innerHTML=rowsFor(['flash','recall','diagram-explained','planner','plan']);
+document.getElementById('tiles').innerHTML=['bio-hiit','bio-neighbour','chem180','pyq','biology','air1'].map(function(id){return byId[id];}).filter(Boolean).map(tileHTML).join('');
+document.getElementById('studyRows').innerHTML=groupHTML('PYQ Papers',['pyq'])+groupHTML('Notes & Diagrams',['diagram-explained'])+groupHTML('Plan & PDF',['plan']);
+document.getElementById('practiceRows').innerHTML=groupHTML('Biology Practice',['biology','deep','tier1','tier2','bio-neighbour'])+groupHTML('Chemistry Practice',['chem180','ioc'])+groupHTML('Diagram Practice',['diagram','diagram-all'])+groupHTML('Try First',['demo']);
+document.getElementById('mockRows').innerHTML=groupHTML('Daily HIIT',['bio-hiit'])+groupHTML('Full Papers',['air1','pyq'])+groupHTML('Institute Tests',['aakash','pw','newlight','allen','sarvam']);
+document.getElementById('revisionRows').innerHTML=groupHTML('Flashcards & Recall',['flash','recall'])+groupHTML('Revision Planner',['planner']);
 }
 renderLists();
 var MENU=[['home','','Home','Personalized dashboard','#22d3a5'],['study','01','Study Material','Notes, PDFs and PYQs','#38bdf8'],['practice','02','Practice','MCQs and chapter practice','#a78bfa'],['mock','03','Mock Tests','NEET CBT examination','#f472b6'],['analytics','04','Analytics','Score and mistake analysis','#fbbf24'],['revision','05','Revision','Flashcards and revision planner','#2dd4bf'],['community','06','Community','Leaderboard and discussions','#34d399'],['profile','07','Profile','Account and settings','#94a3b8']];
@@ -447,9 +450,9 @@ var best=Math.max.apply(null,a.map(function(r){return r.max?r.score/r.max*100:0;
 var avg=a.reduce(function(t,r){return t+(r.acc||0);},0)/a.length;
 var weak={};a.forEach(function(r){(r.weak||[]).forEach(function(w){weak[w.c]=(weak[w.c]||0)+(w.wr||0)+(w.sk||0);});});
 var weakList=Object.keys(weak).sort(function(x,y){return weak[y]-weak[x];}).slice(0,8);
-el.innerHTML='<div class="stat-grid"><div class="stat"><b>'+a.length+'</b><span>Tests</span></div><div class="stat"><b>'+Math.round(best)+'%</b><span>Best score</span></div><div class="stat"><b>'+Math.round(avg)+'%</b><span>Avg accuracy</span></div></div>'
-+(weakList.length?'<h1 class="page">Weak chapters</h1><div class="rows" style="margin-bottom:16px">'+weakList.map(function(c){return '<div class="hist-row"><div><b>'+escH(c)+'</b><small>Galat + skipped: '+weak[c]+'</small></div><a class="sbtn" href="#practice">Practice</a></div>';}).join('')+'</div>':'')
-+'<h1 class="page">Test history</h1>'+a.map(function(r){return '<div class="hist-row"><div><b>'+escH(r.test)+'</b><small>'+fmtDate(r.date)+' · Correct '+r.cor+' · Wrong '+r.wr+' · Skipped '+r.sk+'</small></div><div style="text-align:right"><b>'+r.score+' / '+r.max+'</b><small>Accuracy '+r.acc+'%</small></div></div>';}).join('')
+el.innerHTML='<div class="group-label">Overview</div><div class="stat-grid"><div class="stat"><b>'+a.length+'</b><span>Tests</span></div><div class="stat"><b>'+Math.round(best)+'%</b><span>Best score</span></div><div class="stat"><b>'+Math.round(avg)+'%</b><span>Avg accuracy</span></div></div>'
++(weakList.length?'<div class="group-label">Weak Chapters</div><div class="rows" style="margin-bottom:16px">'+weakList.map(function(c){return '<div class="hist-row"><div><b>'+escH(c)+'</b><small>Galat + skipped: '+weak[c]+'</small></div><a class="sbtn" href="#practice">Practice</a></div>';}).join('')+'</div>':'')
++'<div class="group-label">Test History</div>'+a.map(function(r){return '<div class="hist-row"><div><b>'+escH(r.test)+'</b><small>'+fmtDate(r.date)+' · Correct '+r.cor+' · Wrong '+r.wr+' · Skipped '+r.sk+'</small></div><div style="text-align:right"><b>'+r.score+' / '+r.max+'</b><small>Accuracy '+r.acc+'%</small></div></div>';}).join('')
 +'<p class="about">'+((window.NXFB&&NXFB.user)?'Login hai — score cloud me save hota hai, dusre phone par bhi dikhega ✓':'Login karne par score cloud me save hoga aur dusre phone par bhi dikhega. Profile me jaakar Gmail se register karo.')+'</p>';}
 function gmailFirstHTML(inputId){
  var inTG=!!(window.NXFB&&NXFB.inTG&&NXFB.inTG());
@@ -463,10 +466,10 @@ function gmailFirstHTML(inputId){
  +'<p class="about">Gaali wala ya Admin/Official/NEETXSTAR jaisa naam nahi chalega.</p></div>';
 }
 function renderCommunity(){var el=document.getElementById('communityBody');if(!el)return;var a=getResults();
-var links='<div class="rows" style="margin-top:14px"><a class="row" href="https://t.me/NEETXSTAR" target="_blank" rel="noopener"><span class="rt"><b>Discussions — NEETXSTAR</b><span>Telegram channel par join karo</span></span><span class="chev">›</span></a>'
+var links='<div class="group-label">Community</div><div class="rows"><a class="row" href="https://t.me/NEETXSTAR" target="_blank" rel="noopener"><span class="rt"><b>Discussions — NEETXSTAR</b><span>Telegram channel par join karo</span></span><span class="chev">›</span></a>'
 +'<button class="row" onclick="shareApp()"><span class="rt"><b>Share App</b><span>Dost ko bhejo</span></span><span class="chev">›</span></button></div>';
 if(window.NXFB&&NXFB.user){
- el.innerHTML='<h1 class="page">Leaderboard — sab students</h1><div id="lbBody"><div class="empty-box">Leaderboard load ho raha hai…</div></div>'+links;
+ el.innerHTML='<div class="group-label">Leaderboard — Sab Students</div><div id="lbBody"><div class="empty-box">Leaderboard load ho raha hai…</div></div>'+links;
  NXFB.loadLeaderboard(function(err,rows){
   var b=document.getElementById('lbBody');if(!b)return;
   if(err||!rows.length){b.innerHTML='<div class="empty-box">Abhi leaderboard me koi score nahi hai.<br>Pehla test do — tumhara naam sabse upar aayega 🏆</div>';return;}
@@ -476,10 +479,10 @@ if(window.NXFB&&NXFB.user){
  return;
 }
 var best=a.slice().sort(function(x,y){return (y.max?y.score/y.max:0)-(x.max?x.score/x.max:0);}).slice(0,5);
-el.innerHTML='<h1 class="page">Leaderboard</h1>'
+el.innerHTML='<div class="group-label">Leaderboard</div>'
 +(best.length?best.map(function(r,i){return '<div class="hist-row"><div><b>#'+(i+1)+' '+escH(r.test)+'</b><small>'+fmtDate(r.date)+'</small></div><b>'+r.score+' / '+r.max+'</b></div>';}).join(''):'<div class="empty-box">Abhi tumhara koi score nahi hai.<br>Pehla test do, tumhare best scores yahan dikhenge.</div>')
 +'<p class="about">Upar wale sirf tumhare is phone ke best scores hain. Sab students wali asli leaderboard dekhne ke liye login karo.</p>'
-+gmailFirstHTML('nxNameC')+links;}
++'<a class="big-btn" href="#profile">Login ke liye Profile kholo →</a>'+links;}
 async function shareApp(){var u='https://t.me/Neet_store_bot/neetxstar';
 if(navigator.share){try{await navigator.share({title:'NEETXSTAR — NEET 2027',url:u});}catch(e){}}
 else{try{await navigator.clipboard.writeText(u);alert('Link copied');}catch(e){}}}
@@ -541,12 +544,12 @@ if(u){
  account='<div class="row"><span class="avatar" style="width:44px;height:44px">N</span><span class="rt"><b>Hello, Aspirant</b><span>Pehli baar Gmail se register karo — score hamesha safe rahega</span></span></div>'
   +gmailFirstHTML('nxName');
 }
-el.innerHTML='<div class="rows">'+account
+el.innerHTML='<div class="group-label">Account</div><div class="rows">'+account+'</div><div class="group-label">App Settings</div><div class="rows">'
 +'<div class="row"><span class="num" style="margin:0">✓</span><span class="rt"><b>Verification status</b><span>'+adsStatus()+'</span></span></div>'
 +'<button class="row" onclick="toggleTheme()"><span class="num" style="margin:0">◐</span><span class="rt"><b>Theme</b><span>Abhi '+(light?'Light':'Dark')+' hai — badalne ke liye tap karo</span></span><span class="chev">›</span></button>'
 +'<a class="row" href="https://t.me/NEETXSTAR" target="_blank" rel="noopener"><span class="num" style="margin:0">✈</span><span class="rt"><b>NEETXSTAR Telegram</b><span>Daily practice aur updates</span></span><span class="chev">›</span></a>'
 +'<button class="row" onclick="resetProgress()"><span class="num" style="margin:0;color:#fb7185">↺</span><span class="rt"><b>Reset progress</b><span>'+a.length+' test results + planner ticks delete honge (sirf is phone se)</span></span><span class="chev">›</span></button>'
-+'</div><div id="faqList2" style="margin-top:16px"></div>'
++'</div><div class="group-label">Help</div><div id="faqList2"></div>'
 +'<p class="about">NEETXSTAR · tg@NEETXSTAR<br>Predicted practice only — not an official/leaked paper. No rank guarantee. Confirm syllabus &amp; dates from NTA.</p>';
 var f=document.getElementById('faqList2');
 f.innerHTML=FAQ.map(function(x){return '<div class="faq-item"><button class="faq-q">'+x[0]+'<span>›</span></button><div class="faq-a">'+x[1]+'</div></div>';}).join('');
