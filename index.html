@@ -6,20 +6,20 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20270101-2230">
+<meta name="sx-build" content="20270101-2300">
 <script>
 (function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
 var inTG=!!(tg&&(tg.initData||(tg.initDataUnsafe&&tg.initDataUnsafe.user)||(tg.platform&&tg.platform!=='unknown')))||/tgWebAppData|tgWebAppPlatform|tgWebAppVersion/.test((location.hash||'')+(location.search||''));if(!inTG)return;
 document.documentElement.classList.add('tg-app');var u=new URL(location.href);
-if(u.searchParams.get('v')!=='20270101-2230'){var key='sx_build_20270101-2230';var tried=false;
+if(u.searchParams.get('v')!=='20270101-2300'){var key='sx_build_20270101-2300';var tried=false;
 try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
-if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270101-2230');location.replace(u.toString());}}
+if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270101-2300');location.replace(u.toString());}}
 }catch(e){}})();
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="firebase-sync.js?v=20270101-2230"></script>
+<script src="firebase-sync.js?v=20270101-2300"></script>
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
 <title>NEETXSTAR — NEET 2027 Practice</title>
 <meta name="description" content="Free NEET 2027 CBT practice, guess tests, diagram questions and NCERT rapid revision.">
@@ -177,11 +177,23 @@ html.tg-app #hiitGate{height:100%}
 #hiitErr{display:none;color:#fb7185;font-weight:800;font-size:.9rem;margin:4px 0 8px}
 #hiitGate .tg-continue{width:100%;padding:15px 20px;border-radius:16px;border:none;background:linear-gradient(135deg,#f43f5e,#e11d48);color:#fff;font-weight:900;font-size:1rem;cursor:pointer}
 #hiitCancel{width:100%;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#8fa3c8;font-weight:800;margin-top:10px;cursor:pointer}
+.pf-input{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line,#334155);background:transparent;color:inherit;font-size:16px;margin:8px 0}
+.pf-label{font-weight:800;font-size:.85rem;margin:14px 0 6px;display:block}
+.pf-pick{display:flex;flex-wrap:wrap;gap:8px}
+.pf-emoji{width:46px;height:46px;border-radius:14px;border:2px solid var(--line,#334155);background:transparent;font-size:1.35rem;cursor:pointer}
+.pf-emoji.on{border-color:var(--acc,#22d3a5);background:rgba(34,211,165,.15)}
+.pf-color{width:40px;height:40px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.pf-color.on{border-color:#fff;box-shadow:0 0 0 2px var(--acc,#22d3a5)}
+.pf-chip{padding:10px 16px;border-radius:999px;border:2px solid var(--line,#334155);background:transparent;color:inherit;font-weight:700;cursor:pointer}
+.pf-chip.on{border-color:var(--acc,#22d3a5);background:rgba(34,211,165,.15)}
+.pf-err{color:#fb7185;font-weight:700;font-size:.9rem;margin:8px 0;min-height:1.2em}
+.pf-card{border:1px solid var(--line,#334155);border-radius:18px;padding:16px;margin:10px 0}
+.lb-av{width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;font-size:1.1rem;font-weight:900;color:#04241b;vertical-align:middle;margin-right:8px;flex:0 0 auto}
 </style>
 </head>
 <body>
 <nav class="appbar"><div class="appbar-in">
-<a class="avatar" href="#home" aria-label="Home">N</a>
+<a class="avatar" id="appAvatar" href="#home" aria-label="Home">N</a>
 <div class="appbar-txt"><span class="appbar-kicker">Target NEET UG 2027</span><span class="appbar-hello" id="greetName">Hello, Aspirant</span></div>
 <span id="tgUser" class="hidden"></span>
 <div class="topnav"><a href="#home" data-nav="home">Home</a><a href="#study" data-nav="study">Study Material</a><a href="#practice" data-nav="practice">Practice</a><a href="#mock" data-nav="mock">Mock Tests</a><a href="#analytics" data-nav="analytics">Analytics</a><a href="#revision" data-nav="revision">Revision</a><a href="#community" data-nav="community">Community</a><a href="#profile" data-nav="profile">Profile</a></div>
@@ -448,7 +460,7 @@ if(window.NXFB&&NXFB.user){
  NXFB.loadLeaderboard(function(err,rows){
   var b=document.getElementById('lbBody');if(!b)return;
   if(err||!rows.length){b.innerHTML='<div class="empty-box">Abhi leaderboard me koi score nahi hai.<br>Pehla test do — tumhara naam sabse upar aayega 🏆</div>';return;}
-  b.innerHTML=rows.map(function(r,i){return '<div class="hist-row"><div><b>#'+(i+1)+' '+escH(r.name||'Aspirant')+'</b><small>'+escH(r.bestTest||'')+' · '+((r.testsCount||0))+' tests</small></div><div style="text-align:right"><b>'+(r.bestScore||0)+' / '+(r.bestMax||0)+'</b><small>'+(r.bestPct||0)+'% best</small></div></div>';}).join('')
+  b.innerHTML=rows.map(function(r,i){var av=r.avatarEmoji?escH(r.avatarEmoji):escH(String(r.name||'A').trim().charAt(0).toUpperCase()||'A');var meta=[r.classLevel?('Class '+r.classLevel):'',r.targetYear?('NEET '+r.targetYear):'',r.bestTest||'',((r.testsCount||0))+' tests'].filter(Boolean).join(' · ');return '<div class="hist-row"><div style="display:flex;align-items:center;min-width:0"><span class="lb-av" style="background:'+escH(r.avatarColor||'linear-gradient(135deg,#22d3a5,#38bdf8)')+'">'+av+'</span><span><b>#'+(i+1)+' '+escH(r.name||'Aspirant')+'</b><small>'+escH(meta)+'</small></span></div><div style="text-align:right"><b>'+(r.bestScore||0)+' / '+(r.bestMax||0)+'</b><small>'+(r.bestPct||0)+'% best</small></div></div>';}).join('')
   +'<p class="about">Ye asli leaderboard hai — sab logged-in students ke best scores. Test dene par tumhara score apne aap update hoga.</p>';
  });
  return;
@@ -457,7 +469,7 @@ var best=a.slice().sort(function(x,y){return (y.max?y.score/y.max:0)-(x.max?x.sc
 el.innerHTML='<h1 class="page">Leaderboard</h1>'
 +(best.length?best.map(function(r,i){return '<div class="hist-row"><div><b>#'+(i+1)+' '+escH(r.test)+'</b><small>'+fmtDate(r.date)+'</small></div><b>'+r.score+' / '+r.max+'</b></div>';}).join(''):'<div class="empty-box">Abhi tumhara koi score nahi hai.<br>Pehla test do, tumhare best scores yahan dikhenge.</div>')
 +'<p class="about">Upar wale sirf tumhare is phone ke best scores hain. Sab students wali asli leaderboard dekhne ke liye login karo.</p>'
-+'<input id="nxNameC" placeholder="Apna naam likho" maxlength="40" autocomplete="name" value="'+escH(savedName())+'" onkeydown="if(event.key===\'Enter\')NXFB.loginName(this.value)" style="width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line,#334155);background:transparent;color:inherit;font-size:16px;margin:8px 0">'
++'<input id="nxNameC" placeholder="Apna naam likho" maxlength="20" autocomplete="name" value="'+escH(savedName())+'" onkeydown="if(event.key===\'Enter\')NXFB.loginName(this.value)" style="width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line,#334155);background:transparent;color:inherit;font-size:16px;margin:8px 0">'
 +'<button class="big-btn" onclick="NXFB.loginName(document.getElementById(\'nxNameC\').value)">Naam likh kar Login karo</button>'
 +'<button class="ghost-btn" onclick="(NXFB.loginGoogle||NXFB.login)()">Google se Login karo (browser ke liye)</button>'+links;}
 async function shareApp(){var u='https://t.me/Neet_store_bot/neetxstar';
@@ -468,17 +480,62 @@ if(localStorage.getItem('neetxstar_ads_verified')===stamp)return 'Aaj verified �
 if(localStorage.getItem('neetxstar_joined_v1')==='1')return 'Telegram join gate complete ✓';
 return 'Mini App me 3 ads dekhne par daily verify hota hai';}catch(e){return '—';}}
 function savedName(){try{return localStorage.getItem('neetxstar_name')||'';}catch(e){return '';}}
+var PF_EMOJIS=['🦁','🐯','🦅','🔥','⭐','🎯','📚','🧬','🩺','🏆','💪','🌟'];
+var PF_COLORS=['linear-gradient(135deg,#22d3a5,#38bdf8)','linear-gradient(135deg,#f472b6,#a78bfa)','linear-gradient(135deg,#fbbf24,#fb7185)','linear-gradient(135deg,#34d399,#22d3a5)','linear-gradient(135deg,#38bdf8,#818cf8)','linear-gradient(135deg,#fb923c,#f43f5e)'];
+var pfEdit=false,pfSel={};
+function pfProfile(){return (window.NXFB&&NXFB.profile)||{};}
+function pfAvatarHTML(size){var p=pfProfile();var u=(window.NXFB&&NXFB.user)?NXFB.user:null;
+ if(p.avatarEmoji)return '<span class="avatar" style="width:'+size+'px;height:'+size+'px;background:'+escH(p.avatarColor||PF_COLORS[0])+'">'+escH(p.avatarEmoji)+'</span>';
+ if(u&&u.photoURL)return '<img src="'+escH(u.photoURL)+'" alt="" style="width:'+size+'px;height:'+size+'px;border-radius:50%;flex:0 0 auto">';
+ var ini=String((window.NXFB?NXFB.displayName():'Aspirant')||'A').trim().charAt(0).toUpperCase()||'A';
+ return '<span class="avatar" style="width:'+size+'px;height:'+size+'px;background:'+escH(p.avatarColor||PF_COLORS[0])+'">'+escH(ini)+'</span>';}
+function updateGreeting(){var g=document.getElementById('greetName');var av=document.getElementById('appAvatar');
+ var logged=window.NXFB&&NXFB.user;
+ if(g)g.textContent=logged?('Hello, '+NXFB.displayName()):'Hello, Aspirant';
+ if(av){var p=pfProfile();av.textContent=logged?(p.avatarEmoji||String(NXFB.displayName()||'A').trim().charAt(0).toUpperCase()||'A'):'N';
+  av.style.background=logged?(p.avatarColor||PF_COLORS[0]):'';}}
+function pfPick(kind,val,btn){pfSel[kind]=val;var box=btn.parentElement;box.querySelectorAll('button').forEach(function(b){b.classList.remove('on');});btn.classList.add('on');}
+function togglePfEdit(){pfEdit=!pfEdit;var p=pfProfile();pfSel={avatarEmoji:p.avatarEmoji||'',avatarColor:p.avatarColor||PF_COLORS[0],classLevel:p.classLevel||'',targetYear:p.targetYear||'2027'};renderProfile();}
+function savePfEdit(){var name=document.getElementById('pfName').value;var err=document.getElementById('pfErr');
+ var v=(window.NXFB&&NXFB.validateName)?NXFB.validateName(name):{ok:true,name:name};
+ if(!v.ok){err.textContent=v.error;return;}
+ err.textContent='Save ho raha hai…';
+ NXFB.saveProfile({name:v.name,avatarEmoji:pfSel.avatarEmoji||'',avatarColor:pfSel.avatarColor||'',classLevel:pfSel.classLevel||'',targetYear:pfSel.targetYear||''},function(e){
+  if(e){err.textContent=e;return;}
+  pfEdit=false;updateGreeting();renderProfile();alert('Profile save ho gaya ✓');});}
 function renderProfile(){var el=document.getElementById('profileBody');if(!el)return;var a=getResults();
 var light=document.body.classList.contains('light');
-var u=(window.NXFB&&NXFB.user)?NXFB.user:null;
-var account=u
- ?'<div class="row">'+(u.photoURL?'<img src="'+escH(u.photoURL)+'" alt="" style="width:44px;height:44px;border-radius:50%;flex:0 0 auto">':'<span class="avatar" style="width:44px;height:44px">N</span>')+'<span class="rt"><b>'+escH(u.displayName||(window.NXFB?NXFB.displayName():'Aspirant'))+'</b><span>'+escH(u.email||'')+' · Score cloud me save hota hai ✓</span></span></div>'
-  +'<button class="row" onclick="NXFB.logout()"><span class="num" style="margin:0;color:#fb7185">⏻</span><span class="rt"><b>Logout</b><span>Is phone se sign out karo</span></span><span class="chev">›</span></button>'
- :'<div class="row"><span class="avatar" style="width:44px;height:44px">N</span><span class="rt"><b>Hello, Aspirant</b><span>Login karne par score, leaderboard aur HIIT unlock save rahega</span></span></div>'
-  +'<input id="nxName" placeholder="Apna naam likho" maxlength="40" autocomplete="name" value="'+escH(savedName())+'" onkeydown="if(event.key===\'Enter\')NXFB.loginName(this.value)" style="width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line,#334155);background:transparent;color:inherit;font-size:16px;margin:8px 0">'
+var u=(window.NXFB&&NXFB.user)?NXFB.user:null;var p=pfProfile();
+var meta=[p.classLevel?('Class '+p.classLevel):'',p.targetYear?('Target NEET '+p.targetYear):''].filter(Boolean).join(' · ');
+var account;
+if(u){
+ account='<div class="row">'+pfAvatarHTML(52)+'<span class="rt"><b>'+escH(NXFB.displayName())+'</b><span>'+escH(meta||u.email||'')+(meta&&u.email?' · ':'')+(meta?'':'' )+'Score cloud me save hota hai ✓</span></span></div>'
+ +'<button class="row" onclick="togglePfEdit()"><span class="num" style="margin:0">✎</span><span class="rt"><b>Edit Profile</b><span>Naam, avatar, class aur target year badlo</span></span><span class="chev">›</span></button>';
+ if(pfEdit){
+  account+='<div class="pf-card"><b style="font-size:1.05rem">Edit Profile</b>'
+  +'<span class="pf-label">Display name (3–20 akshar)</span>'
+  +'<input id="pfName" class="pf-input" maxlength="20" autocomplete="name" value="'+escH(NXFB.displayName())+'" placeholder="Apna naam likho">'
+  +'<span class="pf-label">Avatar emoji chuno</span><div class="pf-pick">'
+  +PF_EMOJIS.map(function(e){return '<button type="button" class="pf-emoji'+(pfSel.avatarEmoji===e?' on':'')+'" onclick="pfPick(\'avatarEmoji\',\''+e+'\',this)">'+e+'</button>';}).join('')
+  +'<button type="button" class="pf-chip'+(!pfSel.avatarEmoji?' on':'')+'" onclick="pfPick(\'avatarEmoji\',\'\',this)">Initials</button></div>'
+  +'<span class="pf-label">Avatar colour</span><div class="pf-pick">'
+  +PF_COLORS.map(function(c){return '<button type="button" class="pf-color'+(pfSel.avatarColor===c?' on':'')+'" style="background:'+c+'" onclick="pfPick(\'avatarColor\',\''+c+'\',this)" aria-label="colour"></button>';}).join('')+'</div>'
+  +'<span class="pf-label">Class</span><div class="pf-pick">'
+  +['11','12','Dropper'].map(function(c){return '<button type="button" class="pf-chip'+(pfSel.classLevel===c?' on':'')+'" onclick="pfPick(\'classLevel\',\''+c+'\',this)">'+(c==='Dropper'?'Dropper':'Class '+c)+'</button>';}).join('')+'</div>'
+  +'<span class="pf-label">Target year</span><div class="pf-pick">'
+  +['2026','2027','2028'].map(function(y){return '<button type="button" class="pf-chip'+(pfSel.targetYear===y?' on':'')+'" onclick="pfPick(\'targetYear\',\''+y+'\',this)">NEET '+y+'</button>';}).join('')+'</div>'
+  +'<div class="pf-err" id="pfErr"></div>'
+  +'<button class="big-btn" onclick="savePfEdit()">Profile Save karo</button>'
+  +'<button class="ghost-btn" onclick="togglePfEdit()">Cancel</button></div>';
+ }
+ account+='<button class="row" onclick="NXFB.logout()"><span class="num" style="margin:0;color:#fb7185">⏻</span><span class="rt"><b>Logout</b><span>Is phone se sign out karo</span></span><span class="chev">›</span></button>';
+}else{
+ account='<div class="row"><span class="avatar" style="width:44px;height:44px">N</span><span class="rt"><b>Hello, Aspirant</b><span>Login karne par score, leaderboard aur HIIT unlock save rahega</span></span></div>'
+  +'<input id="nxName" class="pf-input" placeholder="Apna naam likho (3–20 akshar)" maxlength="20" autocomplete="name" value="'+escH(savedName())+'" onkeydown="if(event.key===\'Enter\')NXFB.loginName(this.value)">'
   +'<button class="big-btn" onclick="NXFB.loginName(document.getElementById(\'nxName\').value)">Naam likh kar Login karo</button>'
   +'<button class="ghost-btn" onclick="(NXFB.loginGoogle||NXFB.login)()">Google se Login karo (browser ke liye)</button>'
-  +'<p class="about">Telegram ke andar naam se login karo — score aur leaderboard save rahega. Google login browser me chalta hai.</p>';
+  +'<p class="about">Telegram ke andar naam se login karo — score aur leaderboard save rahega. Google login browser me chalta hai. Gaali wala ya Admin/Official naam nahi chalega.</p>';
+}
 el.innerHTML='<div class="rows">'+account
 +'<div class="row"><span class="num" style="margin:0">✓</span><span class="rt"><b>Verification status</b><span>'+adsStatus()+'</span></span></div>'
 +'<button class="row" onclick="toggleTheme()"><span class="num" style="margin:0">◐</span><span class="rt"><b>Theme</b><span>Abhi '+(light?'Light':'Dark')+' hai — badalne ke liye tap karo</span></span><span class="chev">›</span></button>'
@@ -488,8 +545,9 @@ el.innerHTML='<div class="rows">'+account
 +'<p class="about">NEETXSTAR · tg@NEETXSTAR<br>Predicted practice only — not an official/leaked paper. No rank guarantee. Confirm syllabus &amp; dates from NTA.</p>';
 var f=document.getElementById('faqList2');
 f.innerHTML=FAQ.map(function(x){return '<div class="faq-item"><button class="faq-q">'+x[0]+'<span>›</span></button><div class="faq-a">'+x[1]+'</div></div>';}).join('');
-f.querySelectorAll('.faq-q').forEach(function(b){b.onclick=function(){b.parentElement.classList.toggle('open');};});}
-document.addEventListener('nxfb-auth',function(){try{renderLists();renderLast();if(curView==='profile')renderProfile();if(curView==='community')renderCommunity();if(curView==='analytics')renderAnalytics();}catch(e){}});
+f.querySelectorAll('.faq-q').forEach(function(b){b.onclick=function(){b.parentElement.classList.toggle('open');};});
+updateGreeting();}
+document.addEventListener('nxfb-auth',function(){try{updateGreeting();renderLists();renderLast();if(curView==='profile')renderProfile();if(curView==='community')renderCommunity();if(curView==='analytics')renderAnalytics();}catch(e){}});
 function toggleTheme(){var on=document.body.classList.toggle('light');try{localStorage.setItem('neetxstar_theme',on?'light':'dark');}catch(e){}renderProfile();}
 try{if(localStorage.getItem('neetxstar_theme')==='light')document.body.classList.add('light');}catch(e){}
 function resetProgress(){if(!confirm('Saare test results aur planner ticks delete kar dein?'))return;
@@ -567,7 +625,7 @@ function shuffleFlash(){order.sort(function(){return Math.random()-.5;});fi=0;sh
    document.body.classList.add('tg-miniapp');
    document.documentElement.classList.add('tg-app');
    /* Greeting always generic: no personal name shown */
-   try{ var g=document.getElementById('greetName'); if(g)g.textContent='Hello, Aspirant'; var el=document.getElementById('tgUser'); if(el)el.style.display='none'; }catch(e){}
+   try{ if(window.updateGreeting)updateGreeting(); var el=document.getElementById('tgUser'); if(el)el.style.display='none'; }catch(e){}
    // Daily verification: unlock remembered for today only.
    var today=new Date(); var stamp=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
    try{ if(localStorage.getItem('neetxstar_ads_verified')===stamp){ unlockPage(); return; } }catch(e){}
