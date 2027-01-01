@@ -4,7 +4,7 @@
    Auth state pehle check hota hai; tab tak loading card dikhta hai.
    Logout par login screen wapas aa jati hai. */
 (function(){
-var BUILD='20270102-0500';
+var BUILD='20270102-0700';
 function inTG(){try{if(window.NXFB&&NXFB.inTG)return NXFB.inTG();}catch(e){}return false;}
 var gate=null,started=Date.now();
 function build(){
@@ -15,8 +15,9 @@ function build(){
  gate.style.cssText='position:fixed;inset:0;height:100dvh;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:radial-gradient(900px 500px at 20% 0%,rgba(0,200,140,.28),transparent 60%),radial-gradient(800px 500px at 90% 100%,rgba(124,92,255,.32),transparent 60%),rgba(5,10,24,.97);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
  var tg=inTG();
  gate.innerHTML='<div style="width:min(420px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;text-align:center;background:rgba(13,22,44,.96);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:32px 22px;box-shadow:0 30px 80px rgba(0,0,0,.55);color:#eef4ff;box-sizing:border-box">'
-  +'<div style="width:64px;height:64px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#22d3a5,#38bdf8);color:#06251c;font-weight:900;font-size:1.7rem">N</div>'
-  +'<div style="margin-top:12px;font-weight:900;letter-spacing:.08em;color:#2ee6a8">NEETXSTAR</div>'
+  +'<img src="brand/logo.svg" alt="NEETXSTAR" style="width:76px;height:76px;border-radius:20px;margin:0 auto;display:block">'
+  +'<div style="margin-top:12px;font-weight:900;letter-spacing:.08em;font-size:1.25rem;color:#eef3ff">NEET<span style="color:#22d3a5">X</span>STAR</div>'
+  +'<div style="margin-top:4px;color:#9fb0cc;font-weight:700;font-size:.88rem">Practice Daily. Rank Higher.</div>'
   +'<div id="lgLoading"><h2 style="font-size:1.35rem;line-height:1.25;margin:18px 0 0">Loading…</h2></div>'
   +'<div id="lgForm" style="display:none">'
   +'<h2 style="font-size:1.55rem;line-height:1.25;margin:18px 0 8px">Register / Login karo</h2>'

@@ -6,26 +6,26 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20270102-0600">
+<meta name="sx-build" content="20270102-0700">
 <script>
 (function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
 var inTG=!!(tg&&(tg.initData||(tg.initDataUnsafe&&tg.initDataUnsafe.user)||(tg.platform&&tg.platform!=='unknown')))||/tgWebAppData|tgWebAppPlatform|tgWebAppVersion/.test((location.hash||'')+(location.search||''));if(!inTG)return;
 document.documentElement.classList.add('tg-app');var u=new URL(location.href);
-if(u.searchParams.get('v')!=='20270102-0600'){var key='sx_build_20270102-0600';var tried=false;
+if(u.searchParams.get('v')!=='20270102-0700'){var key='sx_build_20270102-0700';var tried=false;
 try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
-if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270102-0600');location.replace(u.toString());}}
+if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270102-0700');location.replace(u.toString());}}
 }catch(e){}})();
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="xp-system.js?v=20270102-0600"></script>
-<script src="firebase-sync.js?v=20270102-0600"></script>
-<script src="login-gate.js?v=20270102-0600"></script>
+<script src="xp-system.js?v=20270102-0700"></script>
+<script src="firebase-sync.js?v=20270102-0700"></script>
+<script src="login-gate.js?v=20270102-0700"></script>
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
-<title>NEETXSTAR — NEET 2027 Practice</title>
+<title>NEETXSTAR — Practice Daily. Rank Higher.</title>
 <meta name="description" content="Free NEET 2027 CBT practice, guess tests, diagram questions and NCERT rapid revision.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f1a'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='34' font-weight='800' fill='%2322d3a5' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+
 <style>
 :root{--bg:#070b14;--card:#111a2e;--card2:#16223c;--line:rgba(148,184,255,.14);--text:#eef3ff;--muted:#9fb0cc;--acc:#22d3a5}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -206,11 +206,29 @@ html.tg-app #hiitGate{height:100%}
 .week-col small{color:var(--muted);font-weight:800;font-size:.68rem}
 .week-col b{font-size:.68rem}
 </style>
+<meta name="theme-color" content="#070b14">
+<meta name="application-name" content="NEETXSTAR">
+<meta name="apple-mobile-web-app-title" content="NEETXSTAR">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
+<link rel="apple-touch-icon" href="brand/logo.svg">
+<link rel="stylesheet" href="brand.css?v=20270102-0700">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEETXSTAR">
+<meta property="og:title" content="NEETXSTAR — Practice Daily. Rank Higher.">
+<meta property="og:description" content="NEET CBT, PYQ, HIIT, diagram practice aur NCERT revision — ek hi app me.">
+<meta property="og:url" content="https://deeplal-ctrl.github.io/SXYDAISU-/">
+<meta property="og:image" content="https://deeplal-ctrl.github.io/SXYDAISU-/brand/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NEETXSTAR — Practice Daily. Rank Higher.">
+<meta name="twitter:description" content="NEET CBT, PYQ, HIIT, diagram practice aur NCERT revision — ek hi app me.">
+<meta name="twitter:image" content="https://deeplal-ctrl.github.io/SXYDAISU-/brand/og-image.svg">
 </head>
-<body>
+<body><div id="nxSplash" aria-hidden="true"><img src="brand/logo.svg" alt=""><div class="nx-wordmark">NEET<b>X</b>STAR</div><div class="nx-tagline">Practice Daily. Rank Higher.</div></div>
 <nav class="appbar"><div class="appbar-in">
-<a class="avatar" id="appAvatar" href="#home" aria-label="Home">N</a>
-<div class="appbar-txt"><span class="appbar-kicker">Target NEET UG 2027</span><span class="appbar-hello" id="greetName">Hello, Aspirant</span></div>
+<a href="#home" aria-label="NEETXSTAR Home"><img class="nx-logo" id="appLogo" src="brand/logo.svg" alt="NEETXSTAR"></a>
+<div class="appbar-txt"><span class="appbar-kicker nx-wordmark">NEET<b>X</b>STAR</span><span class="appbar-hello" id="greetName">Hello, Aspirant</span></div>
 <span id="tgUser" class="hidden"></span>
 <div class="topnav"><a href="#home" data-nav="home">Home</a><a href="#study" data-nav="study">Study Material</a><a href="#practice" data-nav="practice">Practice</a><a href="#mock" data-nav="mock">Mock Tests</a><a href="#analytics" data-nav="analytics">Analytics</a><a href="#revision" data-nav="revision">Revision</a><a href="#community" data-nav="community">Community</a><a href="#profile" data-nav="profile">Profile</a></div>
 <a class="tg-btn" href="https://t.me/NEETXSTAR" target="_blank" rel="noopener" aria-label="Join NEETXSTAR"><svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></a>
@@ -235,7 +253,7 @@ html.tg-app #hiitGate{height:100%}
 <div class="app-view" id="view-community" data-view="community"><h1 class="page"><span class="num">06</span>Community</h1><p class="page-sub">Leaderboard and discussions</p><div id="communityBody"></div></div>
 <div class="app-view" id="view-profile" data-view="profile"><h1 class="page"><span class="num">07</span>Profile</h1><p class="page-sub">Account and settings</p><div id="profileBody"></div></div>
 <div class="app-view" id="view-more" data-view="more"><h1 class="page">Menu</h1><p class="page-sub">Saare sections ek jagah</p><div class="rows" id="allMenuRows"></div>
-<p class="about">NEETXSTAR · tg@NEETXSTAR<br>Predicted practice only — not an official/leaked paper. Confirm syllabus &amp; dates from NTA.</p></div>
+<div class="nx-footer"><span class="nx-wordmark">NEET<b>X</b>STAR</span> · Practice Daily. Rank Higher.<br>tg@NEETXSTAR · Predicted practice only — not an official/leaked paper.</div></div>
 <div class="app-view" id="view-detail" data-view="detail">
 <button class="back-btn" id="backBtn">‹ Back</button>
 <div id="detailBody"></div>
@@ -377,7 +395,7 @@ document.getElementById('search').addEventListener('input',applyFilter);
 document.querySelectorAll('.fbtn').forEach(function(b){b.onclick=function(){document.querySelectorAll('.fbtn').forEach(function(x){x.classList.remove('on');});b.classList.add('on');curF=b.dataset.f;applyFilter();};});
 /* share */
 var _sb=document.getElementById('shareBtn');if(_sb)_sb.onclick=async function(){var u='https://t.me/Neet_store_bot/neetxstar';
-if(navigator.share){try{await navigator.share({title:'NEETXSTAR — NEET 2027',url:u});}catch(e){}}
+if(navigator.share){try{await navigator.share({title:'NEETXSTAR — Practice Daily. Rank Higher.',text:'NEETXSTAR — Practice Daily. Rank Higher. NEET CBT, PYQ, HIIT aur diagram practice ek hi app me. tg@NEETXSTAR',url:u});}catch(e){}}
 else{try{await navigator.clipboard.writeText(u);alert('Link copied');}catch(e){}}};
 /* detail screens */
 function detailHTML(i){
@@ -517,7 +535,7 @@ el.innerHTML='<div class="group-label">Leaderboard</div>'
 +'<p class="about">Upar wale sirf tumhare is phone ke best scores hain. Sab students wali asli leaderboard dekhne ke liye login karo.</p>'
 +'<a class="big-btn" href="#profile">Login ke liye Profile kholo →</a>'+links;}
 async function shareApp(){var u='https://t.me/Neet_store_bot/neetxstar';
-if(navigator.share){try{await navigator.share({title:'NEETXSTAR — NEET 2027',url:u});}catch(e){}}
+if(navigator.share){try{await navigator.share({title:'NEETXSTAR — Practice Daily. Rank Higher.',text:'NEETXSTAR — Practice Daily. Rank Higher. NEET CBT, PYQ, HIIT aur diagram practice ek hi app me. tg@NEETXSTAR',url:u});}catch(e){}}
 else{try{await navigator.clipboard.writeText(u);alert('Link copied');}catch(e){}}}
 function adsStatus(){try{var t=new Date(Date.now()+19800000);var stamp=t.getUTCFullYear()+'-'+(t.getUTCMonth()+1)+'-'+t.getUTCDate();
 if(localStorage.getItem('neetxstar_ads_verified')===stamp)return 'Aaj verified ✓ (3 ads complete)';
@@ -533,7 +551,7 @@ function pfAvatarHTML(size){var p=pfProfile();var u=(window.NXFB&&NXFB.user)?NXF
  if(u&&u.photoURL)return '<img src="'+escH(u.photoURL)+'" alt="" style="width:'+size+'px;height:'+size+'px;border-radius:50%;flex:0 0 auto">';
  var ini=String((window.NXFB?NXFB.displayName():'Aspirant')||'A').trim().charAt(0).toUpperCase()||'A';
  return '<span class="avatar" style="width:'+size+'px;height:'+size+'px;background:'+escH(p.avatarColor||PF_COLORS[0])+'">'+escH(ini)+'</span>';}
-function updateGreeting(){var g=document.getElementById('greetName');var av=document.getElementById('appAvatar');
+function updateGreeting(){var g=document.getElementById('greetName');var av=null;
  var logged=window.NXFB&&NXFB.user;
  if(g)g.textContent=logged?('Hello, '+NXFB.displayName()):'Hello, Aspirant';
  if(av){var p=pfProfile();av.textContent=logged?(p.avatarEmoji||String(NXFB.displayName()||'A').trim().charAt(0).toUpperCase()||'A'):'N';
@@ -583,7 +601,7 @@ el.innerHTML='<div class="group-label">Account</div><div class="rows">'+account+
 +'<a class="row" href="https://t.me/NEETXSTAR" target="_blank" rel="noopener"><span class="num" style="margin:0">✈</span><span class="rt"><b>NEETXSTAR Telegram</b><span>Daily practice aur updates</span></span><span class="chev">›</span></a>'
 +'<button class="row" onclick="resetProgress()"><span class="num" style="margin:0;color:#fb7185">↺</span><span class="rt"><b>Reset progress</b><span>'+a.length+' test results, XP aur planner ticks delete honge (sirf is phone se)</span></span><span class="chev">›</span></button>'
 +'</div><div class="group-label">Help</div><div id="faqList2"></div>'
-+'<p class="about">NEETXSTAR · tg@NEETXSTAR<br>Predicted practice only — not an official/leaked paper. No rank guarantee. Confirm syllabus &amp; dates from NTA.</p>';
++'<div class="nx-footer"><span class="nx-wordmark">NEET<b>X</b>STAR</span> · Practice Daily. Rank Higher.<br>tg@NEETXSTAR · No rank guarantee. Confirm syllabus &amp; dates from NTA.</div>';
 var f=document.getElementById('faqList2');
 f.innerHTML=FAQ.map(function(x){return '<div class="faq-item"><button class="faq-q">'+x[0]+'<span>›</span></button><div class="faq-a">'+x[1]+'</div></div>';}).join('');
 f.querySelectorAll('.faq-q').forEach(function(b){b.onclick=function(){b.parentElement.classList.toggle('open');};});

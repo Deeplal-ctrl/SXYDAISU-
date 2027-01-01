@@ -1,0 +1,21 @@
+/* NEETXSTAR brand system — Practice Daily. Rank Higher. */
+:root{--nx-bg:#070b14;--nx-card:#111a2e;--nx-green:#22d3a5;--nx-sky:#38bdf8;--nx-gold:#facc15;--nx-text:#eef3ff;--nx-muted:#9fb0cc;--nx-grad:linear-gradient(135deg,#22d3a5,#38bdf8)}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.nx-wordmark{font-weight:900;letter-spacing:.06em;color:var(--nx-text)}
+.nx-wordmark b{color:var(--nx-green);font-weight:900}
+.nx-tagline{color:var(--nx-muted);font-weight:700;font-size:.78rem;letter-spacing:.02em}
+.nx-logo{width:42px;height:42px;border-radius:12px;flex:0 0 auto;display:block}
+#nxSplash{position:fixed;inset:0;z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(800px 480px at 20% 0%,rgba(34,211,165,.22),transparent 60%),radial-gradient(700px 460px at 90% 100%,rgba(56,189,248,.18),transparent 60%),#070b14;pointer-events:none;animation:nxSplashOut .45s ease 1.05s forwards}
+#nxSplash img{width:104px;height:104px;border-radius:26px;animation:nxPop .5s ease}
+#nxSplash .nx-wordmark{font-size:1.7rem}
+#nxSplash .nx-tagline{font-size:.92rem}
+@keyframes nxPop{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes nxSplashOut{to{opacity:0;visibility:hidden}}
+.nx-about{background:linear-gradient(180deg,#16223c,#111a2e);border:1px solid rgba(148,184,255,.16);border-radius:20px;padding:20px;text-align:center;margin-top:14px}
+.nx-about img{width:72px;height:72px;border-radius:18px}
+.nx-about h2{margin:10px 0 4px;font-size:1.25rem}
+.nx-about p{color:var(--nx-muted);font-weight:650;line-height:1.55;font-size:.92rem;margin:8px 0}
+.nx-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.nx-chips span{background:rgba(34,211,165,.12);border:1px solid rgba(34,211,165,.35);color:#7ef0cd;border-radius:999px;padding:6px 12px;font-weight:800;font-size:.8rem}
+.nx-footer{color:var(--nx-muted);text-align:center;font-weight:700;font-size:.82rem;line-height:1.6;padding:18px 10px 6px}
+.nx-footer b{color:var(--nx-green)}
