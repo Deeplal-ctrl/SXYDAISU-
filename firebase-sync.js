@@ -107,7 +107,12 @@ NX.loginName=function(name){
 };
 NX.loginGoogle=function(){
  if(inTG()){
-  alert('Telegram ke andar Google login block hota hai.\n\nUpar naam likh kar login karo — score aur leaderboard save rahega.\n\nGoogle login chahiye to browser me ye link kholo:\nhttps://deeplal-ctrl.github.io/SXYDAISU-/#profile');
+  var url='https://deeplal-ctrl.github.io/SXYDAISU-/#profile';
+  try{
+   var tg=window.Telegram&&window.Telegram.WebApp;
+   if(tg&&tg.openLink){tg.openLink(url);return;}
+  }catch(e){}
+  window.open(url,'_blank');
   return;
  }
  var provider=new firebase.auth.GoogleAuthProvider();
