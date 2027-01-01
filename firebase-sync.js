@@ -9,7 +9,7 @@ try{firebase.initializeApp(firebaseConfig);}catch(e){}
 var auth=firebase.auth(),db=firebase.firestore();
 NX.auth=auth;NX.db=db;
 function fire(){try{document.dispatchEvent(new CustomEvent('nxfb-auth',{detail:{user:NX.user}}));}catch(e){}}
-function inTG(){try{var tg=window.Telegram&&window.Telegram.WebApp;return !!(tg&&tg.initData);}catch(e){return false;}}
+function inTG(){try{var tg=window.Telegram&&window.Telegram.WebApp;if(tg&&(tg.initData||(tg.initDataUnsafe&&tg.initDataUnsafe.user)||(tg.platform&&tg.platform!=='unknown')))return true;var h=location.hash||'',q=location.search||'';return /tgWebAppData|tgWebAppPlatform|tgWebAppVersion/.test(h+q);}catch(e){return false;}}
 NX.inTG=inTG;
 NX.displayName=function(){try{return (NX.user&&NX.user.displayName)||localStorage.getItem('neetxstar_name')||'Aspirant';}catch(e){return 'Aspirant';}};
 NX.loginName=function(name){
@@ -28,11 +28,9 @@ NX.loginName=function(name){
   else alert('Login nahi ho paya.'+((err&&err.message)?'\n'+err.message:''));
  });
 };
-NX.login=function(){
+NX.loginGoogle=function(){
  if(inTG()){
-  var n='';try{n=localStorage.getItem('neetxstar_name')||'';}catch(e){}
-  n=prompt('Apna naam likho — leaderboard me yahi naam dikhega:',n);
-  if(n)NX.loginName(n);
+  alert('Telegram ke andar Google login block hota hai.\n\nUpar naam likh kar login karo — score aur leaderboard save rahega.\n\nGoogle login chahiye to browser me ye link kholo:\nhttps://deeplal-ctrl.github.io/SXYDAISU-/#profile');
   return;
  }
  var provider=new firebase.auth.GoogleAuthProvider();
@@ -49,6 +47,17 @@ NX.login=function(){
   else if(err&&err.message)msg+='\n'+err.message;
   alert(msg);
  });
+};
+NX.login=function(){
+ if(inTG()){
+  var el=document.getElementById('nxName');
+  if(el&&el.value.trim()){NX.loginName(el.value);return;}
+  var n='';try{n=localStorage.getItem('neetxstar_name')||'';}catch(e){}
+  n=prompt('Apna naam likho — leaderboard me yahi naam dikhega:',n);
+  if(n)NX.loginName(n);
+  return;
+ }
+ NX.loginGoogle();
 };
 NX.logout=function(){auth.signOut().catch(function(){});};
 NX.setHiitUnlocked=function(){

@@ -6,20 +6,20 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20270101-2130">
+<meta name="sx-build" content="20270101-2200">
 <script>
 (function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
-var inTG=!!(tg&&tg.initData)||/[#&]tgWebAppData=/.test(location.hash||'');if(!inTG)return;
+var inTG=!!(tg&&(tg.initData||(tg.initDataUnsafe&&tg.initDataUnsafe.user)||(tg.platform&&tg.platform!=='unknown')))||/tgWebAppData|tgWebAppPlatform|tgWebAppVersion/.test((location.hash||'')+(location.search||''));if(!inTG)return;
 document.documentElement.classList.add('tg-app');var u=new URL(location.href);
-if(u.searchParams.get('v')!=='20270101-2130'){var key='sx_build_20270101-2130';var tried=false;
+if(u.searchParams.get('v')!=='20270101-2200'){var key='sx_build_20270101-2200';var tried=false;
 try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
-if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270101-2130');location.replace(u.toString());}}
+if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270101-2200');location.replace(u.toString());}}
 }catch(e){}})();
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="firebase-sync.js"></script>
+<script src="firebase-sync.js?v=20270101-2200"></script>
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
 <title>NEETXSTAR — NEET 2027 Practice</title>
 <meta name="description" content="Free NEET 2027 CBT practice, guess tests, diagram questions and NCERT rapid revision.">
@@ -439,7 +439,7 @@ var weakList=Object.keys(weak).sort(function(x,y){return weak[y]-weak[x];}).slic
 el.innerHTML='<div class="stat-grid"><div class="stat"><b>'+a.length+'</b><span>Tests</span></div><div class="stat"><b>'+Math.round(best)+'%</b><span>Best score</span></div><div class="stat"><b>'+Math.round(avg)+'%</b><span>Avg accuracy</span></div></div>'
 +(weakList.length?'<h1 class="page">Weak chapters</h1><div class="rows" style="margin-bottom:16px">'+weakList.map(function(c){return '<div class="hist-row"><div><b>'+escH(c)+'</b><small>Galat + skipped: '+weak[c]+'</small></div><a class="sbtn" href="#practice">Practice</a></div>';}).join('')+'</div>':'')
 +'<h1 class="page">Test history</h1>'+a.map(function(r){return '<div class="hist-row"><div><b>'+escH(r.test)+'</b><small>'+fmtDate(r.date)+' · Correct '+r.cor+' · Wrong '+r.wr+' · Skipped '+r.sk+'</small></div><div style="text-align:right"><b>'+r.score+' / '+r.max+'</b><small>Accuracy '+r.acc+'%</small></div></div>';}).join('')
-+'<p class="about">'+((window.NXFB&&NXFB.user)?'Login hai — score cloud me save hota hai, dusre phone par bhi dikhega ✓':'Login karne par score cloud me save hoga aur dusre phone par bhi dikhega. Profile me jaakar Google login karo.')+'</p>';}
++'<p class="about">'+((window.NXFB&&NXFB.user)?'Login hai — score cloud me save hota hai, dusre phone par bhi dikhega ✓':'Login karne par score cloud me save hoga aur dusre phone par bhi dikhega. Profile me jaakar naam se login karo.')+'</p>';}
 function renderCommunity(){var el=document.getElementById('communityBody');if(!el)return;var a=getResults();
 var links='<div class="rows" style="margin-top:14px"><a class="row" href="https://t.me/NEETXSTAR" target="_blank" rel="noopener"><span class="rt"><b>Discussions — NEETXSTAR</b><span>Telegram channel par join karo</span></span><span class="chev">›</span></a>'
 +'<button class="row" onclick="shareApp()"><span class="rt"><b>Share App</b><span>Dost ko bhejo</span></span><span class="chev">›</span></button></div>';
@@ -457,7 +457,9 @@ var best=a.slice().sort(function(x,y){return (y.max?y.score/y.max:0)-(x.max?x.sc
 el.innerHTML='<h1 class="page">Leaderboard</h1>'
 +(best.length?best.map(function(r,i){return '<div class="hist-row"><div><b>#'+(i+1)+' '+escH(r.test)+'</b><small>'+fmtDate(r.date)+'</small></div><b>'+r.score+' / '+r.max+'</b></div>';}).join(''):'<div class="empty-box">Abhi tumhara koi score nahi hai.<br>Pehla test do, tumhare best scores yahan dikhenge.</div>')
 +'<p class="about">Upar wale sirf tumhare is phone ke best scores hain. Sab students wali asli leaderboard dekhne ke liye login karo.</p>'
-+'<button class="big-btn" onclick="NXFB.login()">'+((window.NXFB&&NXFB.inTG&&NXFB.inTG())?'Naam likh kar Login karo':'Google se Login karo')+'</button>'+links;}
++'<input id="nxNameC" placeholder="Apna naam likho" maxlength="40" autocomplete="name" value="'+escH(savedName())+'" onkeydown="if(event.key===\'Enter\')NXFB.loginName(this.value)" style="width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line,#334155);background:transparent;color:inherit;font-size:16px;margin:8px 0">'
++'<button class="big-btn" onclick="NXFB.loginName(document.getElementById(\'nxNameC\').value)">Naam likh kar Login karo</button>'
++'<button class="ghost-btn" onclick="(NXFB.loginGoogle||NXFB.login)()">Google se Login karo (browser ke liye)</button>'+links;}
 async function shareApp(){var u='https://t.me/Neet_store_bot/neetxstar';
 if(navigator.share){try{await navigator.share({title:'NEETXSTAR — NEET 2027',url:u});}catch(e){}}
 else{try{await navigator.clipboard.writeText(u);alert('Link copied');}catch(e){}}}
@@ -465,6 +467,7 @@ function adsStatus(){try{var t=new Date();var stamp=t.getFullYear()+'-'+(t.getMo
 if(localStorage.getItem('neetxstar_ads_verified')===stamp)return 'Aaj verified ✓ (3 ads complete)';
 if(localStorage.getItem('neetxstar_joined_v1')==='1')return 'Telegram join gate complete ✓';
 return 'Mini App me 3 ads dekhne par daily verify hota hai';}catch(e){return '—';}}
+function savedName(){try{return localStorage.getItem('neetxstar_name')||'';}catch(e){return '';}}
 function renderProfile(){var el=document.getElementById('profileBody');if(!el)return;var a=getResults();
 var light=document.body.classList.contains('light');
 var u=(window.NXFB&&NXFB.user)?NXFB.user:null;
@@ -472,11 +475,10 @@ var account=u
  ?'<div class="row">'+(u.photoURL?'<img src="'+escH(u.photoURL)+'" alt="" style="width:44px;height:44px;border-radius:50%;flex:0 0 auto">':'<span class="avatar" style="width:44px;height:44px">N</span>')+'<span class="rt"><b>'+escH(u.displayName||(window.NXFB?NXFB.displayName():'Aspirant'))+'</b><span>'+escH(u.email||'')+' · Score cloud me save hota hai ✓</span></span></div>'
   +'<button class="row" onclick="NXFB.logout()"><span class="num" style="margin:0;color:#fb7185">⏻</span><span class="rt"><b>Logout</b><span>Is phone se sign out karo</span></span><span class="chev">›</span></button>'
  :'<div class="row"><span class="avatar" style="width:44px;height:44px">N</span><span class="rt"><b>Hello, Aspirant</b><span>Login karne par score, leaderboard aur HIIT unlock save rahega</span></span></div>'
-  +((window.NXFB&&NXFB.inTG&&NXFB.inTG())
-   ?'<input id="nxName" placeholder="Apna naam likho" maxlength="40" style="width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line,#334155);background:transparent;color:inherit;font-size:16px;margin:8px 0">'
-    +'<button class="big-btn" onclick="NXFB.loginName(document.getElementById(\'nxName\').value)">Naam likh kar Login karo</button>'
-    +'<p class="about">Telegram ke andar Google login nahi chalta, isliye naam se login karo — score aur leaderboard save rahega.</p>'
-   :'<button class="big-btn" onclick="NXFB.login()">Google se Login karo</button>');
+  +'<input id="nxName" placeholder="Apna naam likho" maxlength="40" autocomplete="name" value="'+escH(savedName())+'" onkeydown="if(event.key===\'Enter\')NXFB.loginName(this.value)" style="width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line,#334155);background:transparent;color:inherit;font-size:16px;margin:8px 0">'
+  +'<button class="big-btn" onclick="NXFB.loginName(document.getElementById(\'nxName\').value)">Naam likh kar Login karo</button>'
+  +'<button class="ghost-btn" onclick="(NXFB.loginGoogle||NXFB.login)()">Google se Login karo (browser ke liye)</button>'
+  +'<p class="about">Telegram ke andar naam se login karo — score aur leaderboard save rahega. Google login browser me chalta hai.</p>';
 el.innerHTML='<div class="rows">'+account
 +'<div class="row"><span class="num" style="margin:0">✓</span><span class="rt"><b>Verification status</b><span>'+adsStatus()+'</span></span></div>'
 +'<button class="row" onclick="toggleTheme()"><span class="num" style="margin:0">◐</span><span class="rt"><b>Theme</b><span>Abhi '+(light?'Light':'Dark')+' hai — badalne ke liye tap karo</span></span><span class="chev">›</span></button>'
