@@ -2,7 +2,32 @@
    Public web config (safe to expose; security is via Firestore rules). */
 (function(){
 var firebaseConfig={apiKey:"AIzaSyAQtOSVQB_mMbKSgAQlCebHdQeg0vXUbvs",authDomain:"neetxstarr.firebaseapp.com",projectId:"neetxstarr",storageBucket:"neetxstarr.firebasestorage.app",messagingSenderId:"37499330461",appId:"1:37499330461:web:c9b8ea3cf32f64010ed974",measurementId:"G-QDK60WFRFV"};
-var NX={user:null,ready:false,hiitCloud:false};
+var NX={user:null,ready:false,hiitCloud:false,hiitUid:null};
+/* Legacy global HIIT flags leaked unlock across accounts on same phone: purge them. */
+try{localStorage.removeItem('neetxstar_hiit_cloud');localStorage.removeItem('neetxstar_hiit_unlocked');}catch(e){}
+function hiitStamp(){var t=new Date();return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();}
+function cloudKey(uid){return 'neetxstar_hiit_cloud_'+uid;}
+function dailyKey(uid){return 'neetxstar_hiit_unlocked_'+(uid||'guest');}
+function clearHiitSession(){NX.hiitCloud=false;NX.hiitUid=null;try{localStorage.removeItem('neetxstar_hiit_cloud');localStorage.removeItem('neetxstar_hiit_unlocked');}catch(e){}}
+/* Unlock is per-account: logged-in user needs unlock for THEIR uid (cloud or password entered while that uid was logged in). Guest daily unlock never counts after login. */
+NX.isHiitUnlocked=function(){
+ try{
+  if(NX.user&&NX.user.uid){
+   if(NX.hiitCloud&&NX.hiitUid===NX.user.uid)return true;
+   if(localStorage.getItem(cloudKey(NX.user.uid))==='1')return true;
+   return localStorage.getItem(dailyKey(NX.user.uid))===hiitStamp();
+  }
+  if(!NX.ready)return false;
+  return localStorage.getItem(dailyKey(null))===hiitStamp();
+ }catch(e){return false;}
+};
+NX.markHiitUnlocked=function(){
+ try{
+  if(NX.user&&NX.user.uid){localStorage.setItem(dailyKey(NX.user.uid),hiitStamp());}
+  else if(NX.ready){localStorage.setItem(dailyKey(null),hiitStamp());}
+ }catch(e){}
+ NX.setHiitUnlocked();
+};
 window.NXFB=NX;
 if(!window.firebase||!firebase.initializeApp){console.warn('Firebase SDK load nahi hua');return;}
 try{firebase.initializeApp(firebaseConfig);}catch(e){}
@@ -15,8 +40,14 @@ NX.displayName=function(){try{return (NX.user&&NX.user.displayName)||localStorag
 NX.loginName=function(name){
  name=(name||'').trim().slice(0,40);
  if(!name){alert('Pehle apna naam likho.');return;}
+ var prevName='';try{prevName=localStorage.getItem('neetxstar_name')||'';}catch(e){}
  try{localStorage.setItem('neetxstar_name',name);}catch(e){}
- auth.signInAnonymously().then(function(cred){
+ /* New name on same phone = new account: sign out old anonymous session first,
+    otherwise Firebase reuses the same uid and its HIIT unlock leaks to the new name. */
+ var start=(NX.user&&NX.user.isAnonymous&&prevName&&prevName!==name)
+  ? auth.signOut().then(function(){clearHiitSession();return auth.signInAnonymously();})
+  : auth.signInAnonymously();
+ start.then(function(cred){
   var u=cred.user;
   db.collection('users').doc(u.uid).set({name:name,anonymous:true,lastLogin:new Date().toISOString()},{merge:true}).catch(function(){});
   db.collection('leaderboard').doc(u.uid).set({name:name},{merge:true}).catch(function(){});
@@ -59,11 +90,11 @@ NX.login=function(){
  }
  NX.loginGoogle();
 };
-NX.logout=function(){auth.signOut().catch(function(){});};
+NX.logout=function(){clearHiitSession();auth.signOut().catch(function(){});};
 NX.setHiitUnlocked=function(){
- if(!NX.user)return;
- NX.hiitCloud=true;
- try{localStorage.setItem('neetxstar_hiit_cloud','1');}catch(e){}
+ if(!NX.user||!NX.user.uid)return;
+ NX.hiitCloud=true;NX.hiitUid=NX.user.uid;
+ try{localStorage.setItem(cloudKey(NX.user.uid),'1');localStorage.removeItem('neetxstar_hiit_cloud');}catch(e){}
  db.collection('users').doc(NX.user.uid).set({hiitUnlocked:true,hiitUnlockedAt:new Date().toISOString()},{merge:true}).catch(function(){});
 };
 NX.saveResultCloud=function(r){
@@ -98,22 +129,29 @@ function mergeCloudResults(uid){
  }).catch(function(e){console.warn('cloud results load fail',e);});
 }
 auth.getRedirectResult().catch(function(){});
+var lastUid=null;
 auth.onAuthStateChanged(function(user){
+ var uid=user?user.uid:null;
+ if(uid!==lastUid){clearHiitSession();lastUid=uid;}
  NX.user=user;NX.ready=true;
  if(user){
   var ref=db.collection('users').doc(user.uid);
   ref.set({name:NX.displayName(),email:user.email||'',photo:user.photoURL||'',anonymous:!!user.isAnonymous,lastLogin:new Date().toISOString()},{merge:true}).catch(function(){});
   ref.get().then(function(snap){
+   if(!NX.user||NX.user.uid!==user.uid)return;
    if(snap.exists&&snap.data().hiitUnlocked){
-    NX.hiitCloud=true;
-    try{localStorage.setItem('neetxstar_hiit_cloud','1');}catch(e){}
-    fire();
+    NX.hiitCloud=true;NX.hiitUid=user.uid;
+    try{localStorage.setItem(cloudKey(user.uid),'1');}catch(e){}
+   }else if(NX.hiitUid!==user.uid){
+    /* This account never unlocked: make sure no stale per-uid cloud flag counts. */
+    NX.hiitCloud=false;
+    try{localStorage.removeItem(cloudKey(user.uid));}catch(e){}
    }
+   fire();
   }).catch(function(){});
   mergeCloudResults(user.uid);
  }else{
-  NX.hiitCloud=false;
-  try{localStorage.removeItem('neetxstar_hiit_cloud');}catch(e){}
+  clearHiitSession();
  }
  fire();
 });
