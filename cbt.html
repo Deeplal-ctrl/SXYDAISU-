@@ -6,9 +6,9 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20270101-1400">
+<meta name="sx-build" content="20270101-1500">
 <script>
-/* sx-build 20270101-1400 : Telegram Mini App early detect + cache-bust */
+/* sx-build 20270101-1500 : Telegram Mini App early detect + cache-bust */
 (function(){
  try{
   var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
@@ -16,12 +16,12 @@
   if(!inTG) return;
   document.documentElement.classList.add('tg-app');
   var u=new URL(location.href);
-  if(u.searchParams.get('v')!=='20270101-1400'){
-    var key='sx_build_20270101-1400';
+  if(u.searchParams.get('v')!=='20270101-1500'){
+    var key='sx_build_20270101-1500';
     var tried=false; try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
     if(!tried){
       try{sessionStorage.setItem(key,'1');}catch(e){}
-      u.searchParams.set('v','20270101-1400');
+      u.searchParams.set('v','20270101-1500');
       location.replace(u.toString());
     }
   }
@@ -101,7 +101,7 @@ html,body{height:auto!important;min-height:100%}
 body:not(.tg-locked){overflow-y:auto!important}
 @media(max-width:768px){.bottom-nav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;transform:none!important;margin:0!important}}
 
-/* ===== TG Mini App aggressive layout fix sx-build 20270101-1400 ===== */
+/* ===== TG Mini App aggressive layout fix sx-build 20270101-1500 ===== */
 html.tg-app,html.tg-app body{height:auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;transform:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
 html.tg-app .reveal{opacity:1!important;transform:none!important;transition:none!important}
 html.tg-app .bottom-nav{display:none!important}
@@ -171,7 +171,7 @@ const PRODUCTS={
  "tier1-1024":{title:"AIR-1 Guess CBT — Tier 1 (1,024)",sub:"16 highest-weightage Biology chapters · predicted practice with why-guessed reasons",grand:90,chapter:32},
  "tier2-1056":{title:"Tier-2 Guess CBT — 1,056",sub:"High-factual Biology chapters · examples, diagrams and NCERT exceptions",grand:90,chapter:32},
  "air1-180":{title:"AIR-1 Guess Paper — 180",sub:"One fixed Biology paper · 180 questions · 720 marks · Easy 54 / Medium 72 / Hard 54",fixed:true},
- "chemistry-180":{title:"Chemistry 180/180 — 3,600",sub:"20 chapters · 180 questions each · Easy/Medium/Hard/Advance · Hard work beats talent",grand:45,chapter:45,diff:true},
+ "chemistry-180":{title:"Chemistry 180/180 — 5,850",sub:"High-weightage chapters extra · Grand Mock format: Single 27 · Statement I & II 4 · Multi-Statement 7 · Assertion–Reason 1 · Match 6 · Hard work beats talent",grand:45,chapter:45,diff:true,chemFormat:true},
  "ioc-1120":{title:"IOC Guess CBT — 1,120",sub:"Inorganic Chemistry · Medium + Hard only · 7 chapters",grand:45,chapter:40},
  "diagram-640":{title:"Biology Diagram CBT — 640",sub:"Whole-Biology diagram questions with exact NCERT textbook figures · Medium + Hard · 32 chapters · Figures: NCERT",grand:90,chapter:20},
  "biology-diagram-all":{title:"Biology Diagram — All Diagrams (1,037)",sub:"Whole Biology diagram questions with exact NCERT textbook figures · 640 + 384 + 13 NEET PYQ · detailed explanations · Figures: NCERT",grand:90,chapter:32,pyqPool:true},
@@ -196,11 +196,20 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const balanced=(pool,n)=>{const by={};pool.forEach(q=>{(by[q.c]=by[q.c]||[]).push(q)});Object.values(by).forEach(v=>v.sort(()=>Math.random()-.5));
+
+const CHEM_W={"Coordination Compounds":16,"Aldehydes, Ketones and Carboxylic Acids":13,"Chemical Bonding and Molecular Structure":12,"Hydrocarbons":12,"The p-Block Elements":9,"The d- and f-Block Elements":9,"Chemical Kinetics":9,"Thermodynamics":9,"Amines":8,"Haloalkanes and Haloarenes":8,"Some Basic Concepts of Chemistry":8,"Equilibrium":8,"Electrochemistry":7,"Structure of Atom":7,"Solutions":7,"Classification of Elements and Periodicity in Properties":7,"Biomolecules":6,"Organic Chemistry – Some Basic Principles and Techniques":5,"Alcohols, Phenols and Ethers":5,"Redox Reactions":5};
+const CHEM_FMT={single:27,statement12:4,multi:7,assertion:1,match:6};
+function chemGrandMock(){const used=new Set(),out=[];
+ for(const [f,n] of Object.entries(CHEM_FMT)){let pool=DATA.filter(q=>q.f===f&&!used.has(q));
+  for(let k=0;k<n&&pool.length;k++){const tot=pool.reduce((a,q)=>a+(CHEM_W[q.c]||5),0);let r=Math.random()*tot,pick=pool[pool.length-1];
+   for(const q of pool){r-=(CHEM_W[q.c]||5);if(r<=0){pick=q;break}}
+   used.add(pick);out.push(pick);pool=pool.filter(q=>q!==pick)}}
+ return shuffle(out)}
  const keys=shuffle(Object.keys(by)),out=[];let i=0;while(out.length<n&&keys.some(k=>by[k].length)){const k=keys[i++%keys.length];if(by[k].length)out.push(by[k].pop())}return shuffle(out)};
 
 window.NCERT_IMG=window.NCERT_IMG||{};const imgGroupsLoaded={},imgGroupsLoading={};
 function loadImgGroup(g){if(g==null||imgGroupsLoaded[g])return Promise.resolve();if(imgGroupsLoading[g])return imgGroupsLoading[g];
- imgGroupsLoading[g]=new Promise(res=>{const sc=document.createElement("script");sc.src="data/ncert-img/g"+g+".js?v=20270101-1400";sc.onload=()=>{imgGroupsLoaded[g]=1;res()};sc.onerror=()=>res();document.body.appendChild(sc)});return imgGroupsLoading[g]}
+ imgGroupsLoading[g]=new Promise(res=>{const sc=document.createElement("script");sc.src="data/ncert-img/g"+g+".js?v=20270101-1500";sc.onload=()=>{imgGroupsLoaded[g]=1;res()};sc.onerror=()=>res();document.body.appendChild(sc)});return imgGroupsLoading[g]}
 function diagramHTML(q){if(q.img&&String(q.img).indexOf("data:")===0)return `<div class="diagram" onclick="this.classList.toggle('zoom')"><img src="${q.img}" alt="Figure" style="max-width:100%;height:auto;max-height:380px"></div>`;
  if(q.img){const uri=window.NCERT_IMG[q.img];if(uri)return `<div class="diagram" onclick="this.classList.toggle('zoom')"><img src="${uri}" alt="NCERT figure" style="max-width:100%;height:auto;max-height:380px"></div><p class="muted" style="font-size:.78rem;margin:2px 0 8px">${esc(q.fig||"NCERT textbook figure")} · Source: NCERT Biology textbook · tg@NEETXSTAR</p>`;
   loadImgGroup(q.ig).then(()=>{if(!$("exam").classList.contains("hidden"))showQ();if(!$("result").classList.contains("hidden"))renderReview()});
@@ -226,11 +235,12 @@ function initHome(){
   if(cfg.paper){chapters.forEach(function(c){var pool=DATA.filter(function(q){return q.c===c;});
    h+='<button class="mode" onclick="startSubject(\''+c+'\')"><b>📚 '+c+' Test</b><span>'+pool.length+' questions · '+pool.length+' minutes · '+(pool.length*4)+' marks</span></button>';});}
  }else{
-  h+=`<button class="mode" onclick="startTest(balanced(DATA,${cfg.grand}),${cfg.diff?cfg.grand*60:cfg.grand*30})"><b>🏁 Grand Mock</b><span>${cfg.grand} balanced questions · ${cfg.diff?cfg.grand:cfg.grand/2} minutes · ${cfg.grand*4} marks</span></button>
-      <button class="mode" onclick="document.getElementById('chapterBox').classList.toggle('hidden')"><b>📚 Chapter Test</b><span>Pick any of ${chapters.length} chapters · ${cfg.chapter} questions · ${cfg.chapter/2} minutes</span></button>`;
+  h+=cfg.chemFormat?`<button class="mode" onclick="startTest(chemGrandMock(),45*60)"><b>🏁 Grand Mock — NTA Format 45</b><span>Single 27 · Statement I &amp; II 4 · Multi-Statement 7 · Assertion–Reason 1 · Match 6 · 45 minutes · 180 marks · high-weightage chapters zyada</span></button>`
+      :`<button class="mode" onclick="startTest(balanced(DATA,${cfg.grand}),${cfg.diff?cfg.grand*60:cfg.grand*30})"><b>🏁 Grand Mock</b><span>${cfg.grand} balanced questions · ${cfg.diff?cfg.grand:cfg.grand/2} minutes · ${cfg.grand*4} marks</span></button>`;
+  h+=`<button class="mode" onclick="document.getElementById('chapterBox').classList.toggle('hidden')"><b>📚 Chapter Test</b><span>Pick any of ${chapters.length} chapters · ${cfg.chapter} questions · ${cfg.chapter/2} minutes</span></button>`;
   if(cfg.diff){["Easy","Medium","Hard","Advance"].forEach(function(dd){var pool=DATA.filter(function(q){return q.d===dd});
    h+='<button class="mode" onclick="startTest(balanced(DATA.filter(function(q){return q.d===\''+dd+'\'}),45),45*60)"><b>'+dd+' Practice</b><span>45 questions · 45 minutes · '+pool.length+' in bank · 180 marks</span></button>';});
-   h+='<button class="mode" onclick="startTest(balanced(DATA,45),45*30)"><b>⚡ Speed Mock — 45</b><span>45 questions · 22:30 · 30 seconds per question · 180 marks</span></button>';}
+   h+=cfg.chemFormat?'<button class="mode" onclick="startTest(chemGrandMock(),45*30)"><b>⚡ Speed Mock — NTA Format 45</b><span>Single 27 · Statement I &amp; II 4 · Multi 7 · Assertion 1 · Match 6 · 22:30 · 180 marks</span></button>':'<button class="mode" onclick="startTest(balanced(DATA,45),45*30)"><b>⚡ Speed Mock — 45</b><span>45 questions · 22:30 · 30 seconds per question · 180 marks</span></button>';}
   const med=DATA.filter(q=>q.d==="Medium"),hard=DATA.filter(q=>q.d==="Hard");
   if(med.length&&hard.length){
    h+=`<button class="mode" onclick="startTest(balanced(DATA.filter(q=>q.d==='Medium'),45),45*30)"><b>🟢 Medium Practice</b><span>45 questions · 22:30 · ${med.length} in bank</span></button>
