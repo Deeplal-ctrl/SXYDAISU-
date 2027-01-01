@@ -6,22 +6,22 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20270102-0500">
+<meta name="sx-build" content="20270102-0600">
 <script>
 (function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
 var inTG=!!(tg&&(tg.initData||(tg.initDataUnsafe&&tg.initDataUnsafe.user)||(tg.platform&&tg.platform!=='unknown')))||/tgWebAppData|tgWebAppPlatform|tgWebAppVersion/.test((location.hash||'')+(location.search||''));if(!inTG)return;
 document.documentElement.classList.add('tg-app');var u=new URL(location.href);
-if(u.searchParams.get('v')!=='20270102-0500'){var key='sx_build_20270102-0500';var tried=false;
+if(u.searchParams.get('v')!=='20270102-0600'){var key='sx_build_20270102-0600';var tried=false;
 try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
-if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270102-0500');location.replace(u.toString());}}
+if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270102-0600');location.replace(u.toString());}}
 }catch(e){}})();
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="xp-system.js?v=20270102-0500"></script>
-<script src="firebase-sync.js?v=20270102-0500"></script>
-<script src="login-gate.js?v=20270102-0500"></script>
+<script src="xp-system.js?v=20270102-0600"></script>
+<script src="firebase-sync.js?v=20270102-0600"></script>
+<script src="login-gate.js?v=20270102-0600"></script>
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
 <title>NEETXSTAR — NEET 2027 Practice</title>
 <meta name="description" content="Free NEET 2027 CBT practice, guess tests, diagram questions and NCERT rapid revision.">
@@ -305,6 +305,7 @@ var ITEMS=[
 {id:'sarvam',view:'mock',cat:'neettest',icon:'paper',color:'#2dd4bf',name:'Sarvam Test Series',sub:'180 Q · 720 marks',type:'series',child:'abhyaas'},
 {id:'abhyaas',view:'mock',cat:'neettest',icon:'paper',color:'#34d399',name:'Abhyaas Test Series',sub:'1 test · 180 Q · 720 marks',type:'series',child:'abhyaas-minor-1',hidden:true},
 {id:'abhyaas-minor-1',view:'mock',cat:'neettest',icon:'paper',color:'#34d399',name:'Minor Test-1',sub:'20-12-2026 · 180 Q · 720 marks',chips:['180 questions','720 marks','180 minutes'],bullets:['Physics 45 · Chemistry 45 · Biology 90','Exam mode 180 min / Speed 90 min','Subject-wise result + explained review'],link:'cbt.html?test=abhyaas-minor-1',hidden:true},
+{id:'pyq-nichod',view:'study',cat:'biology pyq revision',icon:'target',color:'#facc15',name:'Biology PYQ Nichod',sub:'940 PYQs · NCERT nichod',chips:['940 Biology PYQs','2017–2026','Chapter-wise'],bullets:['Har PYQ ka NCERT topic + nichod','Trap point + neighbour point','Weak / bookmark list'],link:'nichod.html'},
 {id:'diagram-explained',view:'study',cat:'biology revision diagram',icon:'eye',color:'#34d399',name:'Biology Diagram Explained',sub:'320 diagrams · exact NCERT figures · points only',chips:['320 diagrams','32 chapters','Point-wise explanation'],bullets:['Exact NCERT textbook figure + labelled parts function','Important points + NEET trap points','Questions nahi, sirf explanation'],link:'diagram.html'},
 {id:'recall',view:'revision',cat:'chemistry revision',icon:'bolt',color:'#2dd4bf',name:'IOC Line Recall',sub:'1,400 flashcards',chips:['1,400 cards','7 chapters','200 per chapter'],bullets:['Every NCERT IOC line as a card','Tap reveal + weak list','Shuffle sprint + marathon'],link:'cbt.html?test=ioc-recall'},
 {id:'flash',view:'revision',cat:'chemistry revision',icon:'card',color:'#facc15',name:'IOC Flashcards',sub:'30 demo cards',chips:['30 cards','Tap to reveal'],bullets:['Quick daily recall','Yaad tha / Nahi aaya marking'],type:'flash'},
@@ -345,8 +346,8 @@ function rowHTML(i){return '<button class="row" data-cat="'+i.cat+'" data-open="
 function rowsFor(ids){return ids.map(function(id){return byId[id];}).filter(Boolean).map(rowHTML).join('');}
 function groupHTML(label,ids){return '<div class="group-label">'+label+'</div>'+rowsFor(ids);}
 function renderLists(){
-document.getElementById('tiles').innerHTML=['bio-hiit','bio-neighbour','chem180','pyq','biology','air1'].map(function(id){return byId[id];}).filter(Boolean).map(tileHTML).join('');
-document.getElementById('studyRows').innerHTML=groupHTML('PYQ Papers',['pyq'])+groupHTML('Notes & Diagrams',['diagram-explained'])+groupHTML('Plan & PDF',['plan']);
+document.getElementById('tiles').innerHTML=['bio-hiit','bio-neighbour','pyq-nichod','chem180','pyq','biology','air1'].map(function(id){return byId[id];}).filter(Boolean).map(tileHTML).join('');
+document.getElementById('studyRows').innerHTML=groupHTML('PYQ Papers',['pyq','pyq-nichod'])+groupHTML('Notes & Diagrams',['diagram-explained'])+groupHTML('Plan & PDF',['plan']);
 document.getElementById('practiceRows').innerHTML=groupHTML('Biology Practice',['biology','deep','tier1','tier2','bio-neighbour'])+groupHTML('Chemistry Practice',['chem180','ioc'])+groupHTML('Diagram Practice',['diagram','diagram-all'])+groupHTML('Try First',['demo']);
 document.getElementById('mockRows').innerHTML=groupHTML('Daily HIIT',['bio-hiit'])+groupHTML('Full Papers',['air1','pyq'])+groupHTML('Institute Tests',['aakash','pw','newlight','allen','sarvam']);
 document.getElementById('revisionRows').innerHTML=groupHTML('Flashcards & Recall',['flash','recall'])+groupHTML('Revision Planner',['planner']);
