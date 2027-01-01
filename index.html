@@ -6,16 +6,20 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20270101-2015">
+<meta name="sx-build" content="20270101-2100">
 <script>
 (function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
 var inTG=!!(tg&&tg.initData)||/[#&]tgWebAppData=/.test(location.hash||'');if(!inTG)return;
 document.documentElement.classList.add('tg-app');var u=new URL(location.href);
-if(u.searchParams.get('v')!=='20270101-2015'){var key='sx_build_20270101-2015';var tried=false;
+if(u.searchParams.get('v')!=='20270101-2100'){var key='sx_build_20270101-2100';var tried=false;
 try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
-if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270101-2015');location.replace(u.toString());}}
+if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270101-2100');location.replace(u.toString());}}
 }catch(e){}})();
 </script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-sync.js"></script>
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
 <title>NEETXSTAR — NEET 2027 Practice</title>
 <meta name="description" content="Free NEET 2027 CBT practice, guess tests, diagram questions and NCERT rapid revision.">
@@ -283,7 +287,7 @@ var byId={};ITEMS.forEach(function(i){byId[i.id]=i;});
 /* ===== Biology HIIT password lock (client-side) ===== */
 var HIIT_LOCKED={'bio-hiit':1,'bio-hiit-1':1,'bio-hiit-2':1,'bio-hiit-3':1,'bio-hiit-4':1,'bio-hiit-5':1,'bio-hiit-6':1,'bio-hiit-7':1};
 function hiitStamp(){var t=new Date();return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();}
-function hiitUnlocked(){try{return localStorage.getItem('neetxstar_hiit_unlocked')===hiitStamp();}catch(e){return false;}}
+function hiitUnlocked(){try{return localStorage.getItem('neetxstar_hiit_cloud')==='1'||(window.NXFB&&NXFB.hiitCloud)||localStorage.getItem('neetxstar_hiit_unlocked')===hiitStamp();}catch(e){return false;}}
 function hiitHash(x){var h=5381;for(var i=0;i<x.length;i++){h=((h*33)^x.charCodeAt(i))>>>0;}return h;}
 var hiitPending=null;
 function askHiitPassword(cb){
@@ -298,7 +302,7 @@ function closeHiitGate(){document.getElementById('hiitGate').classList.remove('o
 function submitHiitPassword(){
  var inp=document.getElementById('hiitPass');
  if(hiitHash(inp.value.trim())===2348995421){
-   try{localStorage.setItem('neetxstar_hiit_unlocked',hiitStamp());}catch(e){}
+   try{localStorage.setItem('neetxstar_hiit_unlocked',hiitStamp());}catch(e){} if(window.NXFB)NXFB.setHiitUnlocked();
    var cb=hiitPending;closeHiitGate();renderLists();
    if(cb)cb();
  }else{
@@ -420,7 +424,7 @@ r.innerHTML='<h3 style="text-align:center">Score: '+score+' / 80</h3><p style="t
 
 /* analytics / community / profile / planner (localStorage only, no fake data) */
 function getResults(){try{return JSON.parse(localStorage.getItem('neetxstar_results_v1')||'[]');}catch(e){return[];}}
-function saveResult(r){try{var a=getResults();r.date=new Date().toISOString();a.unshift(r);localStorage.setItem('neetxstar_results_v1',JSON.stringify(a.slice(0,100)));}catch(e){}}
+function saveResult(r){try{var a=getResults();r.date=new Date().toISOString();a.unshift(r);localStorage.setItem('neetxstar_results_v1',JSON.stringify(a.slice(0,100)));}catch(e){} if(window.NXFB)NXFB.saveResultCloud(r);}
 function escH(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function fmtDate(d){try{return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' '+new Date(d).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});}catch(e){return '';}}
 function renderLast(){var el=document.getElementById('lastScore');if(!el)return;var a=getResults();
@@ -435,14 +439,25 @@ var weakList=Object.keys(weak).sort(function(x,y){return weak[y]-weak[x];}).slic
 el.innerHTML='<div class="stat-grid"><div class="stat"><b>'+a.length+'</b><span>Tests</span></div><div class="stat"><b>'+Math.round(best)+'%</b><span>Best score</span></div><div class="stat"><b>'+Math.round(avg)+'%</b><span>Avg accuracy</span></div></div>'
 +(weakList.length?'<h1 class="page">Weak chapters</h1><div class="rows" style="margin-bottom:16px">'+weakList.map(function(c){return '<div class="hist-row"><div><b>'+escH(c)+'</b><small>Galat + skipped: '+weak[c]+'</small></div><a class="sbtn" href="#practice">Practice</a></div>';}).join('')+'</div>':'')
 +'<h1 class="page">Test history</h1>'+a.map(function(r){return '<div class="hist-row"><div><b>'+escH(r.test)+'</b><small>'+fmtDate(r.date)+' · Correct '+r.cor+' · Wrong '+r.wr+' · Skipped '+r.sk+'</small></div><div style="text-align:right"><b>'+r.score+' / '+r.max+'</b><small>Accuracy '+r.acc+'%</small></div></div>';}).join('')
-+'<p class="about">Ye data sirf is phone par save hai. Dusre phone par nahi dikhega.</p>';}
++'<p class="about">'+((window.NXFB&&NXFB.user)?'Login hai — score cloud me save hota hai, dusre phone par bhi dikhega ✓':'Login karne par score cloud me save hoga aur dusre phone par bhi dikhega. Profile me jaakar Google login karo.')+'</p>';}
 function renderCommunity(){var el=document.getElementById('communityBody');if(!el)return;var a=getResults();
+var links='<div class="rows" style="margin-top:14px"><a class="row" href="https://t.me/NEETXSTAR" target="_blank" rel="noopener"><span class="rt"><b>Discussions — NEETXSTAR</b><span>Telegram channel par join karo</span></span><span class="chev">›</span></a>'
++'<button class="row" onclick="shareApp()"><span class="rt"><b>Share App</b><span>Dost ko bhejo</span></span><span class="chev">›</span></button></div>';
+if(window.NXFB&&NXFB.user){
+ el.innerHTML='<h1 class="page">Leaderboard — sab students</h1><div id="lbBody"><div class="empty-box">Leaderboard load ho raha hai…</div></div>'+links;
+ NXFB.loadLeaderboard(function(err,rows){
+  var b=document.getElementById('lbBody');if(!b)return;
+  if(err||!rows.length){b.innerHTML='<div class="empty-box">Abhi leaderboard me koi score nahi hai.<br>Pehla test do — tumhara naam sabse upar aayega 🏆</div>';return;}
+  b.innerHTML=rows.map(function(r,i){return '<div class="hist-row"><div><b>#'+(i+1)+' '+escH(r.name||'Aspirant')+'</b><small>'+escH(r.bestTest||'')+' · '+((r.testsCount||0))+' tests</small></div><div style="text-align:right"><b>'+(r.bestScore||0)+' / '+(r.bestMax||0)+'</b><small>'+(r.bestPct||0)+'% best</small></div></div>';}).join('')
+  +'<p class="about">Ye asli leaderboard hai — sab logged-in students ke best scores. Test dene par tumhara score apne aap update hoga.</p>';
+ });
+ return;
+}
 var best=a.slice().sort(function(x,y){return (y.max?y.score/y.max:0)-(x.max?x.score/x.max:0);}).slice(0,5);
 el.innerHTML='<h1 class="page">Leaderboard</h1>'
 +(best.length?best.map(function(r,i){return '<div class="hist-row"><div><b>#'+(i+1)+' '+escH(r.test)+'</b><small>'+fmtDate(r.date)+'</small></div><b>'+r.score+' / '+r.max+'</b></div>';}).join(''):'<div class="empty-box">Abhi tumhara koi score nahi hai.<br>Pehla test do, tumhare best scores yahan dikhenge.</div>')
-+'<p class="about">Upar wale sirf tumhare is phone ke best scores hain. Sab students wali asli leaderboard ke liye backend chahiye — wo abhi coming soon hai.</p>'
-+'<div class="rows" style="margin-top:14px"><a class="row" href="https://t.me/NEETXSTAR" target="_blank" rel="noopener"><span class="ic" style="--ic:#38bdf8"><svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></span><span class="rt"><b>Discussions — NEETXSTAR</b><span>Telegram channel par join karo</span></span><span class="chev">›</span></a>'
-+'<button class="row" onclick="shareApp()"><span class="ic" style="--ic:#22d3a5"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.5 10.5 7-4M8.5 13.5l7 4"/></svg></span><span class="rt"><b>Share App</b><span>Dost ko bhejo</span></span><span class="chev">›</span></button></div>';}
++'<p class="about">Upar wale sirf tumhare is phone ke best scores hain. Sab students wali asli leaderboard dekhne ke liye Google login karo.</p>'
++'<button class="big-btn" onclick="NXFB.login()">Google se Login karo</button>'+links;}
 async function shareApp(){var u='https://t.me/Neet_store_bot/neetxstar';
 if(navigator.share){try{await navigator.share({title:'NEETXSTAR — NEET 2027',url:u});}catch(e){}}
 else{try{await navigator.clipboard.writeText(u);alert('Link copied');}catch(e){}}}
@@ -452,17 +467,24 @@ if(localStorage.getItem('neetxstar_joined_v1')==='1')return 'Telegram join gate 
 return 'Mini App me 3 ads dekhne par daily verify hota hai';}catch(e){return '—';}}
 function renderProfile(){var el=document.getElementById('profileBody');if(!el)return;var a=getResults();
 var light=document.body.classList.contains('light');
-el.innerHTML='<div class="rows">'
-+'<div class="row"><span class="avatar" style="width:44px;height:44px">N</span><span class="rt"><b>Hello, Aspirant</b><span>Login nahi hai — progress is phone par save hoti hai</span></span></div>'
+var u=(window.NXFB&&NXFB.user)?NXFB.user:null;
+var account=u
+ ?'<div class="row">'+(u.photoURL?'<img src="'+escH(u.photoURL)+'" alt="" style="width:44px;height:44px;border-radius:50%;flex:0 0 auto">':'<span class="avatar" style="width:44px;height:44px">N</span>')+'<span class="rt"><b>'+escH(u.displayName||'Aspirant')+'</b><span>'+escH(u.email||'')+' · Score cloud me save hota hai ✓</span></span></div>'
+  +'<button class="row" onclick="NXFB.logout()"><span class="num" style="margin:0;color:#fb7185">⏻</span><span class="rt"><b>Logout</b><span>Is phone se sign out karo</span></span><span class="chev">›</span></button>'
+ :'<div class="row"><span class="avatar" style="width:44px;height:44px">N</span><span class="rt"><b>Hello, Aspirant</b><span>Login karne par score, leaderboard aur HIIT unlock save rahega</span></span></div>'
+  +'<button class="big-btn" onclick="NXFB.login()">Google se Login karo</button>'
+  +'<p class="about">Telegram ke andar login block ho to browser me website khol kar login karo.</p>';
+el.innerHTML='<div class="rows">'+account
 +'<div class="row"><span class="num" style="margin:0">✓</span><span class="rt"><b>Verification status</b><span>'+adsStatus()+'</span></span></div>'
 +'<button class="row" onclick="toggleTheme()"><span class="num" style="margin:0">◐</span><span class="rt"><b>Theme</b><span>Abhi '+(light?'Light':'Dark')+' hai — badalne ke liye tap karo</span></span><span class="chev">›</span></button>'
 +'<a class="row" href="https://t.me/NEETXSTAR" target="_blank" rel="noopener"><span class="num" style="margin:0">✈</span><span class="rt"><b>NEETXSTAR Telegram</b><span>Daily practice aur updates</span></span><span class="chev">›</span></a>'
-+'<button class="row" onclick="resetProgress()"><span class="num" style="margin:0;color:#fb7185">↺</span><span class="rt"><b>Reset progress</b><span>'+a.length+' test results + planner ticks delete honge</span></span><span class="chev">›</span></button>'
++'<button class="row" onclick="resetProgress()"><span class="num" style="margin:0;color:#fb7185">↺</span><span class="rt"><b>Reset progress</b><span>'+a.length+' test results + planner ticks delete honge (sirf is phone se)</span></span><span class="chev">›</span></button>'
 +'</div><div id="faqList2" style="margin-top:16px"></div>'
 +'<p class="about">NEETXSTAR · tg@NEETXSTAR<br>Predicted practice only — not an official/leaked paper. No rank guarantee. Confirm syllabus &amp; dates from NTA.</p>';
 var f=document.getElementById('faqList2');
 f.innerHTML=FAQ.map(function(x){return '<div class="faq-item"><button class="faq-q">'+x[0]+'<span>›</span></button><div class="faq-a">'+x[1]+'</div></div>';}).join('');
 f.querySelectorAll('.faq-q').forEach(function(b){b.onclick=function(){b.parentElement.classList.toggle('open');};});}
+document.addEventListener('nxfb-auth',function(){try{renderLists();renderLast();if(curView==='profile')renderProfile();if(curView==='community')renderCommunity();if(curView==='analytics')renderAnalytics();}catch(e){}});
 function toggleTheme(){var on=document.body.classList.toggle('light');try{localStorage.setItem('neetxstar_theme',on?'light':'dark');}catch(e){}renderProfile();}
 try{if(localStorage.getItem('neetxstar_theme')==='light')document.body.classList.add('light');}catch(e){}
 function resetProgress(){if(!confirm('Saare test results aur planner ticks delete kar dein?'))return;
@@ -489,7 +511,7 @@ function shuffleFlash(){order.sort(function(){return Math.random()-.5;});fi=0;sh
  <div class="tg-card">
   <span class="tg-badge">🔒 BIOLOGY HIIT · PASSWORD LOCKED</span>
   <h2 id="hiitGateTitle">HIIT password daalo</h2>
-  <p>Bio HIIT tests password se locked hain. Sahi password daalne par aaj ke liye khul jayenge.</p>
+  <p>Bio HIIT tests password se locked hain. Sahi password daalne par khul jayenge. Login hai to unlock hamesha ke liye save rahega.</p>
   <input id="hiitPass" type="password" placeholder="Password" autocomplete="off" onkeydown="if(event.key==='Enter')submitHiitPassword()">
   <p id="hiitErr">❌ Galat password hai. Dobara try karo.</p>
   <button class="tg-continue" onclick="submitHiitPassword()">🔓 Unlock HIIT</button>
