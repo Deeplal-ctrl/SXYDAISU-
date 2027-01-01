@@ -6,14 +6,14 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20270101-1000">
+<meta name="sx-build" content="20270101-1100">
 <script>
 (function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
 var inTG=!!(tg&&tg.initData)||/[#&]tgWebAppData=/.test(location.hash||'');if(!inTG)return;
 document.documentElement.classList.add('tg-app');var u=new URL(location.href);
-if(u.searchParams.get('v')!=='20270101-1000'){var key='sx_build_20270101-1000';var tried=false;
+if(u.searchParams.get('v')!=='20270101-1100'){var key='sx_build_20270101-1100';var tried=false;
 try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
-if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270101-1000');location.replace(u.toString());}}
+if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270101-1100');location.replace(u.toString());}}
 }catch(e){}})();
 </script>
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
@@ -201,6 +201,7 @@ var ITEMS=[
 {id:'air1',view:'practice',cat:'biology guess',icon:'trophy',color:'#f472b6',name:'AIR-1 Paper 180',sub:'180 questions · 720 marks',chips:['180 questions','720 marks','Easy 54 · Med 72 · Hard 54'],bullets:['Full Biology paper, all 32 chapters','Exam mode 180 min / Speed 90 min','Chapter + difficulty breakdown'],link:'cbt.html?test=air1-180'},
 {id:'ioc',view:'practice',cat:'chemistry',icon:'flask',color:'#38bdf8',name:'IOC Guess',sub:'1,120 questions',chips:['1,120 questions','7 chapters','Medium + Hard'],bullets:['Inorganic Chemistry only','Orders, exceptions & reactions','Explained review'],link:'cbt.html?test=ioc-1120'},
 {id:'diagram',view:'practice',cat:'biology',icon:'eye',color:'#c084fc',name:'Diagram CBT',sub:'640 questions',chips:['640 questions','32 chapters','Medium + Hard'],bullets:['Diagram-based questions only','Tap diagram to enlarge','Explained review'],link:'cbt.html?test=diagram-640'},
+{id:'diagram-all',view:'practice',cat:'biology diagram',icon:'eye',color:'#e879f9',name:'Biology Diagram — All Diagrams',sub:'1,037 questions · detailed explanation',chips:['1,037 questions','32 chapters','PYQ + Original + New'],bullets:['Har Biology diagram type ek jagah','Detailed explanation: diagram pehchan + concept + trap','Grand Mock, Chapter, PYQ-only, Marathon'],link:'cbt.html?test=biology-diagram-all'},
 {id:'demo',view:'practice',cat:'biology chemistry',icon:'play',color:'#34d399',name:'Free Demo CBT',sub:'20 questions · 10 min',chips:['20 questions','10 minutes','+4 / −1'],bullets:['Biology + IOC mix','Palette + mark for review','Explained review'],type:'demo'},
 {id:'pyq',view:'neet',cat:'neettest pyq',icon:'trophy',color:'#facc15',name:'NEET PYQ — 10 Years',sub:'2017–2026 · 1,880 questions · solutions',type:'series',children:['pyq-2026','pyq-2025','pyq-2024','pyq-2023','pyq-2022','pyq-2021','pyq-2020','pyq-2019','pyq-2018','pyq-2017'],chips:['10 papers','1,880 questions','720 marks each'],bullets:['Real NEET papers 2017–2026, official final key','Exam mode + subject tests','Har question ka solution review me']},
 {id:'pyq-2026',view:'neet',cat:'neettest pyq',icon:'paper',color:'#facc15',name:'NEET 2026 PYQ',sub:'21 June 2026 re-exam · Code 50 · 180 Q · 720 marks',chips:['180 questions','720 marks','180 minutes'],bullets:['Physics · Chemistry · Botany · Zoology','Exam mode 180 min / Speed 90 min','Official final key + solution review'],link:'cbt.html?test=pyq-2026',hidden:true},
