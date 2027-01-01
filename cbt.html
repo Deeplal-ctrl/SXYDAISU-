@@ -6,9 +6,9 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20270101-1230">
+<meta name="sx-build" content="20270101-1330">
 <script>
-/* sx-build 20270101-1230 : Telegram Mini App early detect + cache-bust */
+/* sx-build 20270101-1330 : Telegram Mini App early detect + cache-bust */
 (function(){
  try{
   var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
@@ -16,12 +16,12 @@
   if(!inTG) return;
   document.documentElement.classList.add('tg-app');
   var u=new URL(location.href);
-  if(u.searchParams.get('v')!=='20270101-1230'){
-    var key='sx_build_20270101-1230';
+  if(u.searchParams.get('v')!=='20270101-1330'){
+    var key='sx_build_20270101-1330';
     var tried=false; try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
     if(!tried){
       try{sessionStorage.setItem(key,'1');}catch(e){}
-      u.searchParams.set('v','20270101-1230');
+      u.searchParams.set('v','20270101-1330');
       location.replace(u.toString());
     }
   }
@@ -101,7 +101,7 @@ html,body{height:auto!important;min-height:100%}
 body:not(.tg-locked){overflow-y:auto!important}
 @media(max-width:768px){.bottom-nav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;transform:none!important;margin:0!important}}
 
-/* ===== TG Mini App aggressive layout fix sx-build 20270101-1230 ===== */
+/* ===== TG Mini App aggressive layout fix sx-build 20270101-1330 ===== */
 html.tg-app,html.tg-app body{height:auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;transform:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
 html.tg-app .reveal{opacity:1!important;transform:none!important;transition:none!important}
 html.tg-app .bottom-nav{display:none!important}
@@ -199,7 +199,7 @@ const balanced=(pool,n)=>{const by={};pool.forEach(q=>{(by[q.c]=by[q.c]||[]).pus
 
 window.NCERT_IMG=window.NCERT_IMG||{};const imgGroupsLoaded={},imgGroupsLoading={};
 function loadImgGroup(g){if(g==null||imgGroupsLoaded[g])return Promise.resolve();if(imgGroupsLoading[g])return imgGroupsLoading[g];
- imgGroupsLoading[g]=new Promise(res=>{const sc=document.createElement("script");sc.src="data/ncert-img/g"+g+".js?v=20270101-1230";sc.onload=()=>{imgGroupsLoaded[g]=1;res()};sc.onerror=()=>res();document.body.appendChild(sc)});return imgGroupsLoading[g]}
+ imgGroupsLoading[g]=new Promise(res=>{const sc=document.createElement("script");sc.src="data/ncert-img/g"+g+".js?v=20270101-1330";sc.onload=()=>{imgGroupsLoaded[g]=1;res()};sc.onerror=()=>res();document.body.appendChild(sc)});return imgGroupsLoading[g]}
 function diagramHTML(q){if(q.img&&String(q.img).indexOf("data:")===0)return `<div class="diagram" onclick="this.classList.toggle('zoom')"><img src="${q.img}" alt="Figure" style="max-width:100%;height:auto;max-height:380px"></div>`;
  if(q.img){const uri=window.NCERT_IMG[q.img];if(uri)return `<div class="diagram" onclick="this.classList.toggle('zoom')"><img src="${uri}" alt="NCERT figure" style="max-width:100%;height:auto;max-height:380px"></div><p class="muted" style="font-size:.78rem;margin:2px 0 8px">${esc(q.fig||"NCERT textbook figure")} · Source: NCERT Biology textbook · tg@NEETXSTAR</p>`;
   loadImgGroup(q.ig).then(()=>{if(!$("exam").classList.contains("hidden"))showQ();if(!$("result").classList.contains("hidden"))renderReview()});
@@ -281,10 +281,14 @@ function submitTest(){hideModal();clearInterval(timerInt);$("exam").classList.ad
  const score=cor*4-wr,acc=cor+wr?Math.round(cor/(cor+wr)*100):0;
  const tbl=(obj,title)=>Object.keys(obj).length?`<h2>${title}</h2><table><tr><th></th><th>Correct</th><th>Wrong</th><th>Skipped</th></tr>`+
   Object.entries(obj).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.cor}</td><td>${v.wr}</td><td>${v.sk}</td></tr>`).join("")+"</table>":"";
+try{var _weak=Object.entries(byCh).map(function(e){return{c:e[0],wr:e[1].wr,sk:e[1].sk}}).filter(function(w){return w.wr+w.sk>0}).sort(function(a,b){return b.wr+b.sk-(a.wr+a.sk)}).slice(0,10);
+var _hist=JSON.parse(localStorage.getItem('neetxstar_results_v1')||'[]');
+_hist.unshift({test:cfg.title,slug:slug,score:score,max:qs.length*4,acc:acc,cor:cor,wr:wr,sk:sk,weak:_weak,date:new Date().toISOString()});
+localStorage.setItem('neetxstar_results_v1',JSON.stringify(_hist.slice(0,100)));}catch(e){}
  $("result").innerHTML=`<p class="wm">tg@NEETXSTAR</p><h1>Result</h1>
  <div class="card"><div class="score">${score} / ${qs.length*4}</div>
  <p>Correct <b>${cor}</b> · Wrong <b>${wr}</b> · Skipped <b>${sk}</b> · Accuracy <b>${acc}%</b></p>
- <button class="btn" onclick="location.reload()">Attempt Again</button><a class="btn ghost" href="index.html">Back</a></div>
+ <button class="btn" onclick="location.reload()">Attempt Again</button><a class="btn ghost" href="index.html#analytics">Analytics dekho</a><a class="btn ghost" href="index.html">Back</a></div>
  ${tbl(byCh,"Chapter-wise")}${tbl(byDiff,"Difficulty-wise")}
  <h2>Review with explanations</h2>
  <div>${["all","wrong","skipped","correct"].map(f=>`<button class="fbtn${f===reviewFilter?" on":""}" onclick="setFilter('${f}')">${f[0].toUpperCase()+f.slice(1)}</button>`).join("")}</div>
