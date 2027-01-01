@@ -6,22 +6,22 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20270102-0400">
+<meta name="sx-build" content="20270102-0500">
 <script>
 (function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
 var inTG=!!(tg&&(tg.initData||(tg.initDataUnsafe&&tg.initDataUnsafe.user)||(tg.platform&&tg.platform!=='unknown')))||/tgWebAppData|tgWebAppPlatform|tgWebAppVersion/.test((location.hash||'')+(location.search||''));if(!inTG)return;
 document.documentElement.classList.add('tg-app');var u=new URL(location.href);
-if(u.searchParams.get('v')!=='20270102-0400'){var key='sx_build_20270102-0400';var tried=false;
+if(u.searchParams.get('v')!=='20270102-0500'){var key='sx_build_20270102-0500';var tried=false;
 try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
-if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270102-0400');location.replace(u.toString());}}
+if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270102-0500');location.replace(u.toString());}}
 }catch(e){}})();
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="xp-system.js?v=20270102-0400"></script>
-<script src="firebase-sync.js?v=20270102-0400"></script>
-<script src="login-gate.js?v=20270102-0400"></script>
+<script src="xp-system.js?v=20270102-0500"></script>
+<script src="firebase-sync.js?v=20270102-0500"></script>
+<script src="login-gate.js?v=20270102-0500"></script>
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
 <title>NEETXSTAR — NEET 2027 Practice</title>
 <meta name="description" content="Free NEET 2027 CBT practice, guess tests, diagram questions and NCERT rapid revision.">
@@ -490,16 +490,12 @@ el.innerHTML=weeklyHTML()+'<div class="group-label">Overview</div><div class="st
 +(weakList.length?'<div class="group-label">Weak Chapters</div><div class="rows" style="margin-bottom:16px">'+weakList.map(function(c){return '<div class="hist-row"><div><b>'+escH(c)+'</b><small>Galat + skipped: '+weak[c]+'</small></div><a class="sbtn" href="#practice">Practice</a></div>';}).join('')+'</div>':'')
 +'<div class="group-label">Test History</div>'+a.map(function(r){return '<div class="hist-row"><div><b>'+escH(r.test)+'</b><small>'+fmtDate(r.date)+' · Correct '+r.cor+' · Wrong '+r.wr+' · Skipped '+r.sk+'</small></div><div style="text-align:right"><b>'+r.score+' / '+r.max+'</b><small>Accuracy '+r.acc+'%</small></div></div>';}).join('')
 +'<p class="about">'+((window.NXFB&&NXFB.user)?'Login hai — score cloud me save hota hai, dusre phone par bhi dikhega ✓':'Login karne par score cloud me save hoga aur dusre phone par bhi dikhega. Profile me jaakar Gmail se register karo.')+'</p>';}
-function gmailFirstHTML(inputId){
+function gmailOnlyHTML(){
  var inTG=!!(window.NXFB&&NXFB.inTG&&NXFB.inTG());
- return '<div class="pf-card"><b style="font-size:1.08rem">Pehli baar? Gmail se Register karo</b>'
- +'<p class="about" style="margin:6px 0 10px">Gmail se register karne par score, leaderboard aur HIIT unlock hamesha safe rahega — dusre phone par bhi wahi account milega.</p>'
- +(inTG?'<p class="about" style="margin:0 0 10px">Telegram ke andar Gmail register nahi hota. Button dabane par website browser me khulegi — wahan Gmail se register karo, phir score safe rahega.</p>':'')
+ return '<div class="pf-card" style="text-align:center"><b style="font-size:1.08rem">Register / Login karo</b>'
+ +'<p class="about" style="margin:6px 0 12px">Score aur XP safe rahega.</p>'
  +'<button class="big-btn" onclick="(NXFB.loginGoogle||NXFB.login)()">Gmail se Register / Login karo</button>'
- +'<p class="about" style="margin:12px 0 6px"><b>Ya Telegram me naam se login</b> (score sirf is phone par safe rahega)</p>'
- +'<input id="'+inputId+'" class="pf-input" placeholder="Apna naam likho (3–20 akshar)" maxlength="20" autocomplete="name" value="'+escH(savedName())+'" onkeydown="if(event.key===\'Enter\')NXFB.loginName(this.value)">'
- +'<button class="ghost-btn" onclick="NXFB.loginName(document.getElementById(\''+inputId+'\').value)">Telegram me naam se login (score sirf is phone par)</button>'
- +'<p class="about">Gaali wala ya Admin/Official/NEETXSTAR jaisa naam nahi chalega.</p></div>';
+ +(inTG?'<p class="about" style="margin:10px 0 0">Browser me khulega.</p>':'')+'</div>';
 }
 function renderCommunity(){var el=document.getElementById('communityBody');if(!el)return;var a=getResults();
 var links='<div class="group-label">Community</div><div class="rows"><a class="row" href="https://t.me/NEETXSTAR" target="_blank" rel="noopener"><span class="rt"><b>Discussions — NEETXSTAR</b><span>Telegram channel par join karo</span></span><span class="chev">›</span></a>'
@@ -577,8 +573,8 @@ if(u){
  }
  account+='<button class="row" onclick="NXFB.logout()"><span class="num" style="margin:0;color:#fb7185">⏻</span><span class="rt"><b>Logout</b><span>Is phone se sign out karo</span></span><span class="chev">›</span></button>';
 }else{
- account='<div class="row"><span class="avatar" style="width:44px;height:44px">N</span><span class="rt"><b>Hello, Aspirant</b><span>Pehli baar Gmail se register karo — score hamesha safe rahega</span></span></div>'
-  +gmailFirstHTML('nxName');
+ account='<div class="row"><span class="avatar" style="width:44px;height:44px">N</span><span class="rt"><b>Hello, Aspirant</b><span>Gmail se login karo</span></span></div>'
+  +gmailOnlyHTML();
 }
 el.innerHTML='<div class="group-label">Account</div><div class="rows">'+account+'</div>'+(window.NXXP?'<div class="group-label">⭐ Level & XP</div>'+xpCardHTML():'')+'<div class="group-label">App Settings</div><div class="rows">'
 +'<div class="row"><span class="num" style="margin:0">✓</span><span class="rt"><b>Verification status</b><span>'+adsStatus()+'</span></span></div>'

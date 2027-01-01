@@ -81,30 +81,6 @@ function fire(){try{document.dispatchEvent(new CustomEvent('nxfb-auth',{detail:{
 function inTG(){try{var tg=window.Telegram&&window.Telegram.WebApp;if(tg&&(tg.initData||(tg.initDataUnsafe&&tg.initDataUnsafe.user)||(tg.platform&&tg.platform!=='unknown')))return true;var h=location.hash||'',q=location.search||'';return /tgWebAppData|tgWebAppPlatform|tgWebAppVersion/.test(h+q);}catch(e){return false;}}
 NX.inTG=inTG;
 NX.displayName=function(){try{if(NX.profile&&NX.profile.name)return NX.profile.name;if(NX.user&&NX.user.displayName)return cleanDisplayName(NX.user.displayName);var s=localStorage.getItem('neetxstar_name');return s?cleanDisplayName(s):'Aspirant';}catch(e){return 'Aspirant';}};
-NX.loginName=function(name){
- var v=NX.validateName(name);
- if(!v.ok){alert(v.error);return;}
- name=v.name;
- var prevName='';try{prevName=localStorage.getItem('neetxstar_name')||'';}catch(e){}
- try{localStorage.setItem('neetxstar_name',name);}catch(e){}
- /* New name on same phone = new account: sign out old anonymous session first,
-    otherwise Firebase reuses the same uid and its HIIT unlock leaks to the new name. */
- var start=(NX.user&&NX.user.isAnonymous&&prevName&&prevName!==name)
-  ? auth.signOut().then(function(){clearHiitSession();return auth.signInAnonymously();})
-  : auth.signInAnonymously();
- start.then(function(cred){
-  var u=cred.user;
-  NX.profile=Object.assign({},NX.profile,{name:name});saveLocalProfile();
-  db.collection('users').doc(u.uid).set({name:name,anonymous:true,lastLogin:new Date().toISOString()},{merge:true}).catch(function(){});
-  db.collection('leaderboard').doc(u.uid).set({name:name},{merge:true}).catch(function(){});
-  fire();
- }).catch(function(err){
-  var code=(err&&err.code)||'';
-  if(code==='auth/operation-not-allowed'||code==='auth/admin-restricted-operation')
-   alert('Login abhi chalu nahi hai.\n\nAdmin ko Firebase console me Authentication > Sign-in method > Anonymous provider Enable karna hoga.');
-  else alert('Login nahi ho paya.'+((err&&err.message)?'\n'+err.message:''));
- });
-};
 NX.loginGoogle=function(){
  if(inTG()){
   var url='https://deeplal-ctrl.github.io/SXYDAISU-/#profile';
@@ -130,17 +106,7 @@ NX.loginGoogle=function(){
   alert(msg);
  });
 };
-NX.login=function(){
- if(inTG()){
-  var el=document.getElementById('nxName');
-  if(el&&el.value.trim()){NX.loginName(el.value);return;}
-  var n='';try{n=localStorage.getItem('neetxstar_name')||'';}catch(e){}
-  n=prompt('Apna naam likho — leaderboard me yahi naam dikhega:',n);
-  if(n)NX.loginName(n);
-  return;
- }
- NX.loginGoogle();
-};
+NX.login=function(){NX.loginGoogle();};
 NX.logout=function(){clearHiitSession();NX.profile={};try{localStorage.removeItem('neetxstar_profile');}catch(e){}auth.signOut().catch(function(){});fire();};
 NX.setHiitUnlocked=function(){
  if(!NX.user||!NX.user.uid)return;
