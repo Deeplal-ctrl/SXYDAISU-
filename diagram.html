@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="sx-build" content="20270101-1130">
-<script>(function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;var inTG=!!(tg&&tg.initData)||/[#&]tgWebAppData=/.test(location.hash||'');if(!inTG)return;document.documentElement.classList.add('tg-app');var u=new URL(location.href);if(u.searchParams.get('v')!=='20270101-1130'){var key='sx_build_20270101-1130';var tried=false;try{tried=sessionStorage.getItem(key)==='1';}catch(e){}if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270101-1130');location.replace(u.toString());}}}catch(e){}})();</script>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="sx-build" content="20270101-1200">
+<script>(function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;var inTG=!!(tg&&tg.initData)||/[#&]tgWebAppData=/.test(location.hash||'');if(!inTG)return;document.documentElement.classList.add('tg-app');var u=new URL(location.href);if(u.searchParams.get('v')!=='20270101-1200'){var key='sx_build_20270101-1200';var tried=false;try{tried=sessionStorage.getItem(key)==='1';}catch(e){}if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270101-1200');location.replace(u.toString());}}}catch(e){}})();</script>
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
 <title>Biology Diagram Explained — NEETXSTAR</title>
 <style>
@@ -25,7 +25,7 @@ h1{font-size:1.3rem;font-weight:900;margin:2px 0 4px}.sub{color:var(--muted);fon
 .back{color:var(--acc);font-weight:800;padding:6px 0 12px;font-size:1rem}
 .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:12px}
 .card h2{font-size:1.25rem;line-height:1.25}.fig{color:var(--acc);font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
-.diagram{background:#f8fafc;border-radius:16px;padding:10px;margin:14px 0}.diagram svg{width:100%;height:auto;display:block}
+.diagram{background:#f8fafc;border-radius:16px;padding:10px;margin:14px 0}.diagram svg{width:100%;height:auto;display:block}.diagram img{width:100%;height:auto;display:block}.credit{color:var(--muted);font-size:.78rem;margin:-6px 0 10px}
 h3{font-size:1rem;margin:16px 0 8px;color:var(--acc)}ul{padding-left:20px;line-height:1.55}li{margin:5px 0}
 .part{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);line-height:1.45}.part b{min-width:38%;color:#fff}.part span{color:var(--muted)}
 .trap{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);border-radius:14px;padding:12px 14px;margin-top:14px}
@@ -45,7 +45,7 @@ html.tg-app #tgGate{height:100%}
 body.tg-locked{overflow:hidden}
 </style></head><body>
 <nav class="appbar"><div class="appbar-in"><a class="avatar" href="index.html">N</a><div><div class="kicker">NEETXSTAR · tg@NEETXSTAR</div><div class="hello">Biology Diagram Explained</div></div><a href="index.html" style="margin-left:auto;color:var(--acc);font-weight:800">← Back</a></div></nav>
-<main id="appMain"><div id="app"></div><p class="wm">NEETXSTAR · tg@NEETXSTAR · Diagram points only — no questions</p></main>
+<main id="appMain"><div id="app"></div><p class="wm">NEETXSTAR · tg@NEETXSTAR · Figures: NCERT Biology textbook · Diagram points only — no questions</p></main>
 
 <script src="data/diagram-explained.js"></script>
 <script>
@@ -64,6 +64,15 @@ function visual(d){var v=d.visual||{},it=(v.items||[]).slice(0,6),type=v.type||'
  else if(type==='parts'){s+='<circle cx="180" cy="120" r="58" fill="#dcfce7" stroke="#334155" stroke-width="2"/>'+txt(180,112,d.title,12,true);it.forEach(function(l,i){var a=i/it.length*Math.PI*2-Math.PI/2,x=180+Math.cos(a)*128,y=120+Math.sin(a)*88;s+=arrow(180+Math.cos(a)*60,120+Math.sin(a)*60,x,y)+box(Math.max(5,Math.min(245,x-55)),Math.max(5,y-22),110,44,l,i);});s=s.replace(/viewBox="0 0 360 \d+"/,'viewBox="0 0 360 250"');}
  else{it.forEach(function(l,i){s+=box(75,16+i*56,210,44,l,i);if(i<it.length-1)s+=arrow(180,60+i*56,180,72+i*56);});if(type==='cycle'&&it.length>1)s+='<path d="M285 '+(38+(it.length-1)*56)+' C 340 '+(38+(it.length-1)*56)+',340 38,288 38" fill="none" stroke="#0f766e" stroke-width="2.4" marker-end="url(#ah)"/>';}
  return s+'</svg>';}
+
+window.NCERT_IMG=window.NCERT_IMG||{};var imgLoaded={},imgLoading={};
+function loadImgGroup(g){if(g==null||imgLoaded[g])return Promise.resolve();if(imgLoading[g])return imgLoading[g];
+ imgLoading[g]=new Promise(function(res){var sc=document.createElement('script');sc.src='data/ncert-img/g'+g+'.js?v=20270101-1200';sc.onload=function(){imgLoaded[g]=1;res()};sc.onerror=function(){res()};document.body.appendChild(sc)});return imgLoading[g]}
+function diagramBlock(d,i){if(d.img){var uri=window.NCERT_IMG[d.img];
+  if(uri)return '<div class="diagram"><img src="'+uri+'" alt="NCERT figure"></div><p class="credit">'+esc(d.fig||'NCERT textbook figure')+' · Source: NCERT Biology textbook · tg@NEETXSTAR</p>';
+  loadImgGroup(d.ig).then(function(){if(location.hash==='#diagram/'+i)openDiagram(i)});
+  return '<div class="diagram"><p style="color:#334155;text-align:center;padding:18px">NCERT figure load ho raha hai…</p></div>'}
+ return '<div class="diagram">'+visual(d)+'</div><p class="credit">Schematic diagram — is topic ka figure rationalised NCERT me nahi hai · tg@NEETXSTAR</p>'}
 function home(q){q=(q||'').toLowerCase();var h='<h1>Biology Diagram Explained</h1><p class="sub">'+D.length+' diagrams · 32 chapters · sirf points, questions nahi</p><div class="searchbar"><input id="q" type="search" placeholder="Search diagram…" value="'+esc(q)+'"></div>';
  if(q){var f=D.filter(function(d){return (d.c+' '+d.title+' '+d.shows).toLowerCase().indexOf(q)>-1;});h+='<div class="rows">'+f.map(function(d){return row(d,D.indexOf(d));}).join('')+'</div>'+(f.length?'':'<p class="sub">No diagram found.</p>');}
  else h+='<div class="rows">'+chapters().map(function(g,i){return '<button class="row" onclick="openChapter('+i+')"><span class="num">'+(i+1)+'</span><span><b>'+esc(g.c)+'</b><span>'+g.items.length+' diagrams explained</span></span><span class="chev">›</span></button>';}).join('')+'</div>';
@@ -73,7 +82,7 @@ function openChapter(i){var g=chapters()[i];app.innerHTML='<button class="back" 
 function openDiagram(i){var d=D[i];if(!d)return home();var ci=chapters().findIndex(function(g){return g.c===d.c;});
  app.innerHTML='<button class="back" onclick="openChapter('+ci+')">‹ Back</button><div class="card">'
  +(d.fig?'<div class="fig">'+esc(d.fig)+' · '+esc(d.c)+'</div>':'<div class="fig">'+esc(d.c)+'</div>')
- +'<h2>'+esc(d.title)+'</h2><div class="diagram">'+visual(d)+'</div>'
+ +'<h2>'+esc(d.title)+'</h2>'+diagramBlock(d,i)
  +'<h3>Diagram kya dikhata hai</h3><p style="line-height:1.55">'+esc(d.shows)+'</p>'
  +'<h3>Labelled parts — function</h3>'+(d.parts||[]).map(function(p){return '<div class="part"><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div>';}).join('')
  +'<h3>Important points</h3><ul>'+(d.points||[]).map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul>'

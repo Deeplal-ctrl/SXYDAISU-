@@ -6,9 +6,9 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20270101-1130">
+<meta name="sx-build" content="20270101-1200">
 <script>
-/* sx-build 20270101-1130 : Telegram Mini App early detect + cache-bust */
+/* sx-build 20270101-1200 : Telegram Mini App early detect + cache-bust */
 (function(){
  try{
   var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
@@ -16,12 +16,12 @@
   if(!inTG) return;
   document.documentElement.classList.add('tg-app');
   var u=new URL(location.href);
-  if(u.searchParams.get('v')!=='20270101-1130'){
-    var key='sx_build_20270101-1130';
+  if(u.searchParams.get('v')!=='20270101-1200'){
+    var key='sx_build_20270101-1200';
     var tried=false; try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
     if(!tried){
       try{sessionStorage.setItem(key,'1');}catch(e){}
-      u.searchParams.set('v','20270101-1130');
+      u.searchParams.set('v','20270101-1200');
       location.replace(u.toString());
     }
   }
@@ -101,7 +101,7 @@ html,body{height:auto!important;min-height:100%}
 body:not(.tg-locked){overflow-y:auto!important}
 @media(max-width:768px){.bottom-nav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;transform:none!important;margin:0!important}}
 
-/* ===== TG Mini App aggressive layout fix sx-build 20270101-1130 ===== */
+/* ===== TG Mini App aggressive layout fix sx-build 20270101-1200 ===== */
 html.tg-app,html.tg-app body{height:auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;transform:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
 html.tg-app .reveal{opacity:1!important;transform:none!important;transition:none!important}
 html.tg-app .bottom-nav{display:none!important}
@@ -172,8 +172,8 @@ const PRODUCTS={
  "tier2-1056":{title:"Tier-2 Guess CBT — 1,056",sub:"High-factual Biology chapters · examples, diagrams and NCERT exceptions",grand:90,chapter:32},
  "air1-180":{title:"AIR-1 Guess Paper — 180",sub:"One fixed Biology paper · 180 questions · 720 marks · Easy 54 / Medium 72 / Hard 54",fixed:true},
  "ioc-1120":{title:"IOC Guess CBT — 1,120",sub:"Inorganic Chemistry · Medium + Hard only · 7 chapters",grand:45,chapter:40},
- "diagram-640":{title:"Biology Diagram CBT — 640",sub:"Whole-Biology diagram questions · Medium + Hard twisted · 32 chapters",grand:90,chapter:20},
- "biology-diagram-all":{title:"Biology Diagram — All Diagrams (1,037)",sub:"Whole Biology diagram questions · 640 original + 384 new + 13 NEET PYQ · detailed explanations · 32 chapters",grand:90,chapter:32,pyqPool:true},
+ "diagram-640":{title:"Biology Diagram CBT — 640",sub:"Whole-Biology diagram questions with exact NCERT textbook figures · Medium + Hard · 32 chapters · Figures: NCERT",grand:90,chapter:20},
+ "biology-diagram-all":{title:"Biology Diagram — All Diagrams (1,037)",sub:"Whole Biology diagram questions with exact NCERT textbook figures · 640 + 384 + 13 NEET PYQ · detailed explanations · Figures: NCERT",grand:90,chapter:32,pyqPool:true},
  "ioc-recall":{title:"IOC NCERT Line Recall — 1,400",sub:"Flashcard recall",recall:true},
  "abhyaas-minor-1":{title:"Abhyaas Minor Test-1",sub:"20-12-2026 · Physics 45 · Chemistry 45 · Biology 90 · 180 questions · 720 marks · Source: Abhyaas Test Series",fixed:true,paper:true},
  "pyq-2026":{title:"NEET 2026 PYQ — Full Paper",sub:"21 June 2026 re-exam · Code 50 · 180 questions · 720 marks · NTA final key · solutions in review",fixed:true,paper:true,examMin:180,note:"NEET UG 2026 PYQ · Code 50 · 21 June 2026 re-exam · Source: NTA official paper + final answer key. +4 / −1 marking."},
@@ -196,6 +196,15 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const balanced=(pool,n)=>{const by={};pool.forEach(q=>{(by[q.c]=by[q.c]||[]).push(q)});Object.values(by).forEach(v=>v.sort(()=>Math.random()-.5));
  const keys=shuffle(Object.keys(by)),out=[];let i=0;while(out.length<n&&keys.some(k=>by[k].length)){const k=keys[i++%keys.length];if(by[k].length)out.push(by[k].pop())}return shuffle(out)};
+
+window.NCERT_IMG=window.NCERT_IMG||{};const imgGroupsLoaded={},imgGroupsLoading={};
+function loadImgGroup(g){if(g==null||imgGroupsLoaded[g])return Promise.resolve();if(imgGroupsLoading[g])return imgGroupsLoading[g];
+ imgGroupsLoading[g]=new Promise(res=>{const sc=document.createElement("script");sc.src="data/ncert-img/g"+g+".js?v=20270101-1200";sc.onload=()=>{imgGroupsLoaded[g]=1;res()};sc.onerror=()=>res();document.body.appendChild(sc)});return imgGroupsLoading[g]}
+function diagramHTML(q){if(q.img&&String(q.img).indexOf("data:")===0)return `<div class="diagram" onclick="this.classList.toggle('zoom')"><img src="${q.img}" alt="Figure" style="max-width:100%;height:auto;max-height:380px"></div>`;
+ if(q.img){const uri=window.NCERT_IMG[q.img];if(uri)return `<div class="diagram" onclick="this.classList.toggle('zoom')"><img src="${uri}" alt="NCERT figure" style="max-width:100%;height:auto;max-height:380px"></div><p class="muted" style="font-size:.78rem;margin:2px 0 8px">${esc(q.fig||"NCERT textbook figure")} · Source: NCERT Biology textbook · tg@NEETXSTAR</p>`;
+  loadImgGroup(q.ig).then(()=>{if(!$("exam").classList.contains("hidden"))showQ();if(!$("result").classList.contains("hidden"))renderReview()});
+  return `<div class="diagram"><p class="muted" style="text-align:center;padding:18px">NCERT figure load ho raha hai…</p></div>`}
+ return q.svg?`<div class="diagram" onclick="this.classList.toggle('zoom')">${q.svg}</div><p class="muted" style="font-size:.78rem;margin:2px 0 8px">Schematic diagram — is topic ka figure rationalised NCERT me nahi hai · tg@NEETXSTAR</p>`:""}
 function fmt(s){s=Math.max(0,s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+":":"")+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")}
 
 const script=document.createElement("script");
@@ -249,7 +258,7 @@ function paintPalette(){qs.forEach((_,i)=>{const b=$("pal"+i);if(!b)return;
 function showQ(){const q=qs[cur];
  $("qInfo").textContent=`Question ${cur+1} of ${qs.length}`;
  $("qMeta").textContent=q.c+(q.sec?" · Section "+q.sec:"")+(q.t?" · "+q.t:"");
- $("qDiagram").innerHTML=q.img?`<div class="diagram" onclick="this.classList.toggle('zoom')"><img src="${q.img}" alt="Figure" style="max-width:100%;height:auto;max-height:380px"></div>`:q.svg?`<div class="diagram" onclick="this.classList.toggle('zoom')">${q.svg}</div>`:"";
+ $("qDiagram").innerHTML=diagramHTML(q);
  $("qText").textContent=q.q;
  $("opts").innerHTML=q.o.map((o,i)=>`<button class="opt${answers[cur]===i?" sel":""}" onclick="pick(${i})"><b>(${"abcd"[i]})</b> ${esc(o)}</button>`).join("");
  paintPalette();tick()}
@@ -290,7 +299,7 @@ function renderReview(){const idx=filteredIdx(),show=idx.slice(0,(reviewPage+1)*
  $("reviewList").innerHTML=show.map(i=>{const q=qs[i];
   const st=answers[i]<0?'<span class="bad">Skipped</span>':isCor(q,answers[i])?'<span class="ok">Correct +4</span>':'<span class="bad">Wrong −1</span>';
   return `<div class="rev"><b>Q${i+1}.</b> ${st} <span class="muted">${esc(q.c)}${q.ch?" · "+esc(q.ch):""}${q.sec?" · Sec "+esc(q.sec):""}${q.d?" · "+esc(q.d):""}</span>
-  ${q.img?`<div class="diagram" onclick="this.classList.toggle('zoom')"><img src="${q.img}" alt="Figure" style="max-width:100%;height:auto;max-height:380px"></div>`:q.svg?`<div class="diagram" onclick="this.classList.toggle('zoom')">${q.svg}</div>`:""}
+  ${diagramHTML(q)}
   <p class="qtext" style="font-size:1rem">${esc(q.q)}</p>
   <p>Your answer: <b>${answers[i]>=0?"("+"abcd"[answers[i]]+") "+esc(q.o[answers[i]]):"—"}</b><br>
   Correct: <b class="ok">(${"abcd"[q.a]}) ${esc(q.o[q.a])}</b></p>
