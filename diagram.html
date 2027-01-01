@@ -1,8 +1,13 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="sx-build" content="20270102-0100">
-<script>(function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;var inTG=!!(tg&&(tg.initData||(tg.initDataUnsafe&&tg.initDataUnsafe.user)||(tg.platform&&tg.platform!=='unknown')))||/tgWebAppData|tgWebAppPlatform|tgWebAppVersion/.test((location.hash||'')+(location.search||''));if(!inTG)return;document.documentElement.classList.add('tg-app');var u=new URL(location.href);if(u.searchParams.get('v')!=='20270102-0100'){var key='sx_build_20270102-0100';var tried=false;try{tried=sessionStorage.getItem(key)==='1';}catch(e){}if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270102-0100');location.replace(u.toString());}}}catch(e){}})();</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-sync.js?v=20270102-0200"></script>
+<script src="login-gate.js?v=20270102-0200"></script>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="sx-build" content="20270102-0200">
+<script>(function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;var inTG=!!(tg&&(tg.initData||(tg.initDataUnsafe&&tg.initDataUnsafe.user)||(tg.platform&&tg.platform!=='unknown')))||/tgWebAppData|tgWebAppPlatform|tgWebAppVersion/.test((location.hash||'')+(location.search||''));if(!inTG)return;document.documentElement.classList.add('tg-app');var u=new URL(location.href);if(u.searchParams.get('v')!=='20270102-0200'){var key='sx_build_20270102-0200';var tried=false;try{tried=sessionStorage.getItem(key)==='1';}catch(e){}if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270102-0200');location.replace(u.toString());}}}catch(e){}})();</script>
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
 <title>Biology Diagram Explained — NEETXSTAR</title>
 <style>
@@ -67,7 +72,7 @@ function visual(d){var v=d.visual||{},it=(v.items||[]).slice(0,6),type=v.type||'
 
 window.NCERT_IMG=window.NCERT_IMG||{};var imgLoaded={},imgLoading={};
 function loadImgGroup(g){if(g==null||imgLoaded[g])return Promise.resolve();if(imgLoading[g])return imgLoading[g];
- imgLoading[g]=new Promise(function(res){var sc=document.createElement('script');sc.src='data/ncert-img/g'+g+'.js?v=20270102-0100';sc.onload=function(){imgLoaded[g]=1;res()};sc.onerror=function(){res()};document.body.appendChild(sc)});return imgLoading[g]}
+ imgLoading[g]=new Promise(function(res){var sc=document.createElement('script');sc.src='data/ncert-img/g'+g+'.js?v=20270102-0200';sc.onload=function(){imgLoaded[g]=1;res()};sc.onerror=function(){res()};document.body.appendChild(sc)});return imgLoading[g]}
 function diagramBlock(d,i){if(d.img){var uri=window.NCERT_IMG[d.img];
   if(uri)return '<div class="diagram"><img src="'+uri+'" alt="NCERT figure"></div><p class="credit">'+esc(d.fig||'NCERT textbook figure')+' · Source: NCERT Biology textbook · tg@NEETXSTAR</p>';
   loadImgGroup(d.ig).then(function(){if(location.hash==='#diagram/'+i)openDiagram(i)});
