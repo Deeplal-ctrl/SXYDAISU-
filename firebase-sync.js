@@ -49,7 +49,7 @@ NX.saveProfile=function(p,cb){
 };
 /* Legacy global HIIT flags leaked unlock across accounts on same phone: purge them. */
 try{localStorage.removeItem('neetxstar_hiit_cloud');localStorage.removeItem('neetxstar_hiit_unlocked');}catch(e){}
-function hiitStamp(){var t=new Date();return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();}
+function hiitStamp(){var t=new Date(Date.now()+19800000);return t.getUTCFullYear()+'-'+(t.getUTCMonth()+1)+'-'+t.getUTCDate();}
 function cloudKey(uid){return 'neetxstar_hiit_cloud_'+uid;}
 function dailyKey(uid){return 'neetxstar_hiit_unlocked_'+(uid||'guest');}
 function clearHiitSession(){NX.hiitCloud=false;NX.hiitUid=null;try{localStorage.removeItem('neetxstar_hiit_cloud');localStorage.removeItem('neetxstar_hiit_unlocked');}catch(e){}}

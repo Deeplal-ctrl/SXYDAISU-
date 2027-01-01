@@ -6,22 +6,22 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20270102-0200">
+<meta name="sx-build" content="20270102-0300">
 <script>
 (function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
 var inTG=!!(tg&&(tg.initData||(tg.initDataUnsafe&&tg.initDataUnsafe.user)||(tg.platform&&tg.platform!=='unknown')))||/tgWebAppData|tgWebAppPlatform|tgWebAppVersion/.test((location.hash||'')+(location.search||''));if(!inTG)return;
 document.documentElement.classList.add('tg-app');var u=new URL(location.href);
-if(u.searchParams.get('v')!=='20270102-0200'){var key='sx_build_20270102-0200';var tried=false;
+if(u.searchParams.get('v')!=='20270102-0300'){var key='sx_build_20270102-0300';var tried=false;
 try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
-if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270102-0200');location.replace(u.toString());}}
+if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270102-0300');location.replace(u.toString());}}
 }catch(e){}})();
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="xp-system.js?v=20270102-0200"></script>
-<script src="firebase-sync.js?v=20270102-0200"></script>
-<script src="login-gate.js?v=20270102-0200"></script>
+<script src="xp-system.js?v=20270102-0300"></script>
+<script src="firebase-sync.js?v=20270102-0300"></script>
+<script src="login-gate.js?v=20270102-0300"></script>
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
 <title>NEETXSTAR — NEET 2027 Practice</title>
 <meta name="description" content="Free NEET 2027 CBT practice, guess tests, diagram questions and NCERT rapid revision.">
@@ -314,7 +314,7 @@ var byId={};ITEMS.forEach(function(i){byId[i.id]=i;});
 
 /* ===== Biology HIIT password lock (client-side) ===== */
 var HIIT_LOCKED={'bio-hiit':1,'bio-hiit-1':1,'bio-hiit-2':1,'bio-hiit-3':1,'bio-hiit-4':1,'bio-hiit-5':1,'bio-hiit-6':1,'bio-hiit-7':1,'bio-neighbour':1};
-function hiitStamp(){var t=new Date();return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();}
+function hiitStamp(){var t=new Date(Date.now()+19800000);return t.getUTCFullYear()+'-'+(t.getUTCMonth()+1)+'-'+t.getUTCDate();}
 function hiitUnlocked(){try{if(window.NXFB&&NXFB.isHiitUnlocked)return NXFB.isHiitUnlocked();return localStorage.getItem('neetxstar_hiit_unlocked_guest')===hiitStamp();}catch(e){return false;}}
 function hiitHash(x){var h=5381;for(var i=0;i<x.length;i++){h=((h*33)^x.charCodeAt(i))>>>0;}return h;}
 var hiitPending=null;
@@ -522,7 +522,7 @@ el.innerHTML='<div class="group-label">Leaderboard</div>'
 async function shareApp(){var u='https://t.me/Neet_store_bot/neetxstar';
 if(navigator.share){try{await navigator.share({title:'NEETXSTAR — NEET 2027',url:u});}catch(e){}}
 else{try{await navigator.clipboard.writeText(u);alert('Link copied');}catch(e){}}}
-function adsStatus(){try{var t=new Date();var stamp=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();
+function adsStatus(){try{var t=new Date(Date.now()+19800000);var stamp=t.getUTCFullYear()+'-'+(t.getUTCMonth()+1)+'-'+t.getUTCDate();
 if(localStorage.getItem('neetxstar_ads_verified')===stamp)return 'Aaj verified ✓ (3 ads complete)';
 if(localStorage.getItem('neetxstar_joined_v1')==='1')return 'Telegram join gate complete ✓';
 return 'Mini App me 3 ads dekhne par daily verify hota hai';}catch(e){return '—';}}
@@ -671,8 +671,11 @@ function shuffleFlash(){order.sort(function(){return Math.random()-.5;});fi=0;sh
    document.documentElement.classList.add('tg-app');
    /* Greeting always generic: no personal name shown */
    try{ if(window.updateGreeting)updateGreeting(); var el=document.getElementById('tgUser'); if(el)el.style.display='none'; }catch(e){}
-   // Daily verification: unlock remembered for today only.
-   var today=new Date(); var stamp=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
+   // Daily verification (IST date): unlock sirf aaj ke liye, kal phir 3 ads.
+   function istStamp(){var t=new Date(Date.now()+19800000);return t.getUTCFullYear()+'-'+(t.getUTCMonth()+1)+'-'+t.getUTCDate();}
+   var stamp=istStamp();
+   /* App khula reh jaye aur IST midnight ho jaye to reload -> naye din ke 3 ads phir mangega */
+   setInterval(function(){if(istStamp()!==stamp)location.reload();},60000);
    try{ if(localStorage.getItem('neetxstar_ads_verified')===stamp){ unlockPage(); return; } }catch(e){}
    document.body.classList.add('tg-locked');
    var done=0, busy=false;

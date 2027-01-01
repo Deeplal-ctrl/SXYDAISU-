@@ -2,7 +2,7 @@
    Order: Join/ads gate (tgGate, z-index 9999) pehle, phir ye login gate.
    Logged-in (purane) users seedha andar; logout par gate wapas aa jata hai. */
 (function(){
-var BUILD='20270102-0200';
+var BUILD='20270102-0300';
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function savedName(){try{return localStorage.getItem('neetxstar_name')||'';}catch(e){return '';}}
 function inTG(){try{if(window.NXFB&&NXFB.inTG)return NXFB.inTG();}catch(e){}return false;}
