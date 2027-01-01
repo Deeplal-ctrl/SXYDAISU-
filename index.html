@@ -6,20 +6,21 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="sx-build" content="20270102-0001">
+<meta name="sx-build" content="20270102-0100">
 <script>
 (function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
 var inTG=!!(tg&&(tg.initData||(tg.initDataUnsafe&&tg.initDataUnsafe.user)||(tg.platform&&tg.platform!=='unknown')))||/tgWebAppData|tgWebAppPlatform|tgWebAppVersion/.test((location.hash||'')+(location.search||''));if(!inTG)return;
 document.documentElement.classList.add('tg-app');var u=new URL(location.href);
-if(u.searchParams.get('v')!=='20270102-0001'){var key='sx_build_20270102-0001';var tried=false;
+if(u.searchParams.get('v')!=='20270102-0100'){var key='sx_build_20270102-0100';var tried=false;
 try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
-if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270102-0001');location.replace(u.toString());}}
+if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270102-0100');location.replace(u.toString());}}
 }catch(e){}})();
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="firebase-sync.js?v=20270102-0001"></script>
+<script src="xp-system.js?v=20270102-0100"></script>
+<script src="firebase-sync.js?v=20270102-0100"></script>
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
 <title>NEETXSTAR — NEET 2027 Practice</title>
 <meta name="description" content="Free NEET 2027 CBT practice, guess tests, diagram questions and NCERT rapid revision.">
@@ -191,6 +192,18 @@ html.tg-app #hiitGate{height:100%}
 .group-label{margin:20px 2px 8px;font-size:.78rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#94a3b8)}
 .group-label:first-child{margin-top:4px}
 .lb-av{width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;font-size:1.1rem;font-weight:900;color:#04241b;vertical-align:middle;margin-right:8px;flex:0 0 auto}
+.xp-card{background:linear-gradient(135deg,rgba(251,191,36,.16),rgba(34,211,165,.12));border:1px solid rgba(251,191,36,.45);border-radius:18px;padding:16px;margin-top:14px}
+.xp-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.xp-lv{font-size:1.15rem;font-weight:900}.xp-badge{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#3a2400;font-weight:900;border-radius:999px;padding:5px 12px;font-size:.8rem}
+.xp-bar{height:12px;border-radius:999px;background:rgba(148,163,184,.25);overflow:hidden;margin:10px 0 6px}
+.xp-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#22d3a5)}
+.xp-sub{color:var(--muted);font-weight:700;font-size:.85rem}
+.week-chart{display:flex;align-items:flex-end;gap:8px;height:130px;padding:14px 6px 0}
+.week-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.week-bar{width:100%;max-width:38px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#22d3a5,#0ea5a4);min-height:3px}
+.week-bar.today{background:linear-gradient(180deg,#fbbf24,#f59e0b)}
+.week-col small{color:var(--muted);font-weight:800;font-size:.68rem}
+.week-col b{font-size:.68rem}
 </style>
 </head>
 <body>
@@ -207,7 +220,7 @@ html.tg-app #hiitGate{height:100%}
 <div class="cd-card"><div class="cd-head"><span>NEET UG 2027 Countdown</span><span class="cd-badge">NEETXSTAR</span></div>
 <div class="countdown" id="countdown"></div>
 <p class="cd-note">Expected: 2 May 2027 (tentative — confirm from NTA)</p></div>
-<div id="lastScore"></div><h1 class="page" style="margin-top:16px">Menu</h1><div class="rows" id="menuRows"></div><h1 class="page" style="margin-top:18px">Quick Access</h1><div class="searchbar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="search" type="search" placeholder="Search tests…"></div>
+<div id="xpCard"></div><div id="lastScore"></div><h1 class="page" style="margin-top:16px">Menu</h1><div class="rows" id="menuRows"></div><h1 class="page" style="margin-top:18px">Quick Access</h1><div class="searchbar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="search" type="search" placeholder="Search tests…"></div>
 <div class="pills">
 <button class="fbtn on" data-f="all">All</button><button class="fbtn" data-f="biology">Biology</button><button class="fbtn" data-f="chemistry">Chemistry</button><button class="fbtn" data-f="guess">Guess</button><button class="fbtn" data-f="neettest">NEET Test</button>
 </div>
@@ -433,24 +446,46 @@ var rev=DEMO.map(function(q,i){var st;if(ans[i]<0){sk++;st='<span>Skipped</span>
 return '<div class="rev"><b>Q'+(i+1)+' ('+q.s+')</b> '+st+'<br>'+q.q+'<br>Your answer: '+(ans[i]<0?'—':'ABCD'[ans[i]]+'. '+q.o[ans[i]])+'<br><span class="ok">Correct: '+'ABCD'[q.a]+'. '+q.o[q.a]+'</span><br><span style="color:var(--muted)">'+q.e+'</span></div>';}).join('');
 var run=document.getElementById('demoRun');if(run)run.classList.add('hidden');
 var r=document.getElementById('demoResult');if(!r)return;r.classList.remove('hidden');
-saveResult({test:'Free Demo CBT',slug:'demo',score:score,max:80,acc:(cor+wr?Math.round(cor/(cor+wr)*100):0),cor:cor,wr:wr,sk:sk,weak:[]});
+var _xp=window.NXXP?NXXP.award({test:'Free Demo CBT',slug:'demo',cor:cor,wr:wr,sk:sk,secs:600-secs}):null;
+saveResult({test:'Free Demo CBT',slug:'demo',score:score,max:80,acc:(cor+wr?Math.round(cor/(cor+wr)*100):0),cor:cor,wr:wr,sk:sk,weak:[],xp:_xp?_xp.xp:0,secs:600-secs});
 r.innerHTML='<h3 style="text-align:center">Score: '+score+' / 80</h3><p style="text-align:center;color:var(--muted);font-weight:700">Correct '+cor+' · Wrong '+wr+' · Skipped '+sk+'</p>'+rev+'<button class="big-btn" onclick="startDemo()">Retake Demo</button>';}
 
 /* analytics / community / profile / planner (localStorage only, no fake data) */
 function getResults(){try{return JSON.parse(localStorage.getItem('neetxstar_results_v1')||'[]');}catch(e){return[];}}
+
+function xpCardHTML(){if(!window.NXXP)return'';var st=NXXP.stats();
+ return '<a class="xp-card" href="#analytics" style="display:block;color:inherit"><div class="xp-top"><span class="xp-lv">⭐ Level '+st.level+'</span><span class="xp-badge">'+st.totalXP.toLocaleString()+' XP</span></div>'
+ +'<div class="xp-bar"><div class="xp-fill" style="width:'+st.levelPct+'%"></div></div>'
+ +'<div class="xp-sub">Level '+(st.level+1)+' ke liye '+(st.levelNeed-st.levelInto)+' XP aur · 🔥 '+st.streak+' din streak</div>'
+ +'<div class="xp-sub" style="margin-top:6px">Is hafte (Mon–Sun): <b>'+st.week.xp+' XP</b> · ⏱ '+NXXP.fmtTime(st.week.secs)+' practice · '+st.week.q+' questions · Aaj: '+NXXP.fmtTime(st.today.secs)+'</div></a>';}
+function renderXP(){var el=document.getElementById('xpCard');if(el)el.innerHTML=xpCardHTML();}
+function weeklyHTML(){if(!window.NXXP)return'';var st=NXXP.stats();
+ var maxSecs=Math.max.apply(null,st.days.map(function(d){return d.secs;}).concat([60]));
+ var chart='<div class="week-chart">'+st.days.map(function(d){
+  var h=Math.max(3,Math.round(d.secs/maxSecs*78));
+  return '<div class="week-col"><b>'+(d.secs?NXXP.fmtTime(d.secs):'')+'</b><div class="week-bar'+(d.today?' today':'')+'" style="height:'+h+'px"></div><small>'+d.label+(d.today?' •':'')+'</small><small>'+d.xp+' XP</small></div>';}).join('')+'</div>';
+ var prev=st.prevWeek?'<p class="about">Pichhla hafta: '+st.prevWeek.xp+' XP · ⏱ '+NXXP.fmtTime(st.prevWeek.secs)+' · '+st.prevWeek.q+' questions · '+st.prevWeek.tests+' tests. Naya hafta Monday se fresh shuru hota hai — all-time XP aur Level kabhi reset nahi hota.</p>'
+  :'<p class="about">Weekly XP aur practice time har Monday fresh shuru hota hai. All-time XP aur Level kabhi reset nahi hota.</p>';
+ return '<div class="group-label">⭐ XP & Level</div>'+xpCardHTML()
+ +'<div class="stat-grid" style="margin-top:12px"><div class="stat"><b>'+st.totalXP.toLocaleString()+'</b><span>Total XP</span></div><div class="stat"><b>🔥 '+st.streak+'</b><span>Din streak</span></div><div class="stat"><b>'+NXXP.fmtTime(st.totalSecs)+'</b><span>Total practice</span></div></div>'
+ +'<div class="group-label">Is Hafte ki Practice (Mon–Sun)</div>'
+ +'<div class="stat-grid"><div class="stat"><b>'+st.week.xp+'</b><span>Weekly XP</span></div><div class="stat"><b>'+NXXP.fmtTime(st.week.secs)+'</b><span>Weekly time</span></div><div class="stat"><b>'+st.week.q+'</b><span>Questions</span></div></div>'
+ +'<div class="pf-card">'+chart+'</div>'+prev
+ +'<p class="about">XP rules: sahi jawab +5 XP · test complete (aadha attempt) +50 · HIIT complete +100 bonus · din ke pehle test par streak bonus. XP sirf test submit karne par milta hai.</p>';}
+
 function saveResult(r){try{var a=getResults();r.date=new Date().toISOString();a.unshift(r);localStorage.setItem('neetxstar_results_v1',JSON.stringify(a.slice(0,100)));}catch(e){} if(window.NXFB)NXFB.saveResultCloud(r);}
 function escH(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function fmtDate(d){try{return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' '+new Date(d).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});}catch(e){return '';}}
-function renderLast(){var el=document.getElementById('lastScore');if(!el)return;var a=getResults();
+function renderLast(){renderXP();var el=document.getElementById('lastScore');if(!el)return;var a=getResults();
 if(!a.length){el.innerHTML='<a class="row" href="#mock" style="margin-top:14px"><span class="num" style="margin:0">03</span><span class="rt"><b>Pehla mock test do</b><span>Score yahan dashboard par dikhega</span></span><span class="chev">›</span></a>';return;}
 var r=a[0];el.innerHTML='<a class="row" href="#analytics" style="margin-top:14px"><span class="num" style="margin:0">04</span><span class="rt"><b>Last score: '+r.score+' / '+r.max+'</b><span>'+escH(r.test)+' · Accuracy '+r.acc+'% · '+fmtDate(r.date)+'</span></span><span class="chev">›</span></a>';}
 function renderAnalytics(){var el=document.getElementById('analyticsBody');if(!el)return;var a=getResults();
-if(!a.length){el.innerHTML='<div class="empty-box">Abhi koi test attempt nahi hua.<br>Pehla test do, score aur weak chapters yahan dikhenge.<br><br><a class="big-btn" href="#mock">Mock Tests kholo →</a></div>';return;}
+if(!a.length){el.innerHTML=weeklyHTML()+'<div class="empty-box" style="margin-top:14px">Abhi koi test attempt nahi hua.<br>Pehla test do, score aur weak chapters yahan dikhenge.<br><br><a class="big-btn" href="#mock">Mock Tests kholo →</a></div>';return;}
 var best=Math.max.apply(null,a.map(function(r){return r.max?r.score/r.max*100:0;}));
 var avg=a.reduce(function(t,r){return t+(r.acc||0);},0)/a.length;
 var weak={};a.forEach(function(r){(r.weak||[]).forEach(function(w){weak[w.c]=(weak[w.c]||0)+(w.wr||0)+(w.sk||0);});});
 var weakList=Object.keys(weak).sort(function(x,y){return weak[y]-weak[x];}).slice(0,8);
-el.innerHTML='<div class="group-label">Overview</div><div class="stat-grid"><div class="stat"><b>'+a.length+'</b><span>Tests</span></div><div class="stat"><b>'+Math.round(best)+'%</b><span>Best score</span></div><div class="stat"><b>'+Math.round(avg)+'%</b><span>Avg accuracy</span></div></div>'
+el.innerHTML=weeklyHTML()+'<div class="group-label">Overview</div><div class="stat-grid"><div class="stat"><b>'+a.length+'</b><span>Tests</span></div><div class="stat"><b>'+Math.round(best)+'%</b><span>Best score</span></div><div class="stat"><b>'+Math.round(avg)+'%</b><span>Avg accuracy</span></div></div>'
 +(weakList.length?'<div class="group-label">Weak Chapters</div><div class="rows" style="margin-bottom:16px">'+weakList.map(function(c){return '<div class="hist-row"><div><b>'+escH(c)+'</b><small>Galat + skipped: '+weak[c]+'</small></div><a class="sbtn" href="#practice">Practice</a></div>';}).join('')+'</div>':'')
 +'<div class="group-label">Test History</div>'+a.map(function(r){return '<div class="hist-row"><div><b>'+escH(r.test)+'</b><small>'+fmtDate(r.date)+' · Correct '+r.cor+' · Wrong '+r.wr+' · Skipped '+r.sk+'</small></div><div style="text-align:right"><b>'+r.score+' / '+r.max+'</b><small>Accuracy '+r.acc+'%</small></div></div>';}).join('')
 +'<p class="about">'+((window.NXFB&&NXFB.user)?'Login hai — score cloud me save hota hai, dusre phone par bhi dikhega ✓':'Login karne par score cloud me save hoga aur dusre phone par bhi dikhega. Profile me jaakar Gmail se register karo.')+'</p>';}
@@ -473,7 +508,7 @@ if(window.NXFB&&NXFB.user){
  NXFB.loadLeaderboard(function(err,rows){
   var b=document.getElementById('lbBody');if(!b)return;
   if(err||!rows.length){b.innerHTML='<div class="empty-box">Abhi leaderboard me koi score nahi hai.<br>Pehla test do — tumhara naam sabse upar aayega 🏆</div>';return;}
-  b.innerHTML=rows.map(function(r,i){var av=r.avatarEmoji?escH(r.avatarEmoji):escH(String(r.name||'A').trim().charAt(0).toUpperCase()||'A');var meta=[r.classLevel?('Class '+r.classLevel):'',r.targetYear?('NEET '+r.targetYear):'',r.bestTest||'',((r.testsCount||0))+' tests'].filter(Boolean).join(' · ');return '<div class="hist-row"><div style="display:flex;align-items:center;min-width:0"><span class="lb-av" style="background:'+escH(r.avatarColor||'linear-gradient(135deg,#22d3a5,#38bdf8)')+'">'+av+'</span><span><b>#'+(i+1)+' '+escH(r.name||'Aspirant')+'</b><small>'+escH(meta)+'</small></span></div><div style="text-align:right"><b>'+(r.bestScore||0)+' / '+(r.bestMax||0)+'</b><small>'+(r.bestPct||0)+'% best</small></div></div>';}).join('')
+  b.innerHTML=rows.map(function(r,i){var av=r.avatarEmoji?escH(r.avatarEmoji):escH(String(r.name||'A').trim().charAt(0).toUpperCase()||'A');var meta=[r.level?('⭐ Lv '+r.level+' · '+(r.xp||0)+' XP'):'',r.streak?('🔥 '+r.streak):'',r.classLevel?('Class '+r.classLevel):'',r.targetYear?('NEET '+r.targetYear):'',r.bestTest||'',((r.testsCount||0))+' tests'].filter(Boolean).join(' · ');return '<div class="hist-row"><div style="display:flex;align-items:center;min-width:0"><span class="lb-av" style="background:'+escH(r.avatarColor||'linear-gradient(135deg,#22d3a5,#38bdf8)')+'">'+av+'</span><span><b>#'+(i+1)+' '+escH(r.name||'Aspirant')+'</b><small>'+escH(meta)+'</small></span></div><div style="text-align:right"><b>'+(r.bestScore||0)+' / '+(r.bestMax||0)+'</b><small>'+(r.bestPct||0)+'% best</small></div></div>';}).join('')
   +'<p class="about">Ye asli leaderboard hai — sab logged-in students ke best scores. Test dene par tumhara score apne aap update hoga.</p>';
  });
  return;
@@ -544,22 +579,23 @@ if(u){
  account='<div class="row"><span class="avatar" style="width:44px;height:44px">N</span><span class="rt"><b>Hello, Aspirant</b><span>Pehli baar Gmail se register karo — score hamesha safe rahega</span></span></div>'
   +gmailFirstHTML('nxName');
 }
-el.innerHTML='<div class="group-label">Account</div><div class="rows">'+account+'</div><div class="group-label">App Settings</div><div class="rows">'
+el.innerHTML='<div class="group-label">Account</div><div class="rows">'+account+'</div>'+(window.NXXP?'<div class="group-label">⭐ Level & XP</div>'+xpCardHTML():'')+'<div class="group-label">App Settings</div><div class="rows">'
 +'<div class="row"><span class="num" style="margin:0">✓</span><span class="rt"><b>Verification status</b><span>'+adsStatus()+'</span></span></div>'
 +'<button class="row" onclick="toggleTheme()"><span class="num" style="margin:0">◐</span><span class="rt"><b>Theme</b><span>Abhi '+(light?'Light':'Dark')+' hai — badalne ke liye tap karo</span></span><span class="chev">›</span></button>'
 +'<a class="row" href="https://t.me/NEETXSTAR" target="_blank" rel="noopener"><span class="num" style="margin:0">✈</span><span class="rt"><b>NEETXSTAR Telegram</b><span>Daily practice aur updates</span></span><span class="chev">›</span></a>'
-+'<button class="row" onclick="resetProgress()"><span class="num" style="margin:0;color:#fb7185">↺</span><span class="rt"><b>Reset progress</b><span>'+a.length+' test results + planner ticks delete honge (sirf is phone se)</span></span><span class="chev">›</span></button>'
++'<button class="row" onclick="resetProgress()"><span class="num" style="margin:0;color:#fb7185">↺</span><span class="rt"><b>Reset progress</b><span>'+a.length+' test results, XP aur planner ticks delete honge (sirf is phone se)</span></span><span class="chev">›</span></button>'
 +'</div><div class="group-label">Help</div><div id="faqList2"></div>'
 +'<p class="about">NEETXSTAR · tg@NEETXSTAR<br>Predicted practice only — not an official/leaked paper. No rank guarantee. Confirm syllabus &amp; dates from NTA.</p>';
 var f=document.getElementById('faqList2');
 f.innerHTML=FAQ.map(function(x){return '<div class="faq-item"><button class="faq-q">'+x[0]+'<span>›</span></button><div class="faq-a">'+x[1]+'</div></div>';}).join('');
 f.querySelectorAll('.faq-q').forEach(function(b){b.onclick=function(){b.parentElement.classList.toggle('open');};});
 updateGreeting();}
+document.addEventListener('nxxp',function(){try{renderXP();if(curView==='analytics')renderAnalytics();if(curView==='profile')renderProfile();}catch(e){}});
 document.addEventListener('nxfb-auth',function(){try{updateGreeting();renderLists();renderLast();if(curView==='profile')renderProfile();if(curView==='community')renderCommunity();if(curView==='analytics')renderAnalytics();if(curView==='detail'&&window._detailId&&byId[window._detailId])document.getElementById('detailBody').innerHTML=detailHTML(byId[window._detailId]);}catch(e){}});
 function toggleTheme(){var on=document.body.classList.toggle('light');try{localStorage.setItem('neetxstar_theme',on?'light':'dark');}catch(e){}renderProfile();}
 try{if(localStorage.getItem('neetxstar_theme')==='light')document.body.classList.add('light');}catch(e){}
 function resetProgress(){if(!confirm('Saare test results aur planner ticks delete kar dein?'))return;
-try{localStorage.removeItem('neetxstar_results_v1');localStorage.removeItem('neetxstar_planner_v1');}catch(e){}
+try{localStorage.removeItem('neetxstar_results_v1');localStorage.removeItem('neetxstar_planner_v1');if(window.NXXP)NXXP.reset();}catch(e){}
 renderProfile();renderLast();alert('Progress reset ho gaya.');}
 var PLAN_WEEKS=['Week 1–2: Biology Class 11 chapters + IOC daily recall','Week 3–4: Biology Class 12 + Diagram Explained points','Week 5–6: Tier-1 Guess chapter tests + weak chapter repair','Week 7–8: PYQ 2026 + 2025 full papers, mistake analysis','Week 9–10: PYQ 2024 + 2023 + AIR-1 Paper 180','Week 11: Institute mock (Abhyaas) + full revision','Week 12: Sirf weak chapters + flashcards + diagram points','Har chapter: R1 (1 din) → R3 (3 din) → R7 (7 din) → R21 (21 din) revision'];
 function renderPlanner(){var el=document.getElementById('plannerBody');if(!el)return;var done={};

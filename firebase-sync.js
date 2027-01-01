@@ -148,11 +148,17 @@ NX.setHiitUnlocked=function(){
  try{localStorage.setItem(cloudKey(NX.user.uid),'1');localStorage.removeItem('neetxstar_hiit_cloud');}catch(e){}
  db.collection('users').doc(NX.user.uid).set({hiitUnlocked:true,hiitUnlockedAt:new Date().toISOString()},{merge:true}).catch(function(){});
 };
+NX.syncXP=function(st,raw){
+ if(!NX.user||!st)return;var uid=NX.user.uid;
+ var pub={xp:st.totalXP,level:st.level,weeklyXP:st.week.xp,weekKey:st.weekKey,streak:st.streak,totalSecs:st.totalSecs};
+ db.collection('users').doc(uid).set(Object.assign({},pub,{xpState:raw||null}),{merge:true}).catch(function(){});
+ db.collection('leaderboard').doc(uid).set(pub,{merge:true}).catch(function(){});
+};
 NX.saveResultCloud=function(r){
  if(!NX.user||!r)return;
  var uid=NX.user.uid;
  var pct=r.max?Math.round(r.score/r.max*1000)/10:0;
- var doc={uid:uid,test:r.test||'',slug:r.slug||'',score:r.score||0,max:r.max||0,pct:pct,acc:r.acc||0,cor:r.cor||0,wr:r.wr||0,sk:r.sk||0,weak:r.weak||[],date:r.date||new Date().toISOString(),createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+ var doc={uid:uid,test:r.test||'',slug:r.slug||'',score:r.score||0,max:r.max||0,pct:pct,acc:r.acc||0,cor:r.cor||0,wr:r.wr||0,sk:r.sk||0,weak:r.weak||[],xp:r.xp||0,secs:r.secs||0,date:r.date||new Date().toISOString(),createdAt:firebase.firestore.FieldValue.serverTimestamp()};
  db.collection('results').add(doc).catch(function(e){console.warn('result save fail',e);});
  var ref=db.collection('leaderboard').doc(uid);
  ref.get().then(function(snap){
@@ -169,7 +175,7 @@ NX.loadLeaderboard=function(cb){
 };
 function mergeCloudResults(uid){
  db.collection('results').where('uid','==',uid).limit(100).get().then(function(qs){
-  var cloud=[];qs.forEach(function(d){var x=d.data();cloud.push({test:x.test,slug:x.slug,score:x.score,max:x.max,acc:x.acc,cor:x.cor,wr:x.wr,sk:x.sk,weak:x.weak||[],date:x.date});});
+  var cloud=[];qs.forEach(function(d){var x=d.data();cloud.push({test:x.test,slug:x.slug,score:x.score,max:x.max,acc:x.acc,cor:x.cor,wr:x.wr,sk:x.sk,weak:x.weak||[],xp:x.xp||0,secs:x.secs||0,date:x.date});});
   if(!cloud.length)return;
   var local=[];try{local=JSON.parse(localStorage.getItem('neetxstar_results_v1')||'[]');}catch(e){}
   var seen={};local.forEach(function(r){seen[r.date+'|'+r.test+'|'+r.score]=1;});
@@ -197,6 +203,7 @@ auth.onAuthStateChanged(function(user){
    NX.profile=Object.assign({},NX.profile,prof);saveLocalProfile();
    ref.set({name:NX.profile.name,email:user.email||'',photo:user.photoURL||'',anonymous:!!user.isAnonymous,lastLogin:new Date().toISOString()},{merge:true}).catch(function(){});
    db.collection('leaderboard').doc(user.uid).set({name:NX.profile.name,avatarEmoji:NX.profile.avatarEmoji||'',avatarColor:NX.profile.avatarColor||'',classLevel:NX.profile.classLevel||'',targetYear:NX.profile.targetYear||''},{merge:true}).catch(function(){});
+   if(snap.exists&&snap.data().xpState&&window.NXXP){NXXP.mergeCloud(snap.data().xpState);try{NX.syncXP(NXXP.stats(),NXXP.raw());}catch(e){}}
    if(snap.exists&&snap.data().hiitUnlocked){
     NX.hiitCloud=true;NX.hiitUid=user.uid;
     try{localStorage.setItem(cloudKey(user.uid),'1');}catch(e){}
