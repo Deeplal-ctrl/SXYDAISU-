@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <link rel="preconnect" href="https://telegram.org"><link rel="preconnect" href="https://libtl.com"><link rel="dns-prefetch" href="https://www.gstatic.com">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<meta name="sx-build" content="20270102-1600">
+<meta name="sx-build" content="20270102-1700">
 <script>
 (function(){try{var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
 var inTG=!!(tg&&(tg.initData||(tg.initDataUnsafe&&tg.initDataUnsafe.user)||(tg.platform&&tg.platform!=='unknown')))||/tgWebAppData|tgWebAppPlatform|tgWebAppVersion/.test((location.hash||'')+(location.search||''));if(!inTG)return;
 document.documentElement.classList.add('tg-app');var u=new URL(location.href);
-if(u.searchParams.get('v')!=='20270102-1600'){var key='sx_build_20270102-1600';var tried=false;
+if(u.searchParams.get('v')!=='20270102-1700'){var key='sx_build_20270102-1700';var tried=false;
 try{tried=sessionStorage.getItem(key)==='1';}catch(e){}
-if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270102-1600');location.replace(u.toString());}}
+if(!tried){try{sessionStorage.setItem(key,'1');}catch(e){}u.searchParams.set('v','20270102-1700');location.replace(u.toString());}}
 }catch(e){}})();
 </script>
-<script src="xp-system.js?v=20270102-1600"></script>
-<script src="perf.js?v=20270102-1600" defer></script>
+<script src="xp-system.js?v=20270102-1700"></script>
+<script src="perf.js?v=20270102-1700" defer></script>
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
 <title>NEETXSTAR — Practice Daily. Rank Higher.</title>
 <meta name="description" content="Free NEET 2027 CBT practice, guess tests, diagram questions and NCERT rapid revision.">
@@ -222,7 +222,7 @@ html.tg-app #hiitGate{height:100%}
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
 <link rel="apple-touch-icon" href="brand/logo.svg">
-<link rel="stylesheet" href="brand.css?v=20270102-1600">
+<link rel="stylesheet" href="brand.css?v=20270102-1700">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NEETXSTAR">
 <meta property="og:title" content="NEETXSTAR — Practice Daily. Rank Higher.">
@@ -326,6 +326,7 @@ var ITEMS=[
 {id:'pyq-2017',view:'mock',cat:'neettest pyq',icon:'paper',color:'#facc15',name:'NEET 2017 PYQ',sub:'7 May 2017 · Code A · 180 Q · 720 marks',chips:['180 questions','720 marks','180 minutes'],bullets:['Physics · Chemistry · Botany · Zoology','Exam mode 180 min / Speed 90 min','Official final key + solution review'],link:'cbt.html?test=pyq-2017',hidden:true},
 {id:'priority-a',view:'mock',cat:'neettest pyq',icon:'trophy',color:'#22d3a5',name:'Priority A PYQ CBT',sub:'Physics 10 chapters · 1,747 questions · solutions + concepts',chips:['1,747 questions','10 chapters','Chapter + Full test'],bullets:['JEE Main 2020–2024 PYQs, chapter-wise CBT','Answer key + concept-clear notes review me','Source: Eduniti Priority A PYQs'],link:'priority-a.html'},
 {id:'priority-b',view:'mock',cat:'neettest pyq',icon:'trophy',color:'#38bdf8',name:'Priority B PYQ CBT',sub:'Physics 7 chapters · 769 questions · solutions + concepts',chips:['769 questions','7 chapters','Single practice'],bullets:['JEE Main 2020–2024 PYQs, chapter-wise CBT','Har question solution + concept clear','Source: Eduniti Priority B PYQs'],link:'priority-b.html'},
+{id:'priority-c',view:'mock',cat:'neettest pyq',icon:'trophy',color:'#facc15',name:'Priority C PYQ CBT',sub:'Physics 7 chapters · 590 questions · solutions + concepts',chips:['590 questions','7 chapters','Single practice'],bullets:['JEE Main 2020–2024 PYQs, chapter-wise CBT','Har question solution + concept clear','Source: Eduniti Priority C PYQs'],link:'priority-c.html'},
 {id:'aakash',view:'mock',cat:'neettest',icon:'paper',color:'#38bdf8',name:'Aakash Tests',sub:'180 Q · 720 marks',type:'institute'},
 {id:'pw',view:'mock',cat:'neettest',icon:'paper',color:'#a78bfa',name:'PW Tests',sub:'180 Q · 720 marks',type:'institute'},
 {id:'newlight',view:'mock',cat:'neettest',icon:'paper',color:'#fbbf24',name:'New Light Tests',sub:'180 Q · 720 marks',type:'institute'},
@@ -380,7 +381,7 @@ function renderLists(){
 document.getElementById('tiles').innerHTML=['bio-hiit','bio-neighbour','pyq-nichod','chem180','pyq','biology','air1'].map(function(id){return byId[id];}).filter(Boolean).map(tileHTML).join('');
 document.getElementById('studyRows').innerHTML=groupHTML('PYQ Papers',['pyq','pyq-nichod'])+groupHTML('Notes & Diagrams',['diagram-explained'])+groupHTML('Plan & PDF',['plan']);
 document.getElementById('practiceRows').innerHTML=groupHTML('Biology Practice',['biology','deep','tier1','tier2','bio-neighbour'])+groupHTML('Chemistry Practice',['chem180','ioc'])+groupHTML('Diagram Practice',['diagram','diagram-all'])+groupHTML('Try First',['demo']);
-document.getElementById('mockRows').innerHTML=groupHTML('Daily HIIT',['bio-hiit'])+groupHTML('Full Papers',['air1','pyq','priority-a','priority-b'])+groupHTML('Institute Tests',['aakash','pw','newlight','allen','sarvam']);
+document.getElementById('mockRows').innerHTML=groupHTML('Daily HIIT',['bio-hiit'])+groupHTML('Full Papers',['air1','pyq','priority-a','priority-b','priority-c'])+groupHTML('Institute Tests',['aakash','pw','newlight','allen','sarvam']);
 document.getElementById('revisionRows').innerHTML=groupHTML('Flashcards & Recall',['flash','recall'])+groupHTML('Revision Planner',['planner']);
 }
 renderLists();

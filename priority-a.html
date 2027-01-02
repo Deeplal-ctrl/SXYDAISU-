@@ -5,7 +5,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
 <title>NEETXSTAR — Priority A PYQ CBT</title>
-<link rel="icon" href="brand/favicon.svg"><link rel="stylesheet" href="brand.css?v=20270102-1600">
+<link rel="icon" href="brand/favicon.svg"><link rel="stylesheet" href="brand.css?v=20270102-1700">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#070b14;color:#eef3ff;font-family:Inter,system-ui,sans-serif}
 .wrap{max-width:900px;margin:0 auto;padding:14px 14px 50px}
@@ -92,9 +92,9 @@ CHAPTERS.forEach(c=>{
 function start(c){
  cur=c;idx=0;score=0;attempted={};
  const load=(src,cb)=>{const s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=cb;document.body.appendChild(s);};
- const go=()=>{if(window.PAFIG&&window.PAFIG[c.n]!==undefined){show();}else load('data/priority-a-q/fig'+c.n+'.js?v=20270102-1600',show);};
+ const go=()=>{if(window.PAFIG&&window.PAFIG[c.n]!==undefined){show();}else load('data/priority-a-q/fig'+c.n+'.js?v=20270102-1700',show);};
  if(window.PAQ&&window.PAQ[c.n]){go();return;}
- load('data/priority-a-q/ch'+c.n+'.js?v=20270102-1600',go);
+ load('data/priority-a-q/ch'+c.n+'.js?v=20270102-1700',go);
 }
 function show(){
  document.getElementById('home').style.display='none';

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://telegram.org"><link rel="preconnect" href="https://libtl.com"><link rel="dns-prefetch" href="https://www.gstatic.com">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://libtl.com/sdk.js" data-zone="12610161" data-sdk="show_12610161"></script>
+<title>NEETXSTAR — Priority C PYQ CBT</title>
+<link rel="icon" href="brand/favicon.svg"><link rel="stylesheet" href="brand.css?v=20270102-1700">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070b14;color:#eef3ff;font-family:Inter,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:14px 14px 50px}
+.top{display:flex;align-items:center;gap:10px;padding:8px 0 14px}.top b{font-size:1.2rem}.top b i{color:#22d3a5;font-style:normal}
+.back{margin-left:auto;background:#111a2e;border:1px solid #2a3a5c;color:#fff;text-decoration:none;font-weight:800;padding:9px 16px;border-radius:999px}
+.hero{background:linear-gradient(160deg,#16223c,#0d1526);border:1px solid #22345c;border-radius:20px;padding:20px}
+.hero h1{margin:0 0 6px;font-size:1.6rem}.hero p{color:#c7d4ee;margin:4px 0;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px}
+.card{background:#0d1526;border:1px solid #22345c;border-radius:16px;padding:16px}
+.card h3{margin:0 0 4px;font-size:1rem}.card p{color:#9fb0cc;margin:0 0 12px;font-weight:700;font-size:.85rem}
+.btn{background:#22d3a5;color:#04241b;border:0;font-weight:900;padding:11px 18px;border-radius:999px;cursor:pointer;font-size:.95rem}
+.btn2{background:#111a2e;color:#fff;border:1px solid #2a3a5c;font-weight:800;padding:11px 18px;border-radius:999px;cursor:pointer}
+.qbox{background:#0d1526;border:1px solid #22345c;border-radius:18px;padding:20px;margin-top:14px}
+.qmeta{color:#7ef0cd;font-weight:800;font-size:.85rem}
+.qtext{font-size:1.08rem;line-height:1.65;margin:12px 0 18px;white-space:pre-wrap}
+.opt{display:block;width:100%;text-align:left;background:#111a2e;border:1.5px solid #2a3a5c;color:#eef3ff;border-radius:14px;padding:14px 16px;margin:10px 0;font-size:1rem;font-weight:700;cursor:pointer;line-height:1.5}
+.opt.sel{border-color:#38bdf8;background:#12304a}
+.opt.right{border-color:#22d3a5;background:#0a3527}
+.opt.wrong{border-color:#f87171;background:#3a1420}
+.sol{display:none;background:#0a2a20;border:1px solid #22d3a5;border-radius:14px;padding:16px;margin-top:16px;line-height:1.65}
+.sol.show{display:block}.sol h4{margin:0 0 6px;color:#7ef0cd}.sol .concept{color:#fde68a;margin-top:10px}
+.nav{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+input.num{width:100%;background:#111a2e;border:1.5px solid #2a3a5c;color:#fff;border-radius:14px;padding:14px;font-size:1.05rem;font-weight:700}
+.bar{height:8px;background:#16223c;border-radius:99px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:#22d3a5;width:0}
+.score{font-weight:900;color:#facc15}
+#tgGate{position:fixed;inset:0;height:100dvh;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(900px 500px at 20% 0%,rgba(0,200,140,.28),transparent 60%),radial-gradient(800px 500px at 90% 100%,rgba(124,92,255,.32),transparent 60%),rgba(5,10,24,.97)}
+html.tg-app #tgGate{height:100%}
+#tgGate .tg-card{width:min(420px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;text-align:center;background:rgba(13,22,44,.96);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:28px 22px;box-shadow:0 30px 80px rgba(0,0,0,.55);color:#eef4ff}
+#tgGate .tg-badge{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(0,200,140,.16);color:#2ee6a8;font-weight:800;font-size:.8rem}
+#tgGate h2{font-size:1.6rem;line-height:1.2;margin:16px 0 10px}
+#tgGate p{color:#b9c6e2;line-height:1.55;margin:0 0 8px}
+#tgGate .tg-join{display:block;margin:22px 0 12px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,#229ed9,#1b7fbf);color:#fff;font-weight:900;font-size:1.05rem}
+#tgGate .tg-continue{width:100%;padding:15px 20px;border-radius:16px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#8fa3c8;font-weight:900;cursor:not-allowed;opacity:.55}
+#tgGate .tg-continue.ready{background:linear-gradient(135deg,#00c88c,#00a86b);color:#fff;cursor:pointer;opacity:1;border-color:transparent}
+#tgGate .tg-note{font-size:.85rem;margin-top:14px;color:#7f90b5}
+body.tg-locked{overflow:hidden}
+</style></head><body><div class="wrap">
+<div class="top"><b>NEET<i>X</i>STAR</b><a class="back" href="index.html">← Back</a></div>
+<div id="home">
+ <div class="hero"><h1>Priority C — Physics PYQ Practice</h1>
+ <p>590 questions · 7 chapters · JEE Main 2020–2024</p>
+ <p>Ek-ek question practice karo — option choose karo, turant answer + solution + concept milega.</p>
+ <p style="color:#facc15">Source: Eduniti Priority C PYQs · tg@NEETXSTAR</p></div>
+ <div class="grid" id="chGrid"></div>
+</div>
+<div id="practice" style="display:none">
+ <div class="hero"><h1 id="chTitle" style="font-size:1.25rem"></h1>
+ <p><span id="prog"></span> · Score: <span class="score" id="score">0</span></p>
+ <div class="bar"><i id="barFill"></i></div></div>
+ <div class="qbox">
+  <div class="qmeta" id="qMeta"></div>
+  <div class="qtext" id="qText"></div><div id="qFig"></div>
+  <div id="opts"></div>
+  <div class="sol" id="solBox"><h4 id="solHead"></h4><div id="solText"></div><div class="concept" id="conceptText"></div></div>
+  <div class="nav">
+   <button class="btn2" onclick="move(-1)">← Prev</button>
+   <button class="btn" onclick="check()">Check Answer</button>
+   <button class="btn2" onclick="move(1)">Next →</button>
+   <button class="btn2" onclick="goHome()">Chapters</button>
+  </div>
+ </div>
+</div>
+</div>
+<script>
+const CHAPTERS=[
+ {n:1,name:"COM & Collision",q:74},
+ {n:2,name:"Rotational Motion",q:130},
+ {n:3,name:"Fluid Mechanics",q:94},
+ {n:4,name:"SHM",q:98},
+ {n:5,name:"Thermal Properties",q:40},
+ {n:6,name:"Wave Motion",q:66},
+ {n:7,name:"Wave Optics",q:88}];
+let cur=null,idx=0,sel=null,checked=false,score=0,attempted={};
+const grid=document.getElementById('chGrid');
+CHAPTERS.forEach(c=>{
+ const d=document.createElement('div');d.className='card';
+ d.innerHTML='<h3>Ch '+c.n+'. '+c.name+'</h3><p>'+c.q+' questions · single practice</p>';
+ const b=document.createElement('button');b.className='btn';b.textContent='Start Practice';
+ b.onclick=()=>start(c);d.appendChild(b);grid.appendChild(d);
+});
+function start(c){
+ cur=c;idx=0;score=0;attempted={};
+ const load=(src,cb)=>{const s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=cb;document.body.appendChild(s);};
+ const go=()=>{if(window.PCFIG&&window.PCFIG[c.n]!==undefined){show();}else load('data/priority-c-q/fig'+c.n+'.js?v=20270102-1700',show);};
+ if(window.PCQ&&window.PCQ[c.n]){go();return;}
+ load('data/priority-c-q/ch'+c.n+'.js?v=20270102-1700',go);
+}
+function show(){
+ document.getElementById('home').style.display='none';
+ document.getElementById('practice').style.display='block';
+ document.getElementById('chTitle').textContent='Ch '+cur.n+'. '+cur.name;render();
+}
+function qs(){return window.PCQ[cur.n];}
+function render(){
+ const list=qs(),q=list[idx];sel=null;checked=false;
+ document.getElementById('prog').textContent='Question '+(idx+1)+' / '+list.length;
+ document.getElementById('score').textContent=score;
+ document.getElementById('barFill').style.width=((idx+1)/list.length*100)+'%';
+ document.getElementById('qMeta').textContent='Q'+(idx+1)+' · '+cur.name;
+ document.getElementById('qText').textContent=q.q;
+ const fig=(window.PCFIG&&window.PCFIG[cur.n]||{})[idx];
+ document.getElementById('qFig').innerHTML=fig?'<img alt="Figure" style="max-width:100%;background:#fff;border-radius:14px;padding:8px;margin:6px 0 14px" src="data:image/jpeg;base64,'+fig+'">':'';
+ document.getElementById('solBox').className='sol';
+ const box=document.getElementById('opts');box.innerHTML='';
+ const opts=(q.options||[]).filter(o=>o&&String(o).trim());
+ if(opts.length){
+  opts.forEach((o,i)=>{
+   const b=document.createElement('button');b.className='opt';
+   b.textContent='ABCD'[i]+'.  '+o;
+   b.onclick=()=>{if(checked)return;sel=i;
+    box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');};
+   box.appendChild(b);
+  });
+ }else{
+  const inp=document.createElement('input');inp.className='num';inp.id='numAns';
+  inp.placeholder='Apna numeric answer likho';inp.inputMode='decimal';
+  box.appendChild(inp);
+ }
+ window.scrollTo(0,0);
+}
+function check(){
+ if(checked)return;
+ const q=qs()[idx];
+ const opts=(q.options||[]).filter(o=>o&&String(o).trim());
+ let ok=false,head='';
+ if(opts.length){
+  if(sel===null){alert('Pehle ek option choose karo');return;}
+  checked=true;
+  const btns=document.querySelectorAll('#opts .opt');
+  if(typeof q.answer==='number'&&q.answer>=0){
+   btns[q.answer]&&btns[q.answer].classList.add('right');
+   if(sel!==q.answer)btns[sel].classList.add('wrong');
+   ok=(sel===q.answer);
+   head=ok?'✅ Sahi jawab! +4':'❌ Galat — sahi jawab: '+'ABCD'[q.answer];
+  }else{head='ℹ️ Bonus / dropped question — solution dekho';}
+ }else{
+  const v=(document.getElementById('numAns').value||'').trim();
+  if(!v){alert('Answer likho');return;}
+  checked=true;
+  let ans=(typeof q.answer==='string'||typeof q.answer==='number')?String(q.answer):null;
+  if(ans===null){const m=String(q.solution||'').match(/(?:Numeric|Numerical) answer:\s*([-+]?[0-9]*\.?[0-9]+)/i);if(m)ans=m[1];}
+  if(ans!==null){ok=(parseFloat(v)===parseFloat(ans));head=ok?'✅ Sahi jawab! +4':'❌ Galat — sahi jawab: '+ans;}
+  else head='ℹ️ Answer solution me diya hai — khud check karo';
+ }
+ if(ok&&!attempted[idx]){score+=4;attempted[idx]=1;}
+ document.getElementById('score').textContent=score;
+ document.getElementById('solHead').textContent=head;
+ document.getElementById('solText').textContent='Solution: '+q.solution;
+ document.getElementById('conceptText').textContent='💡 Concept: '+q.concept;
+ document.getElementById('solBox').className='sol show';
+}
+function move(d){
+ const n=idx+d;
+ if(n<0||n>=qs().length)return;
+ idx=n;render();
+}
+function goHome(){
+ document.getElementById('practice').style.display='none';
+ document.getElementById('home').style.display='block';
+}
+</script><div id="tgGate" role="dialog" aria-modal="true" aria-labelledby="tgGateTitle">
+ <div class="tg-card">
+  <span class="tg-badge">FREE PRACTICE · NEET 2027</span>
+  <h2 id="tgGateTitle">Join NEETXSTAR on Telegram to unlock free practice</h2>
+  <p>All CBT tests, guess papers and NCERT rapid revision on this website are free for our Telegram students.</p>
+  <p><b>Step 1:</b> Join the channel &nbsp;·&nbsp; <b>Step 2:</b> Come back and continue</p>
+  <a class="tg-join" id="tgJoinBtn" href="https://t.me/NEETXSTAR" target="_blank" rel="noopener">✈ Join @NEETXSTAR on Telegram</a>
+  <button class="tg-continue" id="tgContinueBtn" disabled>I Joined — Continue →</button>
+  <p class="tg-note">Daily NEET practice, free sample PDF and updates are posted on Telegram first.</p>
+ </div>
+</div>
+<script>
+(function(){
+ // ===== Monetag Telegram Mini App rewarded ads config =====
+ // Monetag TMA rewarded interstitial zone (SDK tag in <head>).
+ // show_12610161() promise resolves after the ad is watched/closed.
+ var MONETAG_TMA_ZONE=12610161;
+ var ADS_REQUIRED=3;
+ var gate=document.getElementById('tgGate');
+ var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
+ function unlockPage(){
+   try{ gate.style.display='none'; }catch(e){}
+   document.body.classList.remove('tg-locked');
+   [document.documentElement,document.body].forEach(function(el){
+     el.style.overflow=''; el.style.overflowY=''; el.style.height='';
+     el.style.minHeight=''; el.style.position=''; el.style.top=''; el.style.width='';
+   });
+   if(gate.parentNode) gate.remove();
+   var fix=function(){
+     try{ document.body.style.display='none'; void document.body.offsetHeight; document.body.style.display=''; }catch(e){}
+     window.scrollTo(0,0); var am=document.getElementById('appMain'); if(am)am.scrollTop=0;
+     try{ requestAnimationFrame(function(){ window.scrollTo(0,0); var am=document.getElementById('appMain'); if(am)am.scrollTop=0; }); }catch(e){}
+     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+     try{ window.dispatchEvent(new Event('resize')); }catch(e){}
+   };
+   fix(); setTimeout(fix,60); setTimeout(fix,400);
+ }
+ if(tg&&tg.initData){
+   try{ tg.ready(); tg.expand(); }catch(e){} /* no requestFullscreen: breaks fixed layout in TG webview */
+   try{ tg.setHeaderColor('#070b14'); }catch(e){}
+   try{ tg.setBackgroundColor('#070b14'); }catch(e){}
+   document.body.classList.add('tg-miniapp');
+   document.documentElement.classList.add('tg-app');
+   /* Greeting always generic: no personal name shown */
+   try{ var g=document.getElementById('greetName'); if(g)g.textContent='Hello, Aspirant'; var el=document.getElementById('tgUser'); if(el)el.style.display='none'; }catch(e){}
+   // Daily verification (IST date): unlock sirf aaj ke liye, kal phir 3 ads.
+   function istStamp(){var t=new Date(Date.now()+19800000);return t.getUTCFullYear()+'-'+(t.getUTCMonth()+1)+'-'+t.getUTCDate();}
+   var stamp=istStamp();
+   /* App khula reh jaye aur IST midnight ho jaye to reload -> naye din ke 3 ads phir mangega */
+   setInterval(function(){if(istStamp()!==stamp)location.reload();},60000);
+   try{ if(localStorage.getItem('neetxstar_ads_verified')===stamp){ unlockPage(); return; } }catch(e){}
+   document.body.classList.add('tg-locked');
+   var done=0, busy=false;
+   gate.innerHTML='<div class="tg-card">'
+     +'<span class="tg-badge">VERIFICATION · NEET 2027</span>'
+     +'<h2>Watch 3 ads to unlock</h2>'
+     +'<p>Free practice unlock karne ke liye ek-ek karke <b>3 ads</b> dekho. Teeno complete hote hi website khul jayegi.</p>'
+     +'<div id="adsDots" style="display:flex;gap:10px;justify-content:center;margin:20px 0 8px"></div>'
+     +'<p id="adsProgress" style="font-weight:900;color:#2ee6a8;font-size:1.1rem">0 / 3 ads complete</p>'
+     +'<button id="adsWatchBtn" class="tg-continue ready" style="margin-top:14px">▶ Watch Ad 1 of 3</button>'
+     +'<p class="tg-note" id="adsNote">Ads one by one chalenge. Ad band karne ke baad agla ad aayega.</p>'
+     +'</div>';
+   var dots=document.getElementById('adsDots'), prog=document.getElementById('adsProgress'),
+       btn=document.getElementById('adsWatchBtn'), note=document.getElementById('adsNote');
+   function render(){
+     dots.innerHTML='';
+     for(var i=0;i<ADS_REQUIRED;i++){
+       var d=document.createElement('span');
+       d.textContent=i<done?'✓':String(i+1);
+       d.style.cssText='width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;'+(i<done?'background:linear-gradient(135deg,#00c88c,#00a86b);color:#fff':'background:rgba(255,255,255,.08);color:#8fa3c8;border:1px solid rgba(255,255,255,.22)');
+       dots.appendChild(d);
+     }
+     prog.textContent=done+' / '+ADS_REQUIRED+' ads complete';
+   }
+   render();
+   if(!MONETAG_TMA_ZONE){
+     btn.disabled=true; btn.classList.remove('ready');
+     btn.textContent='Ads setup pending';
+     note.textContent='Ads abhi setup ho rahe hain. Thodi der me wapas aao — NEETXSTAR par update milega.';
+     return;
+   }
+   function preloadAd(){
+     try{
+       var f=window['show_'+MONETAG_TMA_ZONE];
+       if(typeof f==='function'){ var r=f({type:'preload'}); if(r&&r.catch) r.catch(function(){}); }
+     }catch(e){}
+   }
+   preloadAd();
+   btn.addEventListener('click',function(){
+     if(busy||done>=ADS_REQUIRED) return;
+     var showFn=window['show_'+MONETAG_TMA_ZONE];
+     if(typeof showFn!=='function'){ note.textContent='Ad load nahi hua. Internet check karke dobara try karo.'; return; }
+     busy=true; btn.disabled=true; btn.textContent='Ad chal raha hai…';
+     // Monetag TMA rewarded interstitial: promise resolves after ad closes.
+     Promise.resolve(showFn()).then(function(){
+       done++; busy=false; render();
+       if(done>=ADS_REQUIRED){
+         try{ localStorage.setItem('neetxstar_ads_verified',stamp); }catch(e){}
+         btn.textContent='✓ Verification complete';
+         note.textContent='Ho gaya! Website khul rahi hai…';
+         setTimeout(unlockPage,600);
+       }else{
+         btn.disabled=false; btn.textContent='▶ Watch Ad '+(done+1)+' of '+ADS_REQUIRED;
+         preloadAd();
+       }
+     }).catch(function(){
+       busy=false; btn.disabled=false;
+       btn.textContent='▶ Watch Ad '+(done+1)+' of '+ADS_REQUIRED;
+       note.textContent='Ad complete nahi hua. Dobara try karo.';
+     });
+   });
+   return;
+ }
+ var KEY='neetxstar_joined_v1';
+ try{ if(localStorage.getItem(KEY)==='1'){ unlockPage(); return; } }catch(e){}
+ document.body.classList.add('tg-locked');
+ var join=document.getElementById('tgJoinBtn'), cont=document.getElementById('tgContinueBtn');
+ join.addEventListener('click',function(){ cont.disabled=false; cont.classList.add('ready'); cont.textContent='I Joined — Continue →'; });
+ cont.addEventListener('click',function(){ if(cont.disabled) return; try{localStorage.setItem(KEY,'1')}catch(e){} unlockPage(); });
+})();
+</script>
+</body></html>
