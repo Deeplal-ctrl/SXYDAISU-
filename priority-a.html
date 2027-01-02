@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEETXSTAR — Priority A PYQ CBT | Practice Daily. Rank Higher.</title>
+<meta name="description" content="Priority A Physics PYQs (JEE Main 2020–2024) chapter-wise CBT on NEETXSTAR — timer, palette, +4/-1 scoring, answer-key review and concept notes.">
+<link rel="icon" href="brand/favicon.svg">
+<link rel="stylesheet" href="brand.css">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% 0%,rgba(34,211,165,.16),transparent 60%),radial-gradient(800px 500px at 90% 0%,rgba(56,189,248,.14),transparent 60%),#070b14;color:#eef3ff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:#38bdf8}.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 40px}
+.top{display:flex;align-items:center;gap:12px;padding:10px 2px 14px}
+.top img{width:46px;height:46px;border-radius:13px}
+.word{font-weight:900;letter-spacing:.06em;font-size:1.25rem}.word b{color:#22d3a5}
+.tag{color:#9fb0cc;font-weight:700;font-size:.8rem}
+.back{margin-left:auto;background:#111a2e;border:1px solid rgba(148,184,255,.25);color:#eef3ff;text-decoration:none;font-weight:800;padding:10px 16px;border-radius:999px}
+.hero{background:linear-gradient(160deg,#16223c,#0d1526);border:1px solid rgba(148,184,255,.18);border-radius:22px;padding:22px}
+.hero h1{margin:4px 0 8px;font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.15}
+.hero h1 span{color:#22d3a5}.sub{color:#c7d4ee;line-height:1.6;font-weight:600;margin:6px 0}
+.credit{color:#facc15;font-weight:800}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chips span{background:rgba(34,211,165,.12);border:1px solid rgba(34,211,165,.35);color:#7ef0cd;border-radius:999px;padding:6px 12px;font-weight:800;font-size:.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px;margin-top:16px}
+.card{background:#111a2e;border:1px solid rgba(148,184,255,.16);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card.full{border-color:rgba(250,204,21,.55);background:linear-gradient(160deg,#1c2340,#111a2e)}
+.card h3{margin:0;font-size:1.05rem;line-height:1.35}.num{color:#38bdf8;font-weight:900;font-size:.8rem;letter-spacing:.08em}
+.meta{color:#9fb0cc;font-weight:700;font-size:.88rem;line-height:1.55}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;font-weight:900;padding:11px 16px;background:#1b2947;color:#eef3ff;border:1px solid rgba(148,184,255,.25)}
+button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+.btn-main{background:linear-gradient(135deg,#22d3a5,#38bdf8);color:#04121c;border:0;flex:1}
+.btn-gold{background:linear-gradient(135deg,#facc15,#f59e0b);color:#1c1200;border:0;flex:1}
+.btn-danger{background:#7f1d2d;border-color:#e11d48;color:#ffe4e6}
+.btn-sm{padding:8px 12px;font-size:.85rem;border-radius:10px}
+.hidden{display:none!important}
+.bar{position:sticky;top:0;z-index:50;background:rgba(7,11,20,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(148,184,255,.2);padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar .title{font-weight:900}.timer{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:900;font-size:1.15rem;background:#111a2e;border:1px solid rgba(34,211,165,.4);color:#7ef0cd;padding:7px 14px;border-radius:999px}
+.timer.low{color:#fda4af;border-color:#e11d48;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start;margin-top:14px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.panel{background:#111a2e;border:1px solid rgba(148,184,255,.16);border-radius:18px;padding:16px}
+.panel h3{margin:0 0 10px}
+.viewer{background:#0a101f;border:1px solid rgba(148,184,255,.16);border-radius:18px;overflow:hidden}
+.vtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid rgba(148,184,255,.14)}
+.vtools select{background:#1b2947;color:#eef3ff;border:1px solid rgba(148,184,255,.3);border-radius:10px;padding:8px;font:inherit;font-weight:700;max-width:210px}
+.pageinfo{font-weight:800;color:#c7d4ee;font-size:.9rem}
+.badge{background:rgba(250,204,21,.15);border:1px solid rgba(250,204,21,.5);color:#fde68a;border-radius:999px;padding:4px 10px;font-size:.75rem;font-weight:900}
+.imgbox{overflow:auto;max-height:78vh;background:#fff;text-align:center;position:relative}
+.imgbox img{display:block;margin:0 auto;max-width:none}
+.keylock{padding:48px 20px;background:#0d1526;color:#c7d4ee;text-align:center;line-height:1.6;font-weight:650}
+.keylock b{color:#facc15}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.opts button{padding:14px 0;font-size:1.05rem}.opts button.sel{background:linear-gradient(135deg,#22d3a5,#38bdf8);color:#04121c;border:0}
+.seg{display:flex;background:#0a101f;border:1px solid rgba(148,184,255,.2);border-radius:12px;overflow:hidden}
+.seg button{flex:1;background:transparent;border:0;border-radius:0;padding:10px}
+.seg button.sel{background:#1e3a5f;color:#7dd3fc}
+input[type=text],input[type=number]{width:100%;background:#0a101f;border:1px solid rgba(148,184,255,.3);color:#eef3ff;border-radius:12px;padding:13px;font:inherit;font-weight:800;font-size:1.05rem;margin:10px 0}
+.palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;max-height:46vh;overflow:auto;padding:2px}
+.palette button{padding:9px 0;font-size:.82rem;border-radius:9px;background:#24304d}
+.palette button.ans{background:#0f766e;color:#ccfbf1}
+.palette button.rev{background:#6d28d9;color:#ede9fe}
+.palette button.ansrev{background:linear-gradient(135deg,#0f766e 55%,#6d28d9 55%);color:#fff}
+.palette button.cur{outline:3px solid #facc15;outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;color:#9fb0cc;font-size:.78rem;font-weight:750;margin:10px 0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stat{background:#0d1526;border:1px solid rgba(148,184,255,.16);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.45rem}.stat span{color:#9fb0cc;font-weight:800;font-size:.78rem}
+details{background:#0d1526;border:1px solid rgba(148,184,255,.16);border-radius:14px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:900}details ul{line-height:1.65;color:#dbe6fb;padding-left:20px}
+details h4{margin:14px 0 4px;color:#7ef0cd}
+pre.key{white-space:pre-wrap;word-break:break-word;background:#070b14;border:1px solid rgba(148,184,255,.18);border-radius:12px;padding:12px;line-height:1.7;font-size:.92rem;color:#dbe6fb}
+.rrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#0d1526;border:1px solid rgba(148,184,255,.14);border-radius:12px;padding:10px 12px;margin:8px 0}
+.rrow .q{font-weight:900;min-width:86px}.rrow .a{color:#c7d4ee;font-weight:750;flex:1;min-width:130px}
+.mark-ok.sel{background:#0f766e;color:#ccfbf1;border-color:#22d3a5}.mark-no.sel{background:#7f1d2d;color:#ffe4e6;border-color:#e11d48}
+.modal{position:fixed;inset:0;background:rgba(2,6,16,.78);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .box{background:#111a2e;border:1px solid rgba(148,184,255,.3);border-radius:20px;padding:22px;max-width:460px;width:100%;line-height:1.6}
+.note{color:#9fb0cc;font-weight:650;line-height:1.6}.warn{color:#fde68a;font-weight:750;line-height:1.6}
+footer{text-align:center;color:#9fb0cc;font-weight:700;padding:22px 10px;line-height:1.7}
+</style></head><body>
+
+<div id="homeView">
+ <div class="wrap">
+  <div class="top"><img src="brand/logo.svg" alt="NEETXSTAR logo">
+    <div><div class="word">NEET<b>X</b>STAR</div><div class="tag">Practice Daily. Rank Higher.</div></div>
+    <a class="back" href="index.html">← Back</a></div>
+
+  <section class="hero">
+    <div class="num">PHYSICS • PRIORITY A • PYQ CBT</div>
+    <h1>Priority A PYQs — <span>10 Chapters, 1,676 Questions</span></h1>
+    <p class="sub">Chapter-wise computer-based test from the original question pages. Read each page, mark your answer in the palette, and submit for +4 / −1 scoring review.</p>
+    <p class="sub credit">Source: Eduniti Priority A PYQs (JEE Main 2020–2024)</p>
+    <div class="chips"><span>⏱ 2 min / question</span><span>MCQ +4 / −1</span><span>Numeric +4 / 0</span><span>Answer-key pages inside</span><span>Concept-clear notes</span></div>
+    <p class="note">How it works: question numbering in the source resets for every year/attempt, so the palette here runs continuously (Q1, Q2, …) in page order. Answer-key pages stay hidden during the test and open in review — check your answers against the key, tap ✓ Correct / ✗ Wrong, and your score updates instantly. In the key, option <b>1 = A, 2 = B, 3 = C, 4 = D</b> where numbers are printed.</p>
+  </section>
+
+  <div class="grid" id="chapterGrid"></div>
+  <footer>NEET<b style="color:#22d3a5">X</b>STAR • tg@NEETXSTAR<br>Source: Eduniti Priority A PYQs (JEE Main 2020–2024)</footer>
+ </div>
+</div>
+
+<div id="testView" class="hidden">
+ <div class="bar">
+   <button class="btn-sm" id="exitBtn">← Back</button>
+   <div class="title" id="testTitle"></div>
+   <div class="timer" id="timer">00:00</div>
+   <button class="btn-sm" id="pauseBtn">⏸ Pause</button>
+   <button class="btn-sm btn-danger" id="submitBtn">Submit Test</button>
+ </div>
+ <div class="wrap">
+  <div class="layout">
+   <div class="viewer">
+     <div class="vtools">
+       <button class="btn-sm" id="prevPage">◀ Page</button>
+       <span class="pageinfo" id="pageInfo"></span>
+       <button class="btn-sm" id="nextPage">Page ▶</button>
+       <select id="pageJump" aria-label="Jump to page"></select>
+       <span style="flex:1"></span>
+       <button class="btn-sm" id="zoomOut">−</button><span class="pageinfo" id="zoomInfo">100%</span>
+       <button class="btn-sm" id="zoomIn">+</button><button class="btn-sm" id="zoomFit">Fit</button>
+     </div>
+     <div class="imgbox" id="imgBox"><div class="keylock">Loading pages…</div></div>
+     <div class="vtools"><span class="note" id="pageHint">Tip: double-tap / double-click the page to zoom. Answer-key pages unlock after submit.</span></div>
+   </div>
+
+   <div>
+    <div class="panel">
+      <h3 id="qTitle">Question 1</h3>
+      <div class="seg"><button id="typeMcq" class="sel">MCQ (A–D)</button><button id="typeNum">Numeric</button></div>
+      <div class="opts" id="opts">
+        <button data-opt="A">A</button><button data-opt="B">B</button><button data-opt="C">C</button><button data-opt="D">D</button>
+      </div>
+      <div id="numBox" class="hidden"><input type="text" inputmode="decimal" id="numInput" placeholder="Type numeric answer (e.g. 25 or 2.5)"></div>
+      <div class="row">
+        <button class="btn-sm" id="clearBtn">Clear</button>
+        <button class="btn-sm" id="reviewBtn">★ Mark for Review</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn-sm" id="prevQ">◀ Prev Q</button>
+        <button class="btn-main btn-sm" id="saveNext">Save &amp; Next ▶</button>
+      </div>
+      <p class="note" id="ansState"></p>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h3>Answer Palette</h3>
+      <div class="legend">
+        <span><i class="dot" style="background:#0f766e"></i>Answered</span>
+        <span><i class="dot" style="background:#6d28d9"></i>Review</span>
+        <span><i class="dot" style="background:#24304d"></i>Not answered</span>
+        <span><i class="dot" style="background:#facc15"></i>Current</span>
+      </div>
+      <div class="palette" id="palette"></div>
+      <p class="note" id="palStats"></p>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div id="resultView" class="hidden">
+ <div class="bar">
+   <button class="btn-sm" id="resultBack">← Back</button>
+   <div class="title" id="resultTitle"></div>
+   <span style="flex:1"></span><button class="btn-sm" id="retakeBtn">↻ Retake</button>
+ </div>
+ <div class="wrap">
+  <section class="hero">
+    <div class="num">RESULT &amp; REVIEW</div>
+    <h1 id="scoreLine">Score: —</h1>
+    <p class="sub">Answer-key pages are included in the page images below (they were hidden during the test) and the key text is printed chapter-wise. Compare each answer, then tap <b>✓ Correct</b> or <b>✗ Wrong</b> — MCQ correct +4 / wrong −1, numeric correct +4 / wrong 0, unattempted 0. Bonus/dropped questions in the key: mark them ✓ if you attempted them.</p>
+    <div class="stats" id="resultStats"></div>
+  </section>
+
+  <div class="viewer" style="margin-top:16px">
+    <div class="vtools">
+      <button class="btn-sm" id="rPrevPage">◀ Page</button><span class="pageinfo" id="rPageInfo"></span>
+      <button class="btn-sm" id="rNextPage">Page ▶</button>
+      <select id="rPageJump" aria-label="Jump to review page"></select>
+      <span style="flex:1"></span>
+      <button class="btn-sm" id="rZoomOut">−</button><span class="pageinfo" id="rZoomInfo">100%</span>
+      <button class="btn-sm" id="rZoomIn">+</button><button class="btn-sm" id="rZoomFit">Fit</button>
+    </div>
+    <div class="imgbox" id="rImgBox"></div>
+    <div class="vtools" id="keyJumpRow"></div>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+    <h3>Mark Your Answers</h3>
+    <div class="seg" id="filterSeg" style="max-width:560px">
+      <button data-f="all" class="sel">All</button><button data-f="ans">Answered</button>
+      <button data-f="rev">★ Review</button><button data-f="un">Unattempted</button>
+    </div>
+    <div id="reviewList" style="margin-top:10px"></div>
+  </div>
+
+  <div class="panel" style="margin-top:16px"><h3>Answer Key (text)</h3><div id="keyText"></div></div>
+  <div class="panel" style="margin-top:16px"><h3>Concept-Clear Notes</h3><div id="notesBox"></div></div>
+  <footer>NEET<b style="color:#22d3a5">X</b>STAR • tg@NEETXSTAR<br>Source: Eduniti Priority A PYQs (JEE Main 2020–2024)</footer>
+ </div>
+</div>
+
+<div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
+
+<script>
+"use strict";
+const CHAPTERS=[
+ {n:1,name:"Units, Dimensions, Errors & Vectors",q:179,p1:4,p2:36},
+ {n:2,name:"Kinematics",q:144,p1:37,p2:63},
+ {n:3,name:"Gravitation",q:129,p1:64,p2:90},
+ {n:4,name:"KTG & Thermodynamics",q:214,p1:91,p2:126},
+ {n:5,name:"Electrostatics",q:144,p1:127,p2:155},
+ {n:6,name:"Capacitors",q:94,p1:156,p2:178},
+ {n:7,name:"Current Electricity",q:212,p1:179,p2:214},
+ {n:8,name:"Moving Charges, MEC & Magnetism",q:176,p1:215,p2:254},
+ {n:9,name:"EM Waves",q:92,p1:255,p2:280},
+ {n:10,name:"Modern Physics",q:292,p1:281,p2:323}
+];
+const TOTAL_Q=CHAPTERS.reduce((s,c)=>s+c.q,0);
+const KEYS={"1": [{"page": 6, "img": 3, "title": "Units Dimension Errors Vectors – JEE Main 2020", "text": "1. b  2. d  3. b  4. a  5. b  6. d  7. d  8. c  9. b  10. c  11. b  12. a  13. a  14. d  15. b  16. c  17. c  18. 1050  19. 90"}, {"page": 14, "img": 11, "title": "Units, Dimensions, Errors & Vectors - JEE Main 2021", "text": "Feb Attempt\n1. 1  2. 2  3. 1  4. 180  5. 2  6. 2\nMarch Attempt\n1. 4  2. 5  3. 82  4. 4  5. 2  6. 2  7. 1  8. 34\nJuly Attempt\n1. 4  2. 4  3. 4  4. 4  5. 4  6. 3  7. 1  8. 2  9. 2  10. 13  11. 2  12. 4  13. 3  14. 1  15. 1\nAugust Attempt\n1. 1  2. 3  3. 4  4. 3  5. 1  6. 3  7. 4  8. 3  9. 14  10. 2  11. 1  12. 1  13. 2  14. 1  15. 52  16. 2  17. 3"}, {"page": 18, "img": 15, "title": "U&D, Errors & Vectors", "text": "1. D  2. A  3. C  4. C  5. B  6. 18  7. C  8. 5  9. C  10. 5  11. A  12. A  13. C  14. D  15. C  16. A  17. 150  18. C  19. C  20. 180"}, {"page": 22, "img": 19, "title": "U&D, Errors & Vectors – July Attempt | JEE Main 2022", "text": "1. A  2. A  3. D  4. B  5. 2  6. C  7. 2  8. B  9. 412  10. D  11. C  12. 5  13. D  14. 5  15. D  16. C  17. C  18. B"}, {"page": 25, "img": 22, "title": "Units Dimensions Errors Vectors", "text": "1. 3  2. 4  3. 2  4. 1  5. 1  6. 4  7. 2  8. 4  9. 2  10. 3  11. 2  12. 41  13. 2  14. 220  15. 4  16. 2  17. 2"}, {"page": 29, "img": 26, "title": "U&D, Errors & Vectors", "text": "1. 3  2. 3  3. 4  4. 3  5. 3  6. 1  7. 1  8. 2  9. 2  10. Bonus (answer will be root33)  11. 1  12. 1  13. 4  14. 1  15. 4  16. 1"}, {"page": 32, "img": 29, "title": "U&D, Errors & Vectors – Jan Attempt | JEE Main 2024", "text": "1. 4  2. 2  3. 4  4. 3  5. 1  6. 2  7. 2  8. 1  9. 3  10. 3  11. 4  12. 1  13. 4  14. 1  15. 3  16. 3  17. 2"}, {"page": 36, "img": 33, "title": "U&D, Errors & Vectors – April Attempt | JEE Main 2024", "text": "1. 2  2. 3  3. 2  4. 1  5. 3  6. 2  7. 3  8. 4  9. 2  10. 2  11. 4  12. 1  13. NTA gave option 3 (Correct Ans should be 230)  14. 3  15. 2  16. 3  17. 4  18. 3  19. 2  20. 2  21. 2  22. 3  23. 2  24. 3  25. 2  26. 150"}], "2": [{"page": 38, "img": 2, "title": "Kinematics - JEE Main 2020", "text": "1. a  2. c  3. d  4. b  5. a  6. d  7. c  8. a  9. 8  10. 20  11. 3  12. 580  13. d"}, {"page": 43, "img": 7, "title": "Kinematics - JEE Main 2021", "text": "Feb Attempt\n1. 2  2. 2  3. 1  4. 1  5. 2\nMarch Attempt\n1. Bonus  2. Bonus  3. 120  4. 3  5. 2  6. 2  7. 5  8. 3\nJuly Attempt\n1. 4  2. 3  3. 3  4. 1  5. 3  6. 2  7. 3  8. 30\nAugust Attempt\n1. 50  2. 3  3. 2  4. 12  5. 4  6. 3  7. 3  8. 1  9. 2"}, {"page": 46, "img": 10, "title": "Kinematics – June Attempt | JEE Main 2022", "text": "1. D  2. 3  3. B  4. 20  5. A  6. D  7. A  8. 60  9. 5  10. 6  11. B  12. C  13. B  14. 18  15. D  16. C  17. B"}, {"page": 50, "img": 14, "title": "Kinematics – July Attempt | JEE Main 2022", "text": "1. B  2. 3  3. D  4. 100  5. C  6. 5  7. C  8. A  9. 1  10. D  11. 2  12. A  13. B  14. 392  15. B  16. B  17. 15  18. D  19. D"}, {"page": 53, "img": 17, "title": "Kinematics", "text": "1. 3  2. 2  3. 1  4. 200  5. 3  6. 4  7. 4  8. 1  9. 4  10. 4  11. 120  12. 1  13. 50  14. 4  15. 2  16. 3  17. 80"}, {"page": 57, "img": 21, "title": "Kinematics", "text": "1. 1  2. 2  3. 4  4. 4  5. 4  6. 1  7. 3  8. 3  9. 1  10. 3  11. 3  12. 3  13. 80  14. 1  15. 1  16. 2  17. 3  18. 4  19. 4  20. 3"}, {"page": 60, "img": 24, "title": "Kinematics – Jan Attempt | JEE Main 2024", "text": "1. 1  2. 52  3. 3  4. 8  5. 4  6. 673  7. 45  8. 2  9. 2  10. 2  11. 175  12. Wrong Question (Still NTA Gave Option 4 as\ncorrect)\n13. 1"}, {"page": 63, "img": 27, "title": "Kinematics – April Attempt | JEE Main 2024", "text": "1. 2  2. 2  3. 4  4. 2  5. 40  6. 19  7. 16  8. 2  9. 1  10. 3  11. 1  12. 2  13. 100  14. 4  15. 3"}], "3": [{"page": 66, "img": 3, "title": "Gravitation – JEE Main 2020", "text": "1. b  2. d  3. a  4. b  5. d  6. d  7. d  8. c  9. a  10. b  11. c  12. b  13. b  14. a  15. b  16. d  17. 16"}, {"page": 72, "img": 9, "title": "Gravitation - JEE Main 2021", "text": "Feb Attempt\n1. 3  2. 2  3. 3  4. 4  5. 10  6. 4  7. 1  8. 2  9. 4\n10.2\n11. 2\nMarch Attempt\n1. 3  2. 3  3. 64  4. 3  5. 2  6. 4  7. 4\nJuly Attempt\n1. 1  2. 4  3. 2  4. 4  5. 4  6. 3  7. 4  8. 2  9. 4\nAugust Attempt\n1. 1  2. 2  3. 4  4. 2  5. 4  6. 2  7. 3"}, {"page": 76, "img": 13, "title": "Gravitation", "text": "1. B  2. D  3. D  4. 2  5. A  6. D  7. A  8. A  9. C  10. C  11. A  12. B"}, {"page": 78, "img": 15, "title": "Gravitation – July Attempt | JEE Main 2022", "text": "1. B  2. A  3. A  4. A  5. B  6. B  7. D  8. C  9. 2  10. A"}, {"page": 81, "img": 18, "title": "GRAVITATION", "text": "1. 3  2. 1  3. 4  4. 4  5. 3  6. 3  7. 3  8. 1  9. 4  10. 4  11. 2  12. 2  13. 4  14. 2"}, {"page": 85, "img": 22, "title": "Gravitation", "text": "1. 3  2. 4  3. 4  4. 2  5. 4  6. 2  7. 4  8. 1  9. 4  10. 3  11. 2  12. 3  13. 3  14. 1  15. 3  16. 4  17. 2  18. 2  19. 2  20. 3  21. 3  22. 1"}, {"page": 87, "img": 24, "title": "Gravitation – Jan Attempt | JEE Main 2024", "text": "1. 1  2. 4  3. 2  4. 4  5. 1  6. 1  7. 4  8. 2  9. 1"}, {"page": 90, "img": 27, "title": "Gravitation – April Attempt | JEE Main 2024", "text": "1. 4  2. 2  3. 4  4. 1  5. 4  6. 2  7. 4  8. 3  9. 3  10. 1  11. 4"}], "4": [{"page": 94, "img": 4, "title": "Thermodynamics – JEE Main 2020", "text": "1. d  2. c  3. d  4. b  5. a  6. d  7. c  8. d  9. c  10. d  11. c  12. a  13. b  14. c  15. b  16. c  17. d  18. a  19. a  20. b  21. b  22. c  23. c  24. c  25. 40 to 41  26. 5  27. 266 to 267  28. 1816 to 1820  29. 150  30. 600  31. 46  32. 8791  33. 19"}, {"page": 102, "img": 12, "title": "KTG & Thermodynamics - JEE Main 2021", "text": "Feb Attempt\n1. 4  2. 3  3. 400  4. 3  5. 1  6. 2  7. 2  8. 208  9. 4  10. Bonus  11. 50  12. 4  13. 60  14. 25  15. 25\nMarch Attempt\n1. 3  2. 1  3. 4  4. Dropped  5. 1  6. 4  7. 2  8. 2  9. 2  10. 1  11. 1  12. 1  13. 4  14. 3\nJuly Attempt\n1. 4  2. 4  3. 100  4. 3  5. 1  6. 17258  7. 3  8. 4  9. 2  10. 4  11. 25  12. 3  13. 2  14. 2  15. 4\nAugust Attempt\n1. 1  2. 3  3. 1  4. 4  5. 3  6. 1  7. 500  8. Bonus  9. 1  10. 3  11. 480  12. 25  13. 500"}, {"page": 106, "img": 16, "title": "KTG & Thermodynamics – June Attempt | JEE Main 2022", "text": "1. B  2. 12  3. C  4. 2  5. B  6. 31  7. B  8. 250  9. A  10. B  11. D  12. 540  13. B  14. 16  15. A  16. B  17. 1400  18. A  19. 7479  20. B  21. B  22. C  23. 102  24. D  25. C"}, {"page": 110, "img": 20, "title": "KTG & Thermodynamics – July Attempt | JEE Main 2022", "text": "1. B  2. A (in statement 4 it should be Const Volume)  3. B  4. B  5. C  6. A  7. C  8. A  9. B  10. C  11. D  12. C  13. 750  14. 4  15. 3  16. B  17. C"}, {"page": 115, "img": 25, "title": "KTG & Thermodynamics – Jan Attempt | JEE Main 2023", "text": "1. 4  2. 1  3. 4  4. 1  5. 1  6. 2  7. 3  8. 4  9. 2  10. 3  11. 4  12. 2  13. 3  14. 3  15. 2  16. 4  17. 4  18. 2  19. 4  20. 4  21. 2  22. 1  23. 1"}, {"page": 119, "img": 29, "title": "KTG & Thermodynamics", "text": "1. 2  2. 4  3. 4  4. 4  5. 3  6. 3  7. 3  8. 4  9. 4  10. 4  11. 1  12. 2  13. 2  14. 1  15. 3  16. 3  17. 1  18. 2  19. 2  20. 1  21. 2"}, {"page": 122, "img": 32, "title": "KTG & Thermodynamics – Jan Attempt | JEE Main 2024", "text": "1. 1  2. 1  3. 4  4. 2  5. 3  6. 2  7. 3  8. 2  9. 800 (Question was Dropped)  10. 1  11. 1  12. 3  13. None is correct (Still NTA gave 1 or 2)  14. 4  15. Both 1 & 3 should be correct (NTA gave only 1)  16. 3  17. 1  18. 4  19. 3"}, {"page": 126, "img": 36, "title": "KTG & Thermodynamics – April Attempt | JEE Main 2024", "text": "1. 2  2. 2  3. 4  4. 3  5. 1  6. 3  7. 3  8. 4  9. 2  10. 4  11. 4  12. 3  13. 3  14. 4  15. 1  16. 3  17. 1  18. 2  19. NTA gave option 2 but its incorrect, process AB is\nnot constant temperature process"}], "5": [{"page": 130, "img": 4, "title": "Electrostatics - JEE Main 2020", "text": "1. d  2. d  3. d  4. c  5. c  6. a  7. d  8. d  9. c  10. c  11. c  12. c  13. c  14. a  15. a  16. a  17. c  18. d  19. a  20. c  21. c  22. -48"}, {"page": 136, "img": 10, "title": "Electrostatics - JEE Main 2021", "text": "Feb Attempt\n1. 3  2. 226  3. 1  4. 4  5. 36  6. 20  7. 1  8. 128  9. 1  10. 1  11. 243  12. 2\nMarch Attempt\n1. 640  2. 2  3. 12\nJuly Attempt\n1. 2  2. 1  3. 4  4. 4 (out of syllabus)  5. 6000  6. 3  7. 2  8. 2\nAugust Attempt\n1. 1  2. 4  3. 1  4. 2  5. 2  6. 3  7. 2"}, {"page": 139, "img": 13, "title": "Electrostatics", "text": "1. B  2. A  3. A  4. C  5. 198  6. C  7. B  8. B  9. D  10. A  11. A  12. B  13. D  14. D  15. D"}, {"page": 142, "img": 16, "title": "Electrostatics – July Attempt | JEE Main 2022", "text": "1. 45  2. B  3. 17  4. A  5. 1  6. B  7. 6  8. B  9. C  10. A  11. B  12. B"}, {"page": 149, "img": 23, "title": "Electrostatics", "text": "1. 1  2. 3 (Although if we assume it to rotate about COM then\nanswer would be different)\n3. 1  4. 18  5. 3  6. 5  7. 2  8. 8  9. 300  10. 1  11. 160  12. 2  13. 6  14. 2  15. 5440  16. 3"}, {"page": 152, "img": 26, "title": "Electrostatics – Jan Attempt | JEE Main 2024", "text": "1. 3  2. 1  3. 3  4. 3  5. 3  6. 4  7. 2  8. 8  9. 2  10. 8  11. 3  12. 2  13. 2  14. 2  15. 3  16. 2  17. 27"}, {"page": 155, "img": 29, "title": "Electrostatics – April Attempt | JEE Main 2024", "text": "1. 2  2. 16  3. 2  4. 1  5. 1  6. 16  7. 3  8. 2  9. 2  10. 3  11. 12  12. 5  13. 36  14. 2  15. 16"}], "6": [{"page": 158, "img": 3, "title": "Capacitors – JEE Main 2020", "text": "1. a  2. b  3. a  4. a  5. a  6. d  7. b  8. c  9. c  10. b  11. a  12. 4  13. 6  14. 8"}, {"page": 163, "img": 8, "title": "Capacitors - JEE Main 2021", "text": "Feb Attempt\n1. 3  2. 2  3. Bonus\nMarch Attempt\n1. 3  2. 3  3. 2  4. 864  5. 16  6. 2  7. 161\nJuly Attempt\n1. 2  2. 2  3. 3  4. 1  5. 3  6. 3\nAugust Attempt\n1. 3  2. 1  3. 1  4. 3  5. 100  6. 4  7. 2"}, {"page": 166, "img": 11, "title": "Capacitors – June Attempt | JEE Main 2022", "text": "1. D  2. A  3. 6  4. A  5. A  6. A  7. C  8. A  9. 125  10. 23  11. 100  12. A  13. D"}, {"page": 169, "img": 14, "title": "Capacitors – July Attempt | JEE Main 2022", "text": "1. A  2. A  3. 6  4. A  5. 60  6. C  7. 10  8. 240  9. A  10. A  11. C"}, {"page": 171, "img": 16, "title": "Capacitors – Jan Attempt | JEE Main 2023", "text": "1. 4  2. 1  3. 105  4. 3  5. 6  6. 225  7. 55"}, {"page": 174, "img": 19, "title": "Capacitors", "text": "1. 3  2. 5  3. 2  4. 6  5. 3  6. 3  7. 2  8. 3  9. 4  10. 1  11. 75  12. 5"}, {"page": 176, "img": 21, "title": "Capacitors – Jan Attempt | JEE Main 2024", "text": "1. 1  2. 4  3. 60  4. 400  5. 81  6. 36  7. 2  8. 2"}, {"page": 178, "img": 23, "title": "Capacitors – April Attempt | JEE Main 2024", "text": "1. 750  2. 4  3. 86  4. NTA gave 80 (Question itself has some wrong data,\nalso if you ignore it still 80 comes through incorrect\nconcept)\n5. 1  6. 1"}], "7": [{"page": 181, "img": 3, "title": "Current Electricity – JEE Main 2020", "text": "1. a  2. c  3. d  4. d  5. b  6. c  7. d  8. a  9. c  10. d  11. a  12. c  13. b  14. d  15. a  16. 10  17. 2  18. 30  19. 12  20. 40"}, {"page": 187, "img": 9, "title": "Current Electricity - JEE Main 2021", "text": "Feb Attempt\n1. 5  2. 2  3. 3  4. 2  5. 4  6. 1  7. 1  8. 4\nMarch Attempt\n1. 1  2. 3  3. 4  4. 2500  5. 2  6. 4  7. 2  8. 3  9. 70  10. 48  11. 4\nJuly Attempt\n1. 3  2. 3  3. 10  4. 4  5. 15  6. 5  7. 50  8. 1  9. 3  10. 45  11. 1  12. 3  13. 1\nAugust Attempt\n1. 3  2. 2  3. 4  4. 1  5. 1  6. 20  7. 4  8. 9  9. 3  10. 3  11. 6  12. 4  13. 3840  14. 4"}, {"page": 192, "img": 14, "title": "Current Electricity – June Attempt | JEE Main 2022", "text": "1. C  2. 25  3. B  4. 25  5. B  6. 450  7. 2  8. A  9. D  10. 300  11. C  12. C  13. B  14. 8  15. 48  16. 12  17. 3  18. B  19. 19  20. 10  21. A  22. 8  23. 15  24. 144  25. 10  26. A  27. 8"}, {"page": 197, "img": 19, "title": "Current Electricity – July Attempt | JEE Main 2022", "text": "1. 4  2. 4  3. D  4. 18  5. A  6. 20  7. A  8. 20  9. A  10. B  11. 2400  12. B  13. 40  14. A  15. D  16. 780  17. C  18. 14  19. B  20. 2  21. A  22. B"}, {"page": 201, "img": 23, "title": "Current Electricity – Jan Attempt | JEE Main 2023", "text": "1. 4  2. 25  3. 1  4. 1  5. 2  6. 4  7. 2  8. 1  9. 44  10. 2  11. 10  12. 3  13. 1  14. 1  15. 2  16. 2  17. 30  18. 5  19. 4  20. 2  21. 1  22. 2  23. 1  24. 5  25. 2  26. 1"}, {"page": 206, "img": 28, "title": "Current Electricity", "text": "1. 2  2. 25  3. 1  4. 3  5. 20  6. 25  7. 1  8. 125  9. 2  10. 100  11. 3  12. 1  13. 1  14. 4  15. 5  16. 1  17. 15  18. 4  19. 16  20. 50  21. 3  22. 2  23. 3"}, {"page": 210, "img": 32, "title": "Current Electricity – Jan Attempt | JEE Main 2024", "text": "1. 3  2. 3  3. 22  4. NTA Gave Option 1 but answer will be G/20  5. 1  6. 3  7. 1  8. 4  9. 4  10. 2  11. 3  12. 2  13. 1  14. 30  15. 3  16. 3  17. 6  18. 4  19. 200  20. 2  21. 2  22. 1  23. 4  24. 3  25. 3"}, {"page": 214, "img": 36, "title": "Current Electricity – April Attempt | JEE Main 2024", "text": "1. 2  2. 4  3. 1  4. 1  5. 32  6. 4  7. 3  8. 2  9. 5  10. 3  11. 16  12. 1  13. 160  14. 1  15. 748  16. 3  17. 5  18. 2  19. 4  20. 25  21. 2  22. 2500  23. 1027"}], "8": [{"page": 218, "img": 4, "title": "Moving Charges & MEC – JEE Main 2020", "text": "1. a  2. a  3. d  4. c  5. c  6. b  7. c  8. b  9. d  10. b  11. c  12. c  13. a  14. c  15. a  16. d  17. a  18. a  19. d  20. a  21. d  22. b  23. a  24. d  25. b  26. b  27. 20"}, {"page": 231, "img": 17, "title": "Magnetism, EMI & AC - JEE Main 2021", "text": "Feb Attempt (Magnetism\n1. 4\n& EMI)\n2. 1  3. 4  4. 2  5. 2  6. 144  7. 1\nFeb Attempt (AC)\n1. 900  2. 2000  3. 4  4. 2  5. 1  6. 1  7. 283\nMarch Attempt (Magnetism)\n1. 3  2. 3  3. 1  4. 2  5. 1  6. 1\nMarch Attempt (EMI & AC)\n1. 3  2. 3  3. 4  4. 3  5. 3  6. 2  7. 4  8. 2  9. 4  10. 1  11. 1  12. 3  13. 3\nJuly Attempt (Magnetism)\n1. 4  2. 2  3. 1  4. 2  5. 22  6. 2  7. 8  8. 3\nJuly Attempt (EMI)\n1. 3  2. 74  3. 80  4. 3  5. 60\nJuly Attempt (AC)\n1. 3  2. 4  3. 125  4. 3  5. 1  6. 1  7. 500  8. 1  9. 4\nFollowing are Magnetism Questions from Feb Attempt 2021\nQ1, Q3, Q4, Q5\nAugust Attempt (Magnetism)\n1. 4  2. 1  3. 4  4. 543  5. 3  6. 2  7. 3  8. 4  9. 1  10. 1  11. 4  12. 250  13. 1  14. 1\nAugust Attempt (EMI)\n1. 4  2. 60  3. 3  4. 3  5. 1  6. 1  7. 2  8. 3\nAugust Attempt (AC)\n1. 1  2. Bonus  3. 11  4. 1  5. 3  6. 2"}, {"page": 235, "img": 21, "title": "Moving Charges/MEC/Magnetism – June Attempt | JEE Main 2022", "text": "1. A  2. C  3. C  4. D  5. B  6. A  7. A  8. C  9. A  10. 5  11. C  12. C  13. 2  14. D  15. 10  16. A  17. C  18. C  19. A  20. B  21. C"}, {"page": 239, "img": 25, "title": "Moving Charges & MEC – July Attempt | JEE Main 2022", "text": "1. B  2. B  3. B  4. C  5. B  6. B  7. B  8. A  9. B  10. A  11. 136  12. A  13. B  14. A  15. C  16. C  17. 3  18. 11  19. A  20. D"}, {"page": 243, "img": 29, "title": "Moving Charges/MEC", "text": "1. 3  2. 144  3. 4  4. 1  5. 3  6. 2  7. 9  8. 3  9. 2  10. 2  11. 68  12. 3  13. 4  14. 3  15. 3  16. 4  17. 2  18. 1  19. 4  20. 3  21. 4"}, {"page": 247, "img": 33, "title": "Moving Charges & MEC", "text": "1. 3  2. 628  3. 40  4. 3  5. 2  6. 2  7. 2  8. 8  9. 4  10. 6  11. 2  12. 2  13. 1  14. 1  15. 2  16. 1  17. 243  18. 1  19. 1  20. 2  21. 40"}, {"page": 250, "img": 36, "title": "Moving Charges & MEC – Jan Attempt | JEE Main 2024", "text": "1. 72  2. 4  3. 3  4. 160  5. 3  6. 3  7. 6  8. 2  9. 32  10. 3  11. 35  12. 40  13. 4 (although in question there is typing error)  14. 5  15. 2  16. 20"}, {"page": 254, "img": 40, "title": "Moving Charges & MEC – April Attempt | JEE Main 2024", "text": "1. 2  2. 50  3. 2  4. 5  5. 3  6. 5  7. 5  8. 3  9. 500  10. 1  11. 5  12. 1  13. 100  14. 4  15. 4  16. 3  17. 10  18. 160  19. 3  20. 28"}], "9": [{"page": 257, "img": 3, "title": "EM Waves – JEE Main 2020", "text": "1. c  2. d  3. a  4. b  5. b  6. b  7. d  8. b  9. a  10. c  11. b  12. a  13. d  14. c"}, {"page": 262, "img": 8, "title": "Wave Optics & EM Waves - JEE Main 2021", "text": "Feb Attempt\n1. 1  2. 3  3. 75  4. 4  5. 4  6. 1  7. 15  8. 137\nMarch Attempt\n1. 1  2. 1  3. 600  4. 3  5. 3  6. 2  7. 3\nJuly Attempt\n1. 3  2. 1  3. 4  4. 1  5. 2  6. 4  7. 3  8. 2  9. 2\nFollowing are EM Waves Questions\n1.\nFeb Attempt – Q7, Q8\n2.\nMarch Attempt – Q1, Q2, Q4, Q5, Q7\n3.\nJuly Attempt – Q1, Q3, Q4, Q6, Q7\n4.\nAug Attempt – Q1, Q4, Q6, Q7, Q8, Q10\nAugust Attempt\n1. 354  2. 300  3. 30  4. 3  5. 4  6. 2  7. 500  8. 3  9. 5  10. 1  11. 1"}, {"page": 265, "img": 11, "title": "EM Waves – June Attempt | JEE Main 2022", "text": "1. C  2. B  3. B  4. A  5. C  6. B  7. A  8. C  9. B  10. B  11. 43  12. 8"}, {"page": 268, "img": 14, "title": "EM Waves – July Attempt | JEE Main 2022", "text": "1. B  2. A  3. C  4. D  5. C  6. B  7. B  8. 84"}, {"page": 271, "img": 17, "title": "EM Waves – Jan Attempt | JEE Main 2023", "text": "1. 2  2. 4  3. 1  4. 1  5. 1  6. 1  7. 4  8. 1  9. 2  10. 3  11. 5  12. 3"}, {"page": 274, "img": 20, "title": "EM Waves", "text": "1. 1  2. 4  3. 2  4. 3  5. 2  6. 3  7. 2  8. 1  9. 3  10. 2  11. 2"}, {"page": 277, "img": 23, "title": "EM Waves – Jan Attempt | JEE Main 2024", "text": "1. 4  2. 3  3. 2  4. 3  5. 1  6. 2  7. 4  8. 1  9. 2"}, {"page": 280, "img": 26, "title": "EM Waves – April Attempt | JEE Main 2024", "text": "1. 4  2. 3  3. 4  4. 2  5. 4  6. 1  7. 2  8. 2  9. NTA gave option 2 (But none option is matching)"}], "10": [{"page": 284, "img": 4, "title": "Modern Physics – JEE Main 2020", "text": "1. c  2. c  3. b  4. 486  5. 51  6. 10553.14  7. c  8. a  9. b  10. a  11. c  12. a  13. c  14. b  15. a  16. a  17. a  18. c  19. b  20. d  21. d  22. d  23. c  24. b  25. a  26. b  27. a  28. c  29. 2  30. 9  31. 11  32. 50.47"}, {"page": 293, "img": 13, "title": "Modern Physics - JEE Main 2021", "text": "Feb Attempt\n1. 2  2. 1  3. 2  4. 4  5. 3  6. 4  7. 1  8. 3  9. 10  10. 4  11. 3  12. 1  13. 3  14. 1  15. 3  16. 2\nMarch Attempt\n1. 4  2. 15  3. 4  4. 2  5. 2  6. 2  7. 2  8. 2  9. 4  10. 1  11. 3  12. 2  13. 3  14. 4  15. 2\nJuly Attempt\n1. 4  2. 4  3. 4  4. 3  5. 4  6. 4  7. 20  8. 4  9. 3  10. 3  11. 4  12. 4  13. 4  14. 3  15. 2  16. 125  17. 27  18. 10  19. 3  20. 112  21. 150  22. 910  23. 2  24. 2  25. 10\nAugust Attempt\n1. 4  2. 1  3. 2  4. 3  5. 2  6. 4  7. 2  8. 15  9. 2  10. 1  11. 3  12. 3  13. 1  14. 2"}, {"page": 298, "img": 18, "title": "Modern Physics – June Attempt | JEE Main 2022", "text": "1. C  2. D  3. 2  4. B  5. B  6. 25  7. A  8. D  9. B  10. B  11. B  12. D  13. A  14. D  15. 35  16. B  17. B  18. 114  19. D  20. A  21. D  22. B  23. C  24. B  25. B  26. 3  27. A  28. D  29. 20"}, {"page": 302, "img": 22, "title": "Modern Physics – July Attempt | JEE Main 2022", "text": "1. C  2. A  3. D  4. B  5. 5  6. C  7. B  8. 5  9. C  10. C  11. 26  12. D  13. C  14. B  15. D  16. D  17. C  18. 15  19. D  20. C  21. A  22. B  23. A  24. B  25. 9"}, {"page": 308, "img": 28, "title": "Modern Physics – Jan Attempt | JEE Main 2023", "text": "1. 2  2. 2  3. 828  4. 4  5. 1  6. 6  7. 3  8. 3  9. 11  10. 2  11. 1  12. 6  13. 4  14. 3  15. 27  16. 4  17. 4  18. 2  19. 4  20. 1  21. 87  22. 1  23. 3  24. 2  25. 4  26. 4  27. 2  28. 2  29. 300  30. 4  31. 4  32. 27  33. 4  34. 2  35. 136"}, {"page": 314, "img": 34, "title": "Modern Physics", "text": "1. 3  2. 2  3. 425  4. 3  5. 1  6. 16  7. 1  8. 4  9. 121  10. 4  11. 1  12. 27  13. 3  14. 1  15. 15  16. 1  17. 3  18. 3668  19. 4  20. 3  21. 3  22. 1  23. 3  24. 2  25. 1  26. 3  27. 4  28. 2  29. 4  30. 2  31. 4  32. 1  33. 4125  34. 3  35. 3  36. 5"}, {"page": 318, "img": 38, "title": "Modern Physics – Jan Attempt | JEE Main 2024", "text": "1. 4  2. 4  3. 27  4. 3  5. 3  6. 32  7. 2  8. 4  9. 236  10. 3  11. 4  12. 3  13. 144  14. 2  15. 4  16. 17  17. 4  18. 3  19. 121  20. 2  21. 3  22. 6  23. 4  24. 3  25. 2  26. 2  27. 1  28. 3  29. 1  30. 3  31. 1  32. 4"}, {"page": 323, "img": 43, "title": "Modern Physics – April Attempt | JEE Main 2024", "text": "1. 4  2. 3  3. 7  4. 4  5. 3  6. 208  7. 1  8. 4  9. 727  10. 3  11. 1  12. 6588  13. 1  14. 2  15. 4  16. 16  17. 4  18. 3  19. 122  20. 2  21. 1  22. 2  23. 156  24. 3  25. 4  26. 1  27. 2  28. 4  29. NTA gave 5 (Correct answer should be 15)  30. 1  31. 4  32. 2  33. 3"}]};
+const NOTES={
+1:{s:["Dimensions: write every quantity as [M^a L^b T^c A^d K^e]; only like dimensions add/subtract, arguments of sin/log/exp are dimensionless.","Errors: absolute, relative and percentage error; least count of vernier = 1 MSD − 1 VSD, screw gauge LC = pitch ÷ divisions, zero error is subtracted with sign.","Vectors: addition by components, dot product gives projection/work, cross product gives area/torque direction by right-hand rule."],
+ f:["Δx/x for x = a^p b^q / c^r  →  |p|Δa/a + |q|Δb/b + |r|Δc/c (maximum error)","Significant figures: multiplication/division → least sig figs; addition/subtraction → least decimal places","|A×B| = AB sinθ,  A·B = AB cosθ,  unit vector â = A/|A|","Resultant R = √(A²+B²+2AB cosθ), tanφ = B sinθ/(A+B cosθ)","Parallelogram area = |A×B|; triangle area = ½|A×B|; volume = A·(B×C)"],
+ t:["Percentage error in a squared/cubed quantity multiplies by the power — the most repeated trap.","Vernier/screw readings: main scale + LC×coinciding division − zero error (sign matters).","Dimensionless does not mean unitless in every case (e.g. angle, strain) and vice versa.","A·B = 0 ⇒ perpendicular (if non-zero); A×B = 0 ⇒ parallel/antiparallel."]},
+2:{s:["1-D motion: equations of motion only for constant acceleration; graphs — slope of x–t is v, slope of v–t is a, area under v–t is displacement, area under a–t is Δv.","Projectile: horizontal velocity constant, vertical is free fall; range max at 45°, complementary angles give equal range.","Relative motion: v_AB = v_A − v_B; river-boat and rain-man problems are pure vector subtraction. Circular motion needs centripetal acceleration v²/r towards centre."],
+ f:["v = u+at,  s = ut+½at²,  v² = u²+2as,  s_nth = u + a(2n−1)/2","Range R = u²sin2θ/g,  H = u²sin²θ/2g,  T = 2u sinθ/g,  R = 4H cotθ","Trajectory: y = x tanθ − gx²/(2u²cos²θ)","Relative: t_min-distance etc. from resolving along/perpendicular to relative velocity","a_c = v²/r = ω²r,  a_t = dv/dt,  a_net = √(a_c²+a_t²)"],
+ t:["Distance vs displacement in graphs and in nth-second questions.","Projectile on incline / from height: use components, not memorised R and H.","Average velocity = displacement/time; average speed = distance/time — never average the speeds directly for equal distances (harmonic mean).","Sign convention: fix + direction once; g is negative if up is positive."]},
+3:{s:["Newton's law F = Gm₁m₂/r², field E = GM/r², potential V = −GM/r (zero at infinity), U = −Gm₁m₂/r.","Inside a uniform solid sphere field ∝ r, outside ∝ 1/r²; inside a shell field = 0 but potential is constant = −GM/R.","Satellites: orbital speed √(GM/r), escape speed √(2GM/r) = √2 × orbital speed at surface, Kepler T² ∝ r³."],
+ f:["g = GM/R²,  g_h = g/(1+h/R)² ≈ g(1−2h/R),  g_d = g(1−d/R)","v_o = √(GM/r),  T = 2π√(r³/GM),  E_total(satellite) = −GMm/2r","v_e = √(2gR) ≈ 11.2 km/s (Earth), independent of projectile mass/angle","U = −Gm₁m₂/r,  work = ΔU = m(V₂−V₁)","Geostationary: T = 24 h, equatorial, r ≈ 6.6R from centre"],
+ t:["Potential is negative and increases (towards zero) with height — sign errors kill options.","KE = +GMm/2r, PE = −GMm/r, total = −GMm/2r: memorise the 1 : −2 : −1 ratio.","Height h is from surface, r = R+h is from centre — always convert.","Weightlessness in orbit is free fall, not zero gravity."]},
+4:{s:["KTG: pressure from molecular collisions, rms speed √(3RT/M), mean speed √(8RT/πM), most probable √(2RT/M); degrees of freedom fix C_v = fR/2.","First law ΔU = Q − W (physics sign: W = work done BY gas). Isothermal ΔU=0, adiabatic Q=0, isochoric W=0, isobaric W=PΔV.","Carnot efficiency η = 1 − T_cold/T_hot (kelvin only); entropy ΔS = ∫dQ_rev/T; polytropic PV^x = const generalises all processes."],
+ f:["PV = nRT,  P = ⅓ρv_rms²,  KE per mole = (f/2)RT","C_p − C_v = R,  γ = C_p/C_v = 1+2/f (mono 5/3, di 7/5, tri 4/3)","W_isothermal = nRT ln(V₂/V₁),  W_adiabatic = (P₁V₁−P₂V₂)/(γ−1)","Adiabatic: PV^γ = const, TV^(γ−1) = const, slope = −γP/V (steeper than isothermal)","η = W/Q_in = 1 − Q_out/Q_in,  COP(refrigerator) = T_cold/(T_hot−T_cold)"],
+ t:["Temperatures in ratios/efficiency must be kelvin; in ΔT, °C = K.","Removed-topic note: Carnot-engine questions appear in this PYQ set — check the index page list before counting them.","Work = area under P–V graph, clockwise cycle positive; compare processes by area, not by formula hunting.","rms > mean > most probable speed, always in that order."]},
+5:{s:["Coulomb force and field superposition; Gauss law ∮E·dA = q_enc/ε₀ for symmetric charge distributions (sphere, shell, cylinder, sheet).","Potential V = kq/r (scalar — easier than field), E = −dV/dr, equipotentials are perpendicular to field lines; dipole moment p = q×2a.","Conductors: charge on outer surface, E=0 inside, V constant throughout; earthing fixes V=0."],
+ f:["F = kq₁q₂/r²,  E_point = kq/r²,  V = kq/r,  U = kq₁q₂/r,  k = 1/4πε₀","Sheet: E = σ/2ε₀; conductor surface: E = σ/ε₀; line charge: E = λ/2πε₀r","Dipole axial E = 2kp/r³, equatorial E = kp/r³, τ = pE sinθ, U = −pE cosθ","Solid sphere inside: E = kQr/R³; shell inside E=0, V=kQ/R","Work moving charge = qΔV; electron-volt: KE gain = qV"],
+ t:["Field is vector, potential is scalar — at a point E can be zero while V is not, and vice versa.","Inside a conductor E=0 but V ≠ 0 generally; earthed conductor V=0 but charge may flow.","Dipole in uniform field: net force zero, torque non-zero; in non-uniform field both act.","Flux depends only on enclosed charge, not on surface shape/size."]},
+6:{s:["Capacitance C = Q/V, parallel plate C = ε₀A/d; dielectric multiplies C by K and cuts field inside by K.","Series: charge same, 1/C_eq = Σ1/C; parallel: voltage same, C_eq = ΣC. Energy U = ½CV² = Q²/2C.","Battery connected vs disconnected decides whether V or Q stays constant when dielectric/geometry changes — this single idea solves most PYQs."],
+ f:["C = Kε₀A/d; dielectric slab thickness t: C = ε₀A/(d−t+t/K)","Energy density u = ½ε₀E²; force on plate = Q²/2ε₀A = σ²A/2ε₀","Charge sharing: V_common = (C₁V₁±C₂V₂)/(C₁+C₂), energy always decreases","Spherical: C = 4πε₀ab/(b−a); cylindrical: C = 2πε₀L/ln(b/a)","RC charging q = q₀(1−e^(−t/RC)), discharging q = q₀e^(−t/RC), τ = RC"],
+ t:["Battery ON: V constant, Q and U rise with K. Battery OFF: Q constant, V and U fall with K.","Series capacitors share charge only if initially uncharged — check initial charge.","Half-filled dielectric: split into series (thickness) or parallel (area) correctly from the diagram.","Energy lost in charge sharing goes to heat/radiation — never conserved."]},
+7:{s:["Ohm's law, drift velocity, resistivity temperature dependence; Kirchhoff junction (charge) and loop (energy) rules solve every network.","Cells: emf vs terminal voltage V = E − Ir (discharging), grouping series/parallel, internal resistance from V–I graph slope.","Meters: galvanometer to ammeter (low shunt parallel) and voltmeter (high resistance series); Wheatstone bridge balanced when P/Q = R/S; potentiometer measures emf without drawing current."],
+ f:["I = neAv_d,  R = ρL/A,  ρ_T = ρ₀(1+αΔT),  J = σE","P = VI = I²R = V²/R; heating H = I²Rt","Series cells: E_eq = ΣE, r_eq = Σr; parallel identical: E_eq = E, r_eq = r/n","Bridge balance: P/Q = R/S ⇒ no galvanometer current","Potentiometer: E₁/E₂ = l₁/l₂; internal resistance r = R(l₁/l₂ − 1)"],
+ t:["Removed-topic note: colour-code and potentiometer questions appear in this PYQ set — check the index page list.","Short-circuit / symmetry: redraw the circuit, merge equipotential points first.","Power rating: bulb resistance from rated V²/P, actual power at new voltage = V²/R.","Charging a cell: V = E + Ir (sign flips). Kirchhoff sign: traverse − to + is +E."]},
+8:{s:["Lorentz force F = q(v×B): charge circles with r = mv/qB, period independent of speed; crossed E and B give velocity selector v = E/B.","Biot–Savart and Ampere law: wire B = μ₀I/2πr, loop centre μ₀I/2R, solenoid μ₀nI; force on wire F = IL×B, torque on loop τ = NIAB sinθ.","Magnetism of matter and MEC: magnetic dipole, galvanometer sensitivity, cyclotron frequency qB/2πm."],
+ f:["r = mv/(qB) = √(2mK)/qB,  T = 2πm/qB,  pitch = v_∥T (helical path)","Arc/loop centre B = μ₀Iθ/4πR (θ in radians); dipole moment of loop M = NIA","Parallel wires force/length = μ₀I₁I₂/2πd (attract if same direction)","Moving-coil galvanometer: I = (k/NAB)θ; current sensitivity ∝ NAB/k","Earth field components: B_H = B cosδ, B_V = B sinδ, tanδ = B_V/B_H"],
+ t:["Removed-topic note: Earth magnetism, hysteresis and cyclotron questions appear in this PYQ set — check the index page list.","Magnetic force does no work: speed/KE constant, only direction changes.","Direction by right-hand rule; electron charge flips every direction.","Period of circular motion is speed-independent, radius is not."]},
+9:{s:["EM waves: E and B perpendicular to each other and to propagation, in phase, E₀/B₀ = c; spectrum order by wavelength/frequency and their uses.","Energy density u = ½ε₀E² + B²/2μ₀ (equal shares), intensity I = c·u_avg = E₀B₀/2μ₀, radiation pressure I/c (absorbed) or 2I/c (reflected).","Displacement current i_d = ε₀ dΦ_E/dt completes Ampere law — Maxwell's correction."],
+ f:["c = 1/√(μ₀ε₀) = E₀/B₀ = fλ,  k = 2π/λ,  ω = 2πf,  c = ω/k","I = ½ε₀cE₀² = cB₀²/2μ₀; momentum p = U/c","E = E₀ sin(kx−ωt) ⇒ B = (E₀/c) sin(kx−ωt), direction from E×B","Spectrum: radio > micro > IR > visible > UV > X > gamma (λ decreasing)","Malus/energy: intensity ∝ amplitude² (E₀²)"],
+ t:["E₀/B₀ = c only in vacuum; in medium v = c/√(μ_rε_r), refractive index n = √(μ_rε_r).","Average E and B over a cycle are zero, but average energy/intensity are not.","Direction of propagation is E×B — use it to fix signs/axes in wave-equation questions.","X-rays vs gamma: origin differs (electron transitions vs nucleus), not just λ."]},
+10:{s:["Photoelectric effect: K_max = hf − φ, stopping potential eV₀ = K_max, threshold frequency; intensity changes number, frequency changes energy.","Bohr model: E_n = −13.6Z²/n² eV, r_n ∝ n²/Z, spectral series, de Broglie λ = h/mv, Davisson–Germer confirms matter waves.","Nucleus & semiconductors: binding energy/mass defect, radioactivity N = N₀e^(−λt), logic gates, diodes/transistors basics in JEE PYQs."],
+ f:["λ_deBroglie = h/√(2mK) = h/√(2mqV); photon E = hc/λ, p = h/λ","1/λ = RZ²(1/n₁² − 1/n₂²); transitions count = n(n−1)/2","N = N₀(½)^(t/T½), λ = ln2/T½, activity A = λN, mean life τ = 1/λ","Mass defect Δm, BE = Δmc²; 1 u = 931.5 MeV/c²","Moseley: √f ∝ (Z−b); X-ray cutoff λ_min = hc/eV"],
+ t:["Removed-topic note: radioactivity decay law, α-β-γ decay and Davisson–Germer questions appear in this PYQ set — check the index page list.","Stopping potential depends on frequency, not intensity; saturation current depends on intensity.","Bohr angular momentum mvr = nh/2π — quantised, KE = +13.6Z²/n², PE = −27.2Z²/n².","Half-life is independent of initial amount; activity falls with N, not with time directly."]}
+};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtTime=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+ return (h?h+":":"")+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0");};
+const keyPagesOf=n=>(KEYS[n]||[]).map(k=>k.page); // PDF page numbers
+
+/* ---------- lazy chapter data ---------- */
+const loaded={},loading={};
+function loadChapter(n){
+ if(loaded[n])return Promise.resolve(loaded[n]);
+ if(loading[n])return loading[n];
+ loading[n]=new Promise((res,rej)=>{
+  const sc=document.createElement("script");
+  sc.src="data/priority-a/ch"+n+".js";
+  sc.onload=()=>{const a=(window.PA_PAGES||{})[n];
+    if(Array.isArray(a)&&a.length){loaded[n]=a;res(a);}else rej(new Error("Chapter "+n+" data empty"));};
+  sc.onerror=()=>rej(new Error("Could not load data/priority-a/ch"+n+".js"));
+  document.head.appendChild(sc);
+ }).catch(e=>{delete loading[n];throw e;});
+ return loading[n];
+}
+
+/* ---------- state ---------- */
+let S=null; // {mode,chapters:[ch],totalQ,answers:[{type,val,rev,mark}],curQ,curPage,pages:[{ch,idx,pdf}],remain,totalTime,timerId,paused,submitted,filter,zoom,rZoom,rPage}
+function buildPages(chs){const p=[];chs.forEach(ch=>{for(let i=0;i<ch.p2-ch.p1+1;i++)p.push({ch:ch.n,idx:i,pdf:ch.p1+i});});return p;}
+function qChapter(q){ // 1-based continuous Q -> {ch,within}
+ let acc=0;for(const ch of S.chapters){if(q<=acc+ch.q)return{ch:ch.n,within:q-acc};acc+=ch.q;}
+ const last=S.chapters[S.chapters.length-1];return{ch:last.n,within:last.q};
+}
+function saveKey(){return "pa_"+S.mode+"_"+S.chapters.map(c=>c.n).join("-");}
+function persist(){try{if(S&&!S.submitted)localStorage.setItem(saveKey(),JSON.stringify(
+ {answers:S.answers,curQ:S.curQ,curPage:S.curPage,remain:S.remain}));}catch(e){}}
+function clearPersist(){try{localStorage.removeItem(saveKey());}catch(e){}}
+
+/* ---------- home ---------- */
+function renderHome(){
+ const g=$("chapterGrid");g.innerHTML="";
+ const full=document.createElement("div");full.className="card full";
+ full.innerHTML=`<div class="num">FULL TEST • ALL 10 CHAPTERS</div><h3>Complete Priority A Test</h3>
+  <div class="meta">${TOTAL_Q} questions • ${fmtTime(TOTAL_Q*120)} (2 min/Q) • chapters in order, one after another<br>Max marks ${TOTAL_Q*4}</div>
+  <div class="row"><button class="btn-gold" id="fullStart">▶ Start Full Test</button></div>`;
+ g.appendChild(full);
+ CHAPTERS.forEach(ch=>{
+  const d=document.createElement("div");d.className="card";
+  d.innerHTML=`<div class="num">CHAPTER ${ch.n} • PDF PAGES ${ch.p1}–${ch.p2}</div><h3>${esc(ch.name)}</h3>
+   <div class="meta">${ch.q} questions • ${fmtTime(ch.q*120)} • Max marks ${ch.q*4}</div>
+   <div class="row"><button class="btn-main" data-start="${ch.n}">▶ Start Test</button>
+   <button data-notes="${ch.n}">📘 Concepts</button></div>
+   <div class="hidden" data-notesbox="${ch.n}">${notesHTML(ch.n)}</div>`;
+  g.appendChild(d);
+ });
+ $("fullStart").onclick=()=>startTest("full",CHAPTERS.slice());
+ g.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>startTest("chapter",[CHAPTERS[+b.dataset.start-1]]));
+ g.querySelectorAll("[data-notes]").forEach(b=>b.onclick=()=>{
+   const box=g.querySelector(`[data-notesbox="${b.dataset.notes}"]`);box.classList.toggle("hidden");});
+}
+function notesHTML(n){
+ const t=NOTES[n],ch=CHAPTERS[n-1];if(!t)return "";
+ return `<details open><summary>Chapter ${n}: ${esc(ch.name)} — concept-clear notes</summary>
+  <h4>Core concepts</h4><ul>${t.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  <h4>Must-know formulas</h4><ul>${t.f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  <h4>Traps &amp; PYQ patterns</h4><ul>${t.t.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`;
+}
+
+/* ---------- test ---------- */
+async function startTest(mode,chs){
+ const totalQ=chs.reduce((s,c)=>s+c.q,0);
+ S={mode,chapters:chs,totalQ,pages:buildPages(chs),curQ:1,curPage:0,zoom:100,rZoom:100,rPage:0,
+    answers:Array.from({length:totalQ},()=>({type:"mcq",val:"",rev:false,mark:""})),
+    remain:totalQ*120,totalTime:totalQ*120,paused:false,submitted:false,filter:"all",timerId:null};
+ // restore unfinished attempt of same test, if any
+ try{const raw=localStorage.getItem(saveKey());
+  if(raw){const r=JSON.parse(raw);
+   if(Array.isArray(r.answers)&&r.answers.length===totalQ&&r.remain>0){
+     S.answers=r.answers.map(a=>({type:a.type==="num"?"num":"mcq",val:String(a.val||""),rev:!!a.rev,mark:""}));
+     S.curQ=Math.min(totalQ,Math.max(1,r.curQ||1));S.curPage=Math.min(S.pages.length-1,Math.max(0,r.curPage||0));
+     S.remain=Math.min(S.totalTime,r.remain);}}}catch(e){}
+ $("homeView").classList.add("hidden");$("resultView").classList.add("hidden");$("testView").classList.remove("hidden");
+ $("testTitle").textContent=mode==="full"?"Priority A — Full Test (All Chapters)":
+   "Ch "+chs[0].n+": "+chs[0].name;
+ window.scrollTo(0,0);
+ buildPalette();buildPageJump($("pageJump"));syncAnswerPanel();updateTimer();startTimer();
+ await renderPage();
+}
+function startTimer(){stopTimer();S.timerId=setInterval(()=>{
+ if(!S||S.paused||S.submitted)return;
+ S.remain--;updateTimer();
+ if(S.remain%10===0)persist();
+ if(S.remain<=0){S.remain=0;updateTimer();submitTest(true);}
+},1000);}
+function stopTimer(){if(S&&S.timerId){clearInterval(S.timerId);S.timerId=null;}}
+function updateTimer(){const t=$("timer");t.textContent="⏱ "+fmtTime(S.remain);
+ t.classList.toggle("low",S.remain<=300);}
+function buildPageJump(sel){
+ sel.innerHTML=S.pages.map((p,i)=>`<option value="${i}">Ch ${p.ch} • Page ${p.idx+1} (PDF ${p.pdf})${keyPagesOf(p.ch).includes(p.pdf)?" • 🔑 Key":""}</option>`).join("");
+}
+async function renderPageInto(box,infoEl,jumpEl,pageIdx,zoom,review){
+ const p=S.pages[pageIdx],ch=CHAPTERS[p.ch-1];
+ const isKey=keyPagesOf(p.ch).includes(p.pdf);
+ infoEl.innerHTML=`Ch ${p.ch} ${esc(ch.name)} • Page ${p.idx+1}/${ch.p2-ch.p1+1} (PDF p.${p.pdf})`+
+   (isKey?` <span class="badge">🔑 ANSWER KEY</span>`:"");
+ jumpEl.value=String(pageIdx);
+ if(isKey&&!review){
+   box.innerHTML=`<div class="keylock">🔒 <b>Answer-key page hidden during the test.</b><br>
+    This page (PDF p.${p.pdf}) contains the answer key. It unlocks in review after you submit.<br><br>
+    <button class="btn-main" id="skipKey">Skip to next question page ▶</button></div>`;
+   const b=$("skipKey");if(b)b.onclick=()=>{let i=pageIdx+1;
+     while(i<S.pages.length&&keyPagesOf(S.pages[i].ch).includes(S.pages[i].pdf))i++;
+     if(i<S.pages.length){S.curPage=i;renderPage();}};
+   return;
+ }
+ box.innerHTML=`<div class="keylock">Loading page…</div>`;
+ try{
+  const imgs=await loadChapter(p.ch);
+  if(!S||S.pages[pageIdx]!==p)return;
+  const b64=imgs[p.idx];
+  if(!b64){box.innerHTML=`<div class="keylock">⚠️ Page image missing for PDF p.${p.pdf}. Use Next Page.</div>`;return;}
+  box.innerHTML=`<img alt="Chapter ${p.ch} page ${p.idx+1} (PDF page ${p.pdf})" style="width:${zoom}%">`;
+  const img=box.querySelector("img");
+  img.src=b64.startsWith("data:")?b64:"data:image/jpeg;base64,"+b64;
+  img.ondblclick=()=>{ if(review){S.rZoom=S.rZoom>=200?100:200;$("rZoomInfo").textContent=S.rZoom+"%";}
+                      else{S.zoom=S.zoom>=200?100:200;$("zoomInfo").textContent=S.zoom+"%";}
+                      img.style.width=(review?S.rZoom:S.zoom)+"%"; };
+ }catch(e){box.innerHTML=`<div class="keylock">⚠️ ${esc(e.message)}<br>Check your connection and tap Page ▶ then ◀ Page to retry.</div>`;}
+}
+function renderPage(){return renderPageInto($("imgBox"),$("pageInfo"),$("pageJump"),S.curPage,S.zoom,false);}
+function renderReviewPage(){return renderPageInto($("rImgBox"),$("rPageInfo"),$("rPageJump"),S.rPage,S.rZoom,true);}
+
+function buildPalette(){
+ const pal=$("palette");pal.innerHTML="";
+ const frag=document.createDocumentFragment();
+ for(let q=1;q<=S.totalQ;q++){const b=document.createElement("button");b.textContent=q;b.dataset.q=q;
+  b.title="Question "+q;b.onclick=()=>{readNumeric();S.curQ=q;syncAnswerPanel();persist();};frag.appendChild(b);}
+ pal.appendChild(frag);refreshPalette();
+}
+function refreshPalette(){
+ const pal=$("palette");let ans=0,rev=0;
+ [...pal.children].forEach((b,i)=>{const a=S.answers[i],has=a.val!=="";
+  if(has)ans++;if(a.rev)rev++;
+  b.className=(has&&a.rev?"ansrev":has?"ans":a.rev?"rev":"")+(i+1===S.curQ?" cur":"");});
+ $("palStats").textContent=`Answered ${ans} • Marked for review ${rev} • Left ${S.totalQ-ans} of ${S.totalQ}`;
+}
+function readNumeric(){if(!S)return;const a=S.answers[S.curQ-1];
+ if(a&&a.type==="num")a.val=$("numInput").value.trim();}
+function syncAnswerPanel(){
+ const a=S.answers[S.curQ-1],qc=qChapter(S.curQ);
+ $("qTitle").textContent=`Question ${S.curQ} of ${S.totalQ}`+
+   (S.mode==="full"?`  •  Ch ${qc.ch} Q${qc.within}`:"");
+ $("typeMcq").classList.toggle("sel",a.type==="mcq");
+ $("typeNum").classList.toggle("sel",a.type==="num");
+ $("opts").classList.toggle("hidden",a.type!=="mcq");
+ $("numBox").classList.toggle("hidden",a.type!=="num");
+ [...$("opts").children].forEach(b=>b.classList.toggle("sel",a.type==="mcq"&&a.val===b.dataset.opt));
+ if(a.type==="num")$("numInput").value=a.val;
+ $("reviewBtn").textContent=a.rev?"★ Marked for Review (tap to unmark)":"★ Mark for Review";
+ $("ansState").textContent=a.val?`Your answer: ${a.val} (${a.type==="mcq"?"MCQ +4/−1":"Numeric +4/0"})`:"Not answered yet.";
+ refreshPalette();
+}
+
+/* ---------- submit / result ---------- */
+function stats(){let ans=0,rev=0;S.answers.forEach(a=>{if(a.val!=="")ans++;if(a.rev)rev++;});
+ return{ans,rev,left:S.totalQ-ans};}
+function showModal(html){$("modalBox").innerHTML=html;$("modal").classList.remove("hidden");}
+function hideModal(){$("modal").classList.add("hidden");}
+function confirmSubmit(){
+ readNumeric();const st=stats();
+ showModal(`<h3 style="margin-top:0">Submit test?</h3>
+  <p>Answered <b>${st.ans}</b> • Marked for review <b>${st.rev}</b> • Left <b>${st.left}</b> of ${S.totalQ}<br>
+  Time left <b>${fmtTime(S.remain)}</b>. After submit, answer-key pages unlock for review.</p>
+  <div class="row"><button id="mCancel">Keep Solving</button>
+  <button class="btn-main" id="mSubmit">Submit &amp; Review</button></div>`);
+ $("mCancel").onclick=hideModal;
+ $("mSubmit").onclick=()=>{hideModal();submitTest(false);};
+}
+function submitTest(auto){
+ if(!S||S.submitted)return;readNumeric();
+ S.submitted=true;stopTimer();clearPersist();
+ if(auto)showModal(`<h3 style="margin-top:0">⏰ Time up!</h3><p>Your test was auto-submitted. Answer-key pages are now unlocked in review.</p>
+   <div class="row"><button class="btn-main" id="mOk">See Review</button></div>`),
+   $("mOk").onclick=hideModal;
+ $("testView").classList.add("hidden");$("resultView").classList.remove("hidden");
+ $("resultTitle").textContent=(S.mode==="full"?"Priority A — Full Test":"Ch "+S.chapters[0].n+": "+S.chapters[0].name)+" • Review";
+ S.rPage=S.curPage;buildPageJump($("rPageJump"));renderReviewPage();
+ buildKeyJump();buildKeyText();buildNotes();buildReviewList();updateScore();
+ window.scrollTo(0,0);
+}
+function scoreCalc(){let score=0,correct=0,wrong=0,unmarked=0;
+ S.answers.forEach(a=>{if(a.val==="")return;
+  if(a.mark==="ok"){score+=4;correct++;}
+  else if(a.mark==="no"){score+=(a.type==="mcq"?-1:0);wrong++;}
+  else unmarked++;});
+ return{score,correct,wrong,unmarked,max:S.totalQ*4};}
+function updateScore(){const sc=scoreCalc(),st=stats(),taken=S.totalTime-S.remain;
+ $("scoreLine").innerHTML=`Score: <span>${sc.score} / ${sc.max}</span>`+
+   (sc.unmarked?` <small style="font-size:1rem;color:#fde68a">(${sc.unmarked} answered not marked yet)</small>`:"");
+ $("resultStats").innerHTML=
+  [[sc.score+" / "+sc.max,"SCORE"],[st.ans+" / "+S.totalQ,"ATTEMPTED"],[sc.correct,"✓ CORRECT"],
+   [sc.wrong,"✗ WRONG"],[st.left,"UNATTEMPTED"],[st.rev,"★ REVIEW"],[fmtTime(taken),"TIME TAKEN"]]
+  .map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+}
+function buildReviewList(){
+ const box=$("reviewList");box.innerHTML="";
+ const frag=document.createDocumentFragment();let shown=0;
+ S.answers.forEach((a,i)=>{const q=i+1,qc=qChapter(q);
+  if(S.filter==="ans"&&a.val==="")return;
+  if(S.filter==="rev"&&!a.rev)return;
+  if(S.filter==="un"&&a.val!=="")return;
+  shown++;
+  const d=document.createElement("div");d.className="rrow";
+  d.innerHTML=`<span class="q">Q${q}${S.mode==="full"?` <small style="color:#9fb0cc">Ch${qc.ch}·${qc.within}</small>`:""}${a.rev?" ★":""}</span>
+   <span class="a">${a.val?`Your answer: <b>${esc(a.val)}</b> (${a.type==="mcq"?"MCQ +4/−1":"Numeric +4/0"})`:"Unattempted (0)"}</span>`+
+   (a.val?`<button class="btn-sm mark-ok ${a.mark==="ok"?"sel":""}" data-m="ok">✓ Correct +4</button>
+           <button class="btn-sm mark-no ${a.mark==="no"?"sel":""}" data-m="no">✗ Wrong ${a.type==="mcq"?"−1":"0"}</button>`:"");
+  d.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{
+    a.mark=(a.mark===b.dataset.m?"":b.dataset.m);
+    d.querySelectorAll("[data-m]").forEach(x=>x.classList.toggle("sel",x.dataset.m===a.mark));
+    updateScore();});
+  frag.appendChild(d);});
+ if(!shown)box.innerHTML=`<p class="note">No questions in this filter.</p>`;
+ else box.appendChild(frag);
+}
+function buildKeyJump(){
+ const row=$("keyJumpRow");row.innerHTML=`<span class="pageinfo">🔑 Jump to answer-key page:</span>`;
+ S.chapters.forEach(ch=>{(KEYS[ch.n]||[]).forEach(k=>{
+   const idx=S.pages.findIndex(p=>p.ch===ch.n&&p.pdf===k.page);if(idx<0)return;
+   const b=document.createElement("button");b.className="btn-sm";
+   b.textContent=`Ch ${ch.n} • PDF p.${k.page}`;b.title=k.title;
+   b.onclick=()=>{S.rPage=idx;renderReviewPage();$("rImgBox").scrollIntoView({behavior:"smooth",block:"start"});};
+   row.appendChild(b);});});
+}
+function buildKeyText(){
+ $("keyText").innerHTML=`<p class="note">Parsed from the source answer-key pages (numbering resets per year/attempt; option 1=A, 2=B, 3=C, 4=D). If any line looks unclear, open that key page image above — the image is final.</p>`+
+  S.chapters.map(ch=>`<details ${S.chapters.length===1?"open":""}><summary>Chapter ${ch.n}: ${esc(ch.name)} — answer key</summary>`+
+   (KEYS[ch.n]||[]).map(k=>`<h4>${esc(k.title)} <small style="color:#9fb0cc">(key page image ${k.img} of chapter, PDF p.${k.page})</small></h4><pre class="key">${esc(k.text)}</pre>`).join("")+
+   `</details>`).join("");
+}
+function buildNotes(){
+ $("notesBox").innerHTML=S.chapters.map(ch=>notesHTML(ch.n)).join("");
+}
+
+/* ---------- wiring ---------- */
+function zoomBy(delta,review){
+ if(review){S.rZoom=Math.min(300,Math.max(50,S.rZoom+delta));$("rZoomInfo").textContent=S.rZoom+"%";
+   const img=$("rImgBox").querySelector("img");if(img)img.style.width=S.rZoom+"%";}
+ else{S.zoom=Math.min(300,Math.max(50,S.zoom+delta));$("zoomInfo").textContent=S.zoom+"%";
+   const img=$("imgBox").querySelector("img");if(img)img.style.width=S.zoom+"%";}
+}
+$("prevPage").onclick=()=>{if(S.curPage>0){S.curPage--;renderPage();persist();}};
+$("nextPage").onclick=()=>{if(S.curPage<S.pages.length-1){S.curPage++;renderPage();persist();}};
+$("pageJump").onchange=e=>{S.curPage=+e.target.value;renderPage();persist();};
+$("zoomIn").onclick=()=>zoomBy(25,false);$("zoomOut").onclick=()=>zoomBy(-25,false);
+$("zoomFit").onclick=()=>{S.zoom=100;$("zoomInfo").textContent="100%";
+ const img=$("imgBox").querySelector("img");if(img)img.style.width="100%";};
+$("rPrevPage").onclick=()=>{if(S.rPage>0){S.rPage--;renderReviewPage();}};
+$("rNextPage").onclick=()=>{if(S.rPage<S.pages.length-1){S.rPage++;renderReviewPage();}};
+$("rPageJump").onchange=e=>{S.rPage=+e.target.value;renderReviewPage();};
+$("rZoomIn").onclick=()=>zoomBy(25,true);$("rZoomOut").onclick=()=>zoomBy(-25,true);
+$("rZoomFit").onclick=()=>{S.rZoom=100;$("rZoomInfo").textContent="100%";
+ const img=$("rImgBox").querySelector("img");if(img)img.style.width="100%";};
+
+$("typeMcq").onclick=()=>{const a=S.answers[S.curQ-1];if(a.type!=="mcq"){a.type="mcq";a.val="";syncAnswerPanel();persist();}};
+$("typeNum").onclick=()=>{const a=S.answers[S.curQ-1];if(a.type!=="num"){a.type="num";a.val="";syncAnswerPanel();persist();$("numInput").focus();}};
+[...$("opts").children].forEach(b=>b.onclick=()=>{const a=S.answers[S.curQ-1];
+ a.type="mcq";a.val=(a.val===b.dataset.opt?"":b.dataset.opt);syncAnswerPanel();persist();});
+$("numInput").addEventListener("input",()=>{readNumeric();syncAnswerPanelLite();persist();});
+function syncAnswerPanelLite(){const a=S.answers[S.curQ-1];
+ $("ansState").textContent=a.val?`Your answer: ${a.val} (Numeric +4/0)`:"Not answered yet.";refreshPalette();}
+$("clearBtn").onclick=()=>{S.answers[S.curQ-1].val="";syncAnswerPanel();persist();};
+$("reviewBtn").onclick=()=>{const a=S.answers[S.curQ-1];a.rev=!a.rev;syncAnswerPanel();persist();};
+$("prevQ").onclick=()=>{readNumeric();if(S.curQ>1)S.curQ--;syncAnswerPanel();persist();};
+$("saveNext").onclick=()=>{readNumeric();if(S.curQ<S.totalQ)S.curQ++;syncAnswerPanel();persist();};
+$("pauseBtn").onclick=()=>{S.paused=!S.paused;$("pauseBtn").textContent=S.paused?"▶ Resume":"⏸ Pause";persist();};
+$("submitBtn").onclick=confirmSubmit;
+$("exitBtn").onclick=()=>{readNumeric();persist();stopTimer();
+ showModal(`<h3 style="margin-top:0">Leave test?</h3><p>Your answers and remaining time are saved on this device. Start the same test again to resume.</p>
+  <div class="row"><button id="mStay">Stay</button><button class="btn-main" id="mLeave">← Back to Chapters</button></div>`);
+ $("mStay").onclick=()=>{hideModal();startTimer();};
+ $("mLeave").onclick=()=>{hideModal();$("testView").classList.add("hidden");
+   $("homeView").classList.remove("hidden");window.scrollTo(0,0);};};
+$("resultBack").onclick=()=>{$("resultView").classList.add("hidden");
+ $("homeView").classList.remove("hidden");window.scrollTo(0,0);};
+$("retakeBtn").onclick=()=>{const m=S.mode,chs=S.chapters;clearPersist();startTest(m,chs);};
+[...$("filterSeg").children].forEach(b=>b.onclick=()=>{S.filter=b.dataset.f;
+ [...$("filterSeg").children].forEach(x=>x.classList.toggle("sel",x===b));buildReviewList();});
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))hideModal();});
+document.addEventListener("keydown",e=>{
+ if(!S||S.submitted||$("testView").classList.contains("hidden"))return;
+ if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;
+ const k=e.key.toUpperCase();
+ if(["A","B","C","D"].includes(k)){const a=S.answers[S.curQ-1];a.type="mcq";a.val=k;syncAnswerPanel();persist();}
+ else if(e.key==="ArrowRight")$("saveNext").click();
+ else if(e.key==="ArrowLeft")$("prevQ").click();
+});
+renderHome();
+</script></body></html>
