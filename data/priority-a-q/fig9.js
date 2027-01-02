@@ -1,0 +1,1 @@
+window.PAFIG=window.PAFIG||{};window.PAFIG[9]={};
