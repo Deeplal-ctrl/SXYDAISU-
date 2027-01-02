@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NEETXSTAR — Priority A PYQ CBT</title>
-<link rel="icon" href="brand/favicon.svg"><link rel="stylesheet" href="brand.css?v=20270102-1200">
+<link rel="icon" href="brand/favicon.svg"><link rel="stylesheet" href="brand.css?v=20270102-1300">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#070b14;color:#eef3ff;font-family:Inter,system-ui,sans-serif}
 .wrap{max-width:900px;margin:0 auto;padding:14px 14px 50px}
@@ -43,7 +43,7 @@ input.num{width:100%;background:#111a2e;border:1.5px solid #2a3a5c;color:#fff;bo
  <div class="bar"><i id="barFill"></i></div></div>
  <div class="qbox">
   <div class="qmeta" id="qMeta"></div>
-  <div class="qtext" id="qText"></div>
+  <div class="qtext" id="qText"></div><div id="qFig"></div>
   <div id="opts"></div>
   <div class="sol" id="solBox"><h4 id="solHead"></h4><div id="solText"></div><div class="concept" id="conceptText"></div></div>
   <div class="nav">
@@ -77,10 +77,10 @@ CHAPTERS.forEach(c=>{
 });
 function start(c){
  cur=c;idx=0;score=0;attempted={};
- if(window.PAQ&&window.PAQ[c.n]){show();return;}
- const s=document.createElement('script');
- s.src='data/priority-a-q/ch'+c.n+'.js?v=20270102-1200';
- s.onload=show;document.body.appendChild(s);
+ const load=(src,cb)=>{const s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=cb;document.body.appendChild(s);};
+ const go=()=>{if(window.PAFIG&&window.PAFIG[c.n]!==undefined){show();}else load('data/priority-a-q/fig'+c.n+'.js?v=20270102-1300',show);};
+ if(window.PAQ&&window.PAQ[c.n]){go();return;}
+ load('data/priority-a-q/ch'+c.n+'.js?v=20270102-1300',go);
 }
 function show(){
  document.getElementById('home').style.display='none';
@@ -95,6 +95,8 @@ function render(){
  document.getElementById('barFill').style.width=((idx+1)/list.length*100)+'%';
  document.getElementById('qMeta').textContent='Q'+(idx+1)+' · '+cur.name;
  document.getElementById('qText').textContent=q.q;
+ const fig=(window.PAFIG&&window.PAFIG[cur.n]||{})[idx];
+ document.getElementById('qFig').innerHTML=fig?'<img alt="Figure" style="max-width:100%;background:#fff;border-radius:14px;padding:8px;margin:6px 0 14px" src="data:image/jpeg;base64,'+fig+'">':'';
  document.getElementById('solBox').className='sol';
  const box=document.getElementById('opts');box.innerHTML='';
  const opts=(q.options||[]).filter(o=>o&&String(o).trim());
