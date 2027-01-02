@@ -4,7 +4,7 @@
    Auth state pehle check hota hai; tab tak loading card dikhta hai.
    Logout par login screen wapas aa jati hai. */
 (function(){
-var BUILD='20270102-0700';
+var BUILD='20270102-0800';
 function inTG(){try{if(window.NXFB&&NXFB.inTG)return NXFB.inTG();}catch(e){}return false;}
 var gate=null,started=Date.now();
 function build(){
